@@ -20,18 +20,28 @@ Hinton Studios, an AI filmmaking and video production studio in Bengaluru, is th
 
 | Document | What it covers |
 | --- | --- |
-| [Product Discovery Playbook](BrandRankPilot_AI_Product_Discovery_Playbook.md) | Customer and market validation, discovery stages, MVP readiness, and pilot learning |
-| [Competitor Research](BrandRankPilot_AI_Competitor_Research.md) | Competitor landscape, capability comparisons, opportunity hypotheses, and strategic questions |
-| [High-Level Design (HLD)](BrandRankPilot_AI_HLD.md) | Product scope, system architecture, principles, technology recommendations, and delivery phases |
-| [Low-Level Design (LLD)](BrandRankPilot_AI_LLD.md) | Proposed modules, data model, APIs, workflows, security, operations, and implementation sequence |
-| [Dashboard Design System](stitch_brandrankpilot_ai_dashboard_mock/brandrankpilot_ai_design_system.md) | Visual style, tokens, layout, components, and content guidance |
+| [Documentation map and standards](docs/README.md) | Canonical document locations, status/version conventions, and navigation |
+| [Product and market discovery](docs/01-product/discovery/Product_and_Market_Discovery.md) | Initial product and market findings |
+| [Discovery playbook](docs/01-product/discovery/Discovery_Playbook.md) | Customer validation, discovery stages, and pilot learning |
+| [Competitor research](docs/01-product/discovery/Competitor_Research.md) | Competitor landscape and capability hypotheses |
+| [Product roadmap index](docs/01-product/roadmap/README.md) | Canonical roadmap location and current planning references |
+| [Architecture foundation](docs/02-architecture/Architecture_Foundation.md) | Product scope and architecture direction |
+| [High-Level Design (HLD)](docs/02-architecture/HLD.md) | System architecture, principles, and delivery phases |
+| [Low-Level Design (LLD)](docs/02-architecture/LLD.md) | Modules, data model, APIs, workflows, security, and operations |
+| [Audit automation architecture](docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md) | Evidence-led audit and automation architecture |
+| [Authoritative database design](docs/03-data/database-design/Database_Design.md) | Database Design v1.1, incorporating the confirmed review decisions |
+| [Chunk 2 integration specification](docs/04-integrations/chunk-2/2_Data_Sources_and_Integrations_Specification.md) | Consolidated data-source and integration specification |
+| [Integration overview](docs/04-integrations/chunk-2/2_Consolidated_Overview.md) | Executive summary of Chunk 2 decisions |
+| [Implementation blueprint](docs/08-delivery/Implementation_Blueprint.md) | Proposed delivery and implementation sequence |
+| [Infrastructure plan](docs/09-security-operations/Infrastructure_Plan.md) | Infrastructure and operational planning |
+| [Dashboard design system](design/prototypes/stitch/brandrankpilot_ai_design_system.md) | Visual style, tokens, layout, components, and content guidance |
 | [Agent instructions](AGENTS.md) | Project-specific guidance for coding agents |
 
 ## Proposed architecture
 
 The design favors a modular monolith with independently scalable background workers. The recommended stack includes Next.js, React, and TypeScript for the web application; NestJS and TypeScript for the API; PostgreSQL (with pgvector where useful); Redis and BullMQ for asynchronous work; and provider adapters for AI, search, crawling, and analytics integrations. Authentication, provider access, and other open decisions must be finalized before implementation.
 
-The [dashboard mockup pages](stitch_brandrankpilot_ai_dashboard_mock/) illustrate the proposed product experience. They are static design artifacts and should not be assumed to have working application behavior.
+The [dashboard mockup pages](design/prototypes/stitch/) illustrate the proposed product experience. They are static design artifacts and should not be assumed to have working application behavior.
 
 ## Initial MVP direction
 
