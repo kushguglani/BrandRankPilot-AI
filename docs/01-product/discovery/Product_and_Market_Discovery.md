@@ -171,7 +171,7 @@ The supplied screenshots showed:
 - Mentions: **1**.
 - Citations: **0**.
 - Audience reach: **697**.
-- A displayed competitor, motionx.in, had score 26 and 61 mentions.
+- The Semrush competitor-comparison screenshot shows metaphysic.ai with score 26, 61 mentions and 1.6M audience reach. This is a vendor-selected comparison, not a validated like-for-like competitor baseline.
 - SEO dashboard: Site Health **90%**, **14 errors**, **93 warnings**, **48 crawled pages**, Authority Score **6**.
 
 Interpretation: technical site health and AI visibility are different measures. A 90% Site Health score does not imply strong organic or AI visibility. The issues need inspection before prioritisation. Audience reach is a vendor metric, not verified website traffic.

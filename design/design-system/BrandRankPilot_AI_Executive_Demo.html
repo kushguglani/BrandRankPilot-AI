@@ -1,0 +1,2897 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BrandRankPilot AI — The Visibility Growth Story</title>
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: #0d1c30;
+        --panel2: #132942;
+        --line: #29425d;
+        --txt: #f1f6ff;
+        --muted: #9db0c7;
+        --teal: #46d6c3;
+        --blue: #7aa8ff;
+        --violet: #bea5ff;
+        --amber: #ffc978;
+        --red: #ff8d8d;
+        --green: #90e1a7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        background: radial-gradient(
+          1000px 650px at 12% 0%,
+          #142d46 0%,
+          var(--bg) 58%
+        );
+        color: var(--txt);
+        font:
+          15px/1.45 Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        overflow: hidden;
+      }
+      .deck {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .topbar {
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px;
+        border-bottom: 1px solid #203750;
+        background: #06101dcc;
+      }
+      .brand {
+        font-size: 12px;
+        letter-spacing: 0.15em;
+        font-weight: 800;
+        color: #cde1f4;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .controls button {
+        background: #14283f;
+        border: 1px solid #314a65;
+        color: #eaf3ff;
+        padding: 7px 11px;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      .controls button:hover {
+        border-color: var(--teal);
+      }
+      .controls button:focus-visible,
+      .contents-list button:focus-visible,
+      .contents-tabs button:focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 3px;
+      }
+      #contentsDialog {
+        width: min(760px, calc(100vw - 32px));
+        max-height: min(82vh, 760px);
+        border: 1px solid #39536d;
+        border-radius: 14px;
+        padding: 22px;
+        color: var(--txt);
+        background: #0c1a2b;
+        box-shadow: 0 24px 80px #0009;
+      }
+      #contentsDialog::backdrop {
+        background: #020813c9;
+        backdrop-filter: blur(5px);
+      }
+      .contents-head,
+      .contents-tabs,
+      .contents-list button {
+        display: flex;
+        align-items: center;
+      }
+      .contents-head {
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .contents-head h2 {
+        margin: 5px 0 14px;
+        font-size: 24px;
+      }
+      .contents-head p {
+        margin: 0;
+        color: var(--teal);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+      .contents-close,
+      .contents-tabs button,
+      .contents-list button {
+        color: var(--txt);
+        background: #14283f;
+        border: 1px solid #314a65;
+        cursor: pointer;
+      }
+      .contents-close {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        font-size: 20px;
+      }
+      .contents-tabs {
+        gap: 8px;
+        margin: 0 0 12px;
+      }
+      .contents-tabs button {
+        padding: 8px 12px;
+        border-radius: 8px;
+      }
+      .contents-tabs button[aria-pressed="true"] {
+        color: #031513;
+        border-color: var(--teal);
+        background: var(--teal);
+      }
+      .contents-list {
+        display: grid;
+        gap: 7px;
+        max-height: 58vh;
+        overflow: auto;
+      }
+      .contents-list button {
+        justify-content: flex-start;
+        gap: 12px;
+        min-width: 0;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 8px;
+      }
+      .contents-list button:hover {
+        border-color: var(--teal);
+      }
+      .contents-list button span {
+        flex: 0 0 42px;
+        color: var(--teal);
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .contents-list button b {
+        min-width: 0;
+        flex: 1;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .contents-list button small {
+        flex: 0 0 auto;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .contents-empty {
+        color: var(--muted);
+        padding: 14px 0;
+      }
+      .progress {
+        height: 3px;
+        background: #20334a;
+      }
+      .progress i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--teal), var(--blue));
+        width: 4%;
+        transition: width 0.25s;
+      }
+      .slides {
+        flex: 1;
+        min-height: 0;
+        position: relative;
+      }
+      .slide {
+        display: none;
+        position: absolute;
+        inset: 0;
+        padding: clamp(22px, 3.7vw, 58px) clamp(24px, 5vw, 82px) 46px;
+        overflow: auto;
+        max-width: 1800px;
+        margin: auto;
+        width: 100%;
+      }
+      .slide.active {
+        display: flex;
+        flex-direction: column;
+        animation: enter 0.3s ease;
+      }
+      @keyframes enter {
+        from {
+          opacity: 0.2;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .slide-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        font-weight: 800;
+      }
+      .eyebrow {
+        margin: 18px 0 9px;
+        color: var(--teal);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+      .slide h1 {
+        font-size: clamp(30px, 4vw, 56px);
+        letter-spacing: -0.045em;
+        line-height: 1.02;
+        margin: 0 0 20px;
+        max-width: 1200px;
+        font-weight: 780;
+      }
+      .slide h1 em {
+        font-style: normal;
+        color: var(--teal);
+      }
+      .slide h3 {
+        font-size: 18px;
+        letter-spacing: -0.02em;
+        margin: 7px 0 8px;
+      }
+      .lead {
+        font-size: clamp(18px, 1.85vw, 25px);
+        line-height: 1.36;
+        color: #cad9e9;
+        max-width: 980px;
+      }
+      .lead.smalllead {
+        font-size: 17px;
+        margin-top: 22px;
+      }
+      .slide-body {
+        width: 100%;
+        max-width: 1500px;
+        margin: auto 0;
+      }
+      .slide-foot {
+        position: absolute;
+        bottom: 15px;
+        left: clamp(24px, 5vw, 82px);
+        right: clamp(24px, 5vw, 82px);
+        display: flex;
+        justify-content: space-between;
+        color: #647d99;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        border-top: 1px solid #263b52;
+        padding-top: 8px;
+      }
+      .speaker-notes {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        background: #f3f7fc;
+        color: #172b40;
+        padding: 18px max(28px, 5vw);
+        box-shadow: 0 -8px 40px #0008;
+        max-height: 35vh;
+        overflow: auto;
+      }
+      .speaker-notes p {
+        margin: 5px 0 0;
+        max-width: 1300px;
+      }
+      .notes-open .speaker-notes {
+        display: block;
+      }
+      .pill {
+        display: inline-block;
+        border: 1px solid #39516b;
+        border-radius: 99px;
+        padding: 7px 12px;
+        font-size: 11px;
+        color: #d4e4f4;
+        margin: 0 6px 6px 0;
+      }
+      .pill.teal {
+        border-color: #2d827a;
+        color: #9cf2e7;
+      }
+      .pill.amber {
+        border-color: #8e6b31;
+        color: #ffe0a8;
+      }
+      .tag {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        font-weight: 800;
+        color: var(--teal);
+        text-transform: uppercase;
+      }
+      .hero-chips {
+        margin: 28px 0;
+      }
+      .cover-foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        border-top: 1px solid #38506a;
+        padding-top: 25px;
+        margin-top: 36px;
+        max-width: 1100px;
+      }
+      .cover-foot div:first-child {
+        display: grid;
+        gap: 7px;
+        color: #b5c8dc;
+      }
+      .cover-foot div:first-child b {
+        color: white;
+        margin-bottom: 4px;
+      }
+      .cover-callout {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--teal);
+        text-align: right;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .panel {
+        background: linear-gradient(140deg, #12283e, #0d1b2e);
+        border: 1px solid #2b455f;
+        border-radius: 16px;
+        padding: 20px 22px;
+        min-width: 0;
+      }
+      .panel.teal {
+        border-top: 3px solid var(--teal);
+      }
+      .panel.amber {
+        border-top: 3px solid var(--amber);
+      }
+      .panel ul {
+        padding-left: 19px;
+        color: #bbcadb;
+        margin: 10px 0 0;
+      }
+      .panel li {
+        margin: 7px 0;
+      }
+      .callout {
+        border-left: 3px solid var(--teal);
+        background: #0e2933;
+        padding: 13px 16px;
+        margin: 17px 0 0;
+        border-radius: 0 10px 10px 0;
+        color: #c7e9e5;
+        font-size: 14px;
+      }
+      .three-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+      .feature {
+        background: linear-gradient(145deg, #132943, #0d1b30);
+        border: 1px solid #2d4762;
+        border-radius: 16px;
+        padding: 20px;
+        min-height: 180px;
+      }
+      .feature .num {
+        font-size: 13px;
+        color: var(--teal);
+        font-weight: 800;
+      }
+      .feature p {
+        color: #afc2d6;
+      }
+      .feature b {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        color: var(--teal);
+      }
+      .feature.seo {
+        border-top: 3px solid var(--teal);
+      }
+      .feature.aeo {
+        border-top: 3px solid var(--blue);
+      }
+      .feature.geo {
+        border-top: 3px solid var(--violet);
+      }
+      .flowline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: #0d2033;
+        padding: 15px 18px;
+        border: 1px solid #29415a;
+        border-radius: 12px;
+        margin-top: 18px;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        font-weight: 800;
+      }
+      .flowline i {
+        color: var(--teal);
+        font-size: 18px;
+        font-style: normal;
+      }
+      .arch-mini {
+        background: #0b1a2a;
+        border: 1px solid #2b455e;
+        border-radius: 16px;
+        padding: 16px;
+        display: grid;
+        gap: 10px;
+      }
+      .arch-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .arch-node {
+        border-radius: 10px;
+        padding: 12px 17px;
+        text-align: center;
+        min-width: 180px;
+        border: 1px solid #43736f;
+        background: #103b40;
+        font-weight: 700;
+      }
+      .arch-node small {
+        display: block;
+        color: #a9c9ce;
+        font-size: 11px;
+        font-weight: 500;
+        margin-top: 4px;
+      }
+      .arch-node.core {
+        background: #163650;
+        border-color: #5681a6;
+      }
+      .arch-node.current {
+        background: #123b39;
+        border-color: var(--teal);
+      }
+      .arch-node.future {
+        background: #2b2748;
+        border-color: #917cc9;
+      }
+      .arch-node.data {
+        background: #152d3e;
+        border-color: #69849d;
+      }
+      .arch-node.customer {
+        background: #183847;
+        border-color: #5c9b9e;
+      }
+      .arch-row.external span {
+        font-size: 11px;
+        color: #ffd89a;
+        border: 1px solid #6f5934;
+        padding: 9px 12px;
+        border-radius: 8px;
+        background: #2c2b24;
+      }
+      .arr {
+        color: var(--teal);
+        font-size: 21px;
+      }
+      .legend-row {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 11px;
+        margin: 7px 0;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .step {
+        display: flex;
+        gap: 13px;
+        background: #102238;
+        border: 1px solid #28415c;
+        border-radius: 12px;
+        padding: 12px 14px;
+        align-items: flex-start;
+      }
+      .step > b {
+        flex: 0 0 27px;
+        height: 27px;
+        border-radius: 50%;
+        background: #164b4a;
+        color: #b5fff2;
+        display: grid;
+        place-items: center;
+      }
+      .step strong {
+        display: block;
+      }
+      .step small {
+        display: block;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .audit-cards .feature {
+        min-height: 175px;
+      }
+      .audit-cards .feature small {
+        color: #93a9c1;
+      }
+      .source-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .source-grid > div {
+        border: 1px solid #2d4760;
+        background: #102138;
+        border-radius: 13px;
+        padding: 18px;
+      }
+      .source-grid ul {
+        padding-left: 18px;
+        color: #b6c8da;
+      }
+      .tiny {
+        font-size: 11px;
+        color: #8da2bb;
+      }
+      .deliverables {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .deliverable {
+        border: 1px solid #2e455e;
+        background: #102139;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .deliverable span {
+        display: block;
+        color: var(--teal);
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .deliverable b {
+        display: block;
+        margin: 5px 0;
+      }
+      .deliverable small {
+        color: var(--muted);
+      }
+      .assumption-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .assumption-strip span {
+        background: #132b43;
+        border: 1px solid #314d69;
+        padding: 8px 11px;
+        border-radius: 8px;
+        color: #c3d2e2;
+        font-size: 12px;
+      }
+      .big-number {
+        font-size: 54px;
+        line-height: 1;
+        color: var(--teal);
+        font-weight: 850;
+        letter-spacing: -0.05em;
+        margin: 14px 0 5px;
+      }
+      .table-wrap {
+        overflow: auto;
+        border: 1px solid #29415b;
+        border-radius: 13px;
+      }
+      .cost-breakdown {
+        border: 1px solid #29415b;
+        border-radius: 9px;
+        margin: 0 0 12px;
+        background: #0c1a2b;
+      }
+      .cost-breakdown summary {
+        cursor: pointer;
+        padding: 9px 12px;
+        color: #c6d6e6;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .cost-breakdown .table-wrap {
+        margin: 0 9px 9px;
+      }
+      .table-wrap table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        background: #0b1a2c;
+      }
+      .table-wrap th {
+        text-align: left;
+        background: #142b43;
+        color: #9db5cf;
+        padding: 10px 11px;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .table-wrap td {
+        padding: 10px 11px;
+        border-top: 1px solid #21364d;
+        color: #d1dceb;
+        vertical-align: top;
+      }
+      .table-wrap tr:nth-child(even) td {
+        background: #0f2033;
+      }
+      .compact th,
+      .compact td {
+        padding: 12px;
+      }
+      .token-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin: 15px 0;
+      }
+      .token-cards > div {
+        background: #132943;
+        border: 1px solid #2f4965;
+        border-radius: 12px;
+        padding: 14px;
+      }
+      .token-cards b {
+        display: block;
+        font-size: 25px;
+        color: var(--teal);
+      }
+      .token-cards small {
+        color: var(--muted);
+      }
+      .scenario-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 15px;
+      }
+      .scenario {
+        background: #10243a;
+        border: 1px solid #2c465f;
+        border-radius: 14px;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .scenario span {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        color: var(--teal);
+        font-weight: 800;
+      }
+      .scenario b {
+        font-size: 25px;
+        letter-spacing: -0.03em;
+      }
+      .scenario small {
+        color: var(--muted);
+      }
+      .scenario em {
+        font-style: normal;
+        color: var(--amber);
+        font-size: 13px;
+      }
+      .scenario strong {
+        margin-top: 5px;
+      }
+      .cost-insight {
+        border: 1px solid #315777;
+        background: #132e44;
+        border-radius: 12px;
+        padding: 16px;
+        margin-top: 16px;
+      }
+      .footnote {
+        color: #8fa4bb;
+        font-size: 11px;
+        margin-top: 10px;
+      }
+      .trade-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      .trade {
+        background: #10273a;
+        border: 1px solid #2d5262;
+        border-top: 3px solid var(--teal);
+        padding: 18px;
+        border-radius: 13px;
+      }
+      .trade.risk {
+        border-top-color: var(--amber);
+      }
+      .trade ul {
+        padding-left: 18px;
+        color: #b9cadd;
+      }
+      .trade li {
+        margin: 8px 0;
+      }
+      .evidence-band {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .evidence-band > div {
+        background: #11263d;
+        border: 1px solid #2d4660;
+        border-radius: 12px;
+        padding: 17px;
+      }
+      .evidence-band strong {
+        font-size: 34px;
+        color: var(--teal);
+        display: block;
+      }
+      .evidence-band small {
+        color: var(--muted);
+      }
+      .platform-wrap table {
+        min-width: 1250px;
+      }
+      .platform-wrap td {
+        max-width: 250px;
+      }
+      .report-kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .stat {
+        background: #10243a;
+        border: 1px solid #2d4964;
+        border-radius: 13px;
+        padding: 15px;
+      }
+      .stat strong {
+        font-size: 32px;
+        display: block;
+        color: #f5f8ff;
+      }
+      .stat.amber strong {
+        color: var(--amber);
+      }
+      .stat.blue strong {
+        color: var(--blue);
+      }
+      .stat span {
+        display: block;
+        font-weight: 700;
+      }
+      .stat small {
+        color: var(--muted);
+      }
+      .prompt-chart {
+        background: #0e2033;
+        border: 1px solid #2b435c;
+        border-radius: 14px;
+        padding: 14px;
+        margin-top: 13px;
+      }
+      .chart-head {
+        display: flex;
+        justify-content: space-between;
+        color: #b7c9db;
+        margin-bottom: 9px;
+        font-size: 12px;
+      }
+      .bar-row {
+        display: grid;
+        grid-template-columns: minmax(180px, 1.8fr) 3fr 38px;
+        gap: 12px;
+        align-items: center;
+        margin: 8px 0;
+        font-size: 11px;
+        color: #b8cadc;
+      }
+      .bartrack {
+        height: 10px;
+        border-radius: 100px;
+        background: #253b54;
+        overflow: hidden;
+      }
+      .bartrack i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--teal), var(--blue));
+        border-radius: 100px;
+      }
+      .bar-row b {
+        color: #f2f7fd;
+      }
+      .donut-panel {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        align-items: center;
+        gap: 25px;
+        background: #102239;
+        border: 1px solid #2b455f;
+        border-radius: 15px;
+        padding: 16px;
+      }
+      .donut {
+        width: 210px;
+        height: 210px;
+        margin: auto;
+        border-radius: 50%;
+        background: conic-gradient(
+          #47d4c2 0 81%,
+          #7ca9ff 81% 88%,
+          #b59aff 88% 93%,
+          #f5bd69 93% 96%,
+          #e58fc8 96% 98%,
+          #7fd19c 98% 99.7%,
+          #a9b9ca 99.7% 100%
+        );
+        display: grid;
+        place-items: center;
+      }
+      .donut-centre {
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        background: #102239;
+        display: grid;
+        place-content: center;
+        text-align: center;
+      }
+      .donut-centre b {
+        font-size: 31px;
+      }
+      .donut-centre small {
+        color: var(--muted);
+      }
+      .donut-legend {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .donut-legend div {
+        display: grid;
+        grid-template-columns: 12px 1fr auto;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+      }
+      .donut-legend i {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+      }
+      .donut-legend strong {
+        color: #e9f1fa;
+      }
+      .domain-list {
+        background: #102239;
+        border: 1px solid #2b455f;
+        border-radius: 15px;
+        padding: 15px;
+        margin-top: 12px;
+      }
+      .domain-bar {
+        display: grid;
+        grid-template-columns: 170px 1fr 34px;
+        gap: 10px;
+        align-items: center;
+        margin: 7px 0;
+        font-size: 11px;
+        color: #b7c9db;
+      }
+      .domain-bar > i {
+        height: 8px;
+        border-radius: 99px;
+        background: #243b53;
+        overflow: hidden;
+      }
+      .domain-bar > i > b {
+        display: block;
+        height: 100%;
+        background: #76a9ff;
+        border-radius: 99px;
+      }
+      .domain-bar strong {
+        color: white;
+      }
+      .vendor-columns {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 13px;
+      }
+      .vendor-box {
+        background: #102238;
+        border: 1px solid #2b455f;
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .vendor-box .big-number {
+        font-size: 43px;
+      }
+      .source-exhibit {
+        display: block;
+        margin-top: 10px;
+        color: #b7c9db;
+        font-size: 10px;
+        text-decoration: none;
+      }
+      .source-exhibit img {
+        display: block;
+        width: 100%;
+        height: 92px;
+        object-fit: contain;
+        background: #f5f7fa;
+        border: 1px solid #53667c;
+        border-radius: 6px;
+      }
+      .source-exhibit span {
+        display: block;
+        margin-top: 4px;
+      }
+      .source-exhibit:hover span {
+        color: var(--teal);
+        text-decoration: underline;
+      }
+      .source-exhibit {
+        display: block;
+        margin-top: 10px;
+        color: #b7c9db;
+        font-size: 10px;
+        text-decoration: none;
+      }
+      .source-exhibit img {
+        display: block;
+        width: 100%;
+        height: 92px;
+        object-fit: contain;
+        background: #f5f7fa;
+        border: 1px solid #53667c;
+        border-radius: 6px;
+      }
+      .source-exhibit span {
+        display: block;
+        margin-top: 4px;
+      }
+      .source-exhibit:hover span {
+        color: var(--teal);
+        text-decoration: underline;
+      }
+      .mini-kpis {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 12px;
+        margin: 12px 0;
+      }
+      .mini-kpis b {
+        font-size: 20px;
+        color: white;
+      }
+      .rankbars > div {
+        display: grid;
+        grid-template-columns: 120px 1fr 35px;
+        gap: 8px;
+        align-items: center;
+        margin: 10px 0;
+        font-size: 11px;
+      }
+      .rankbars i {
+        height: 8px;
+        background: #283d56;
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .rankbars i b {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, #7ca9ff, #b59aff);
+        border-radius: 99px;
+      }
+      .rankbars strong {
+        color: white;
+      }
+      .priority-list {
+        display: grid;
+        gap: 8px;
+      }
+      .priority {
+        display: grid;
+        grid-template-columns: 38px 1fr 150px;
+        gap: 12px;
+        align-items: center;
+        border: 1px solid #2d455e;
+        background: #102238;
+        border-radius: 11px;
+        padding: 10px 13px;
+      }
+      .priority > span {
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        height: 30px;
+        font-weight: 900;
+        background: #533b22;
+        color: #ffd28e;
+      }
+      .priority.MID > span {
+        background: #283e5f;
+        color: #acd0ff;
+      }
+      .priority.low > span {
+        background: #2e3a46;
+        color: #c4d0df;
+      }
+      .priority b {
+        font-size: 13px;
+      }
+      .priority small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 2px;
+      }
+      .priority em {
+        font-style: normal;
+        font-size: 11px;
+        color: #adc2d7;
+        text-align: right;
+      }
+      .roadmap {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .road {
+        border: 1px solid #30465d;
+        background: #102238;
+        border-radius: 13px;
+        padding: 15px;
+        position: relative;
+      }
+      .when {
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.13em;
+        color: var(--teal);
+      }
+      .road h3 {
+        font-size: 16px;
+      }
+      .road ul {
+        padding-left: 17px;
+        color: #b8c9da;
+        font-size: 12px;
+      }
+      .road li {
+        margin: 7px 0;
+      }
+      .road small {
+        display: block;
+        color: #8ea7c0;
+        margin-top: 10px;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .metric {
+        border: 1px solid #2d465f;
+        background: #11243a;
+        border-radius: 13px;
+        padding: 18px;
+      }
+      .metric b {
+        font-size: 18px;
+        color: var(--teal);
+        display: block;
+        margin-bottom: 7px;
+      }
+      .metric span {
+        display: block;
+        color: #d5e1ee;
+      }
+      .metric small {
+        display: block;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .geo-summary {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 14px;
+      }
+      .geo-main {
+        background: #172d47;
+        border: 1px solid #35546f;
+        border-radius: 15px;
+        padding: 22px;
+      }
+      .geo-main .big-number {
+        font-size: 68px;
+        color: var(--amber);
+      }
+      .geo-main span {
+        color: var(--muted);
+        display: block;
+      }
+      .geo-main p {
+        color: #c7d6e4;
+      }
+      .geo-side {
+        display: grid;
+        gap: 9px;
+      }
+      .geo-side > div {
+        background: #10243a;
+        border: 1px solid #2d465f;
+        padding: 12px 14px;
+        border-radius: 10px;
+      }
+      .geo-side p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .closing-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 32px;
+      }
+      .closing-grid > div {
+        background: #122942;
+        border: 1px solid #35516d;
+        border-radius: 13px;
+        padding: 19px;
+      }
+      .closing-grid b {
+        display: block;
+        color: var(--teal);
+        margin-bottom: 7px;
+      }
+      .closing-grid span {
+        color: #c6d5e4;
+      }
+      .closing-line {
+        font-size: 19px;
+        font-weight: 750;
+        color: #d5e8f9;
+        margin-top: 28px;
+        border-top: 1px solid #304860;
+        padding-top: 18px;
+      }
+      .stat.amber {
+        border-color: #84643d;
+      }
+      .stat.blue {
+        border-color: #425b88;
+      }
+      @media (max-width: 900px) {
+        .slide {
+          padding: 24px 18px 46px;
+        }
+        .two-col,
+        .three-cards,
+        .trade-grid,
+        .source-grid,
+        .vendor-columns,
+        .geo-summary {
+          grid-template-columns: 1fr;
+        }
+        .roadmap {
+          grid-template-columns: 1fr 1fr;
+        }
+        .scenario-cards {
+          grid-template-columns: 1fr;
+        }
+        .report-kpis,
+        .evidence-band {
+          grid-template-columns: 1fr 1fr;
+        }
+        .donut-panel {
+          grid-template-columns: 1fr;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .cover-foot {
+          flex-direction: column;
+        }
+        .cover-callout {
+          text-align: left;
+        }
+        .token-cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .metric-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 570px) {
+        .roadmap {
+          grid-template-columns: 1fr;
+        }
+        .flowline {
+          flex-wrap: wrap;
+        }
+        .bar-row {
+          grid-template-columns: 1fr 2fr 35px;
+        }
+        .priority {
+          grid-template-columns: 32px 1fr;
+        }
+        .priority em {
+          display: none;
+        }
+        .controls .label {
+          display: none;
+        }
+        .slide h1 {
+          font-size: 32px;
+        }
+      }
+      @media print {
+        body {
+          overflow: visible;
+          background: #fff;
+          color: #111;
+        }
+        .topbar,
+        .progress,
+        .controls {
+          display: none;
+        }
+        #contentsDialog {
+          display: none;
+        }
+        .slides {
+          position: static;
+        }
+        .slide,
+        .slide.active {
+          display: flex !important;
+          position: relative;
+          height: 100vh;
+          page-break-after: always;
+          background: #07111f;
+          color: white;
+          overflow: hidden;
+        }
+        .speaker-notes {
+          display: none !important;
+        }
+      }
+    
+/* Funnel / scroll-story presentation. */
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:62px}
+body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
+.deck{height:auto!important;min-height:100%;display:block!important}
+.topbar{position:sticky;top:0;z-index:40;height:58px;background:#06101df2;backdrop-filter:blur(14px)}
+.topbar-sub{color:#7f9bb7;font-weight:600;letter-spacing:.08em}
+.progress{position:sticky;top:58px;z-index:39}
+.slides{display:block!important;position:static!important;height:auto!important;min-height:0!important;overflow:visible!important;scroll-snap-type:y proximity}
+.slide,.slide.active{display:flex!important;position:relative!important;inset:auto!important;width:100%;height:auto!important;min-height:calc(100svh - 62px);max-width:1500px;overflow:visible!important;margin:0 auto;padding:clamp(34px,5vw,72px) clamp(20px,5vw,76px) 26px;scroll-snap-align:start;scroll-margin-top:65px;border-bottom:1px solid #1f354c}
+.slide.active{animation:storyReveal .45s ease both}
+@keyframes storyReveal{from{opacity:.82;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.slide-body{margin:24px 0 0}
+.slide-foot{position:relative;left:auto;right:auto;bottom:auto;margin-top:auto;padding-top:12px}
+.scroll-hint{display:inline-flex;align-items:center;gap:10px;margin:26px 0 0;color:#8faac2;font-size:12px}
+.scroll-dot{width:8px;height:8px;display:inline-block;background:var(--teal);border-radius:50%;box-shadow:0 0 0 6px #46d6c320;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #46d6c308}}
+.outcome-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.outcome-strip>div,.cost-stage-primary,.cost-stage-secondary{background:#10243a;border:1px solid #2c4962;border-radius:13px;padding:16px}
+.outcome-strip b,.outcome-strip small{display:block}
+.outcome-strip b{color:#f1fbff}.outcome-strip small{color:var(--muted);margin-top:4px;font-size:12px}
+.reference-links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.reference-link{display:inline-flex;align-items:center;border:1px solid #31506c;border-radius:999px;background:#102a40;color:#bde9e3;padding:8px 12px;font-size:11px;font-weight:700;text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
+.reference-link:hover{border-color:var(--teal);background:#123b42;transform:translateY(-1px)}
+.position-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
+.position-card{min-width:0;border:1px solid #2e4964;border-radius:16px;padding:18px;background:linear-gradient(145deg,#132943,#0b1b2d)}
+.position-card.seo{border-top:3px solid var(--teal)}.position-card.aeo{border-top:3px solid var(--blue)}.position-card.geo{border-top:3px solid var(--violet)}
+.position-kicker{color:var(--teal);font-size:10px;font-weight:850;letter-spacing:.13em}
+.position-status{color:#eef5ff;font-size:16px;font-weight:750;line-height:1.3;margin:10px 0}
+.position-card ul{margin:10px 0 16px;padding-left:18px;color:#b9cadc;font-size:13px}
+.position-card li{margin:7px 0}.category-pill{display:inline-block;padding:6px 9px;border:1px solid #39546e;color:#a7bed3;border-radius:99px;font-size:10px}
+.evidence-visual{display:grid;grid-template-columns:minmax(180px,.8fr) 1.2fr;gap:16px;margin-top:18px;align-items:center}
+.evidence-image,.design-image{display:block;color:#c7e4f2;text-decoration:none;border:1px solid #29465f;border-radius:12px;background:#0e2033;overflow:hidden}
+.evidence-image img{display:block;width:100%;height:170px;object-fit:cover}
+.evidence-image span,.design-image span{display:block;padding:9px 12px;font-size:11px;font-weight:700}
+.evidence-caption{border:1px solid #29465f;border-radius:12px;padding:16px;background:#10243a;color:#bdd0e2}
+.evidence-caption p{margin:7px 0 0;font-size:13px}
+.evidence-gallery,.design-image-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.evidence-gallery a,.design-image{min-width:0;color:#c7e4f2;text-decoration:none;border:1px solid #29465f;border-radius:12px;background:#0e2033;overflow:hidden}
+.evidence-gallery img,.design-image img{display:block;width:100%;height:120px;object-fit:cover}
+.evidence-gallery span{display:block;padding:8px 10px;font-size:10px;font-weight:700}
+.design-image-strip{grid-template-columns:repeat(2,1fr)}
+.design-image img{height:170px;object-fit:contain;background:#f5f7fb}
+.prototype-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.prototype-card{display:flex;flex-direction:column;min-height:142px;border:1px solid #2e4963;border-radius:14px;padding:15px;background:linear-gradient(145deg,#122a42,#0b1b2c);color:#eff8ff;text-decoration:none;transition:transform .2s,border-color .2s}
+.prototype-card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.prototype-card span{color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.1em}
+.prototype-card b{margin:12px 0 5px;font-size:15px}
+.prototype-card small{color:#9fb4c9;line-height:1.4}
+.prototype-card em{font-style:normal;color:#9cece3;font-size:10px;font-weight:800;margin-top:auto;padding-top:11px}
+.decision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.decision-option{position:relative;border:1px solid #304a64;border-radius:14px;padding:18px;background:#102238}
+.decision-option h3{font-size:20px;margin:8px 0}.decision-option p{color:#bdccdc;font-size:13px}
+.decision-option ul{margin:12px 0 0;padding-left:18px;color:#9fb4c9;font-size:12px}
+.decision-option li{margin:7px 0}.decision-option.recommended{border-color:#43bba9;background:linear-gradient(145deg,#123b3a,#10263a);box-shadow:0 12px 44px #061b1c60}
+.recommended-label{display:inline-block;margin:-5px 0 10px;padding:5px 8px;border-radius:99px;color:#06201e;background:var(--teal);font-size:9px;letter-spacing:.12em;font-weight:900}
+.next-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.next-steps>div,.cost-driver-row>div{border:1px solid #304c66;border-radius:11px;background:#0e2033;padding:12px}
+.next-steps b,.next-steps small,.cost-driver-row b,.cost-driver-row small{display:block}
+.next-steps b{color:#e9f5ff;font-size:12px}.next-steps small,.cost-driver-row small{color:#9fb4c9;margin-top:5px;font-size:11px}
+.cost-stage{display:grid;grid-template-columns:1fr 50px 1fr;gap:12px;align-items:center}
+.cost-stage-primary{border-color:#3a897c;background:linear-gradient(145deg,#123d3b,#102a39)}
+.cost-stage-primary strong,.cost-stage-secondary strong{display:block;font-size:35px;letter-spacing:-.04em;margin:6px 0;color:var(--teal)}
+.cost-stage-primary small,.cost-stage-secondary small{display:block;color:#a9bfd1;font-size:12px}
+.cost-stage-arrow{text-align:center;color:var(--teal);font-size:30px}
+.scenario-cards.simple-costs{grid-template-columns:repeat(3,1fr);margin:16px 0}
+.simple-costs .scenario b{font-size:clamp(20px,2.2vw,29px)}
+.cost-driver-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cost-detail{border:1px solid #2d4963;border-radius:11px;background:#0e1e30;margin-top:12px}
+.cost-detail summary{padding:11px 14px;color:#c4d9e9;font-size:12px;cursor:pointer;font-weight:750}
+.cost-detail-body{padding:0 14px 12px;color:#9fb4c9;font-size:12px}.cost-detail-body p{margin:8px 0}
+.contents-intro{color:#9fb4c9;font-size:12px;padding:8px 0 12px}
+.notes-open .speaker-notes{z-index:60}
+.slide a:focus-visible,.controls button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(max-width:900px){.position-grid,.decision-grid{grid-template-columns:1fr}.prototype-grid{grid-template-columns:repeat(2,1fr)}.evidence-gallery{grid-template-columns:repeat(2,1fr)}.next-steps{grid-template-columns:repeat(2,1fr)}.outcome-strip{grid-template-columns:1fr}}
+@media(max-width:600px){.topbar{padding:0 12px}.brand{letter-spacing:.08em;font-size:10px}.topbar-sub{display:none}.controls{gap:5px}.controls button{padding:6px 8px;font-size:11px}.slide{padding-left:18px;padding-right:18px}.prototype-grid,.evidence-gallery,.design-image-strip,.next-steps,.cost-driver-row{grid-template-columns:1fr 1fr}.evidence-visual,.cost-stage{grid-template-columns:1fr}.cost-stage-arrow{transform:rotate(90deg)}.scenario-cards.simple-costs{grid-template-columns:1fr}.evidence-image img{height:135px}.slide h1{font-size:clamp(30px,9vw,42px)}.slide-foot{font-size:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide.active,.scroll-dot{animation:none}}
+@media print{html{scroll-snap-type:none}body{overflow:visible!important}.slide,.slide.active{min-height:100vh;page-break-after:always}}
+
+</style>
+  </head>
+  <body>
+    <div class="deck">
+      <div class="topbar">
+        <div class="brand">BRANDRANKPILOT AI <span class="topbar-sub">· THE VISIBILITY GROWTH STORY</span></div>
+        <div class="controls">
+          <button
+            id="contents" aria-haspopup="dialog" aria-controls="contentsDialog">Journey (C)</button>
+          <button id="prev" aria-label="Previous section" title="Previous section">
+            ← <span class="label">Prev</span></button
+          ><span id="counter" class="brand" aria-live="polite">1 / 20</span> →</button
+          ><button id="notes" aria-pressed="false" title="Toggle presenter notes">Notes (N)</button>
+        </div>
+      </div>
+      <div class="progress"><i></i></div>
+      <main class="slides" id="storySlides">
+<section class="slide" data-num="1">
+          <div class="slide-head">
+            <span class="kicker">INTRODUCTION</span
+            ><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">OWNER DEMO · EXECUTIVE BRIEFING</div>
+            <h1>
+              Make brands easier to find<br /><em>and easier to choose.</em>
+            </h1>
+            <p class="lead">
+              BrandRankPilot AI helps businesses understand how they appear in search and AI answers, why visibility gaps exist, and what to improve next.
+            </p>
+            <div class="hero-chips">
+              <span class="pill">SEARCH + AI VISIBILITY</span
+              ><span class="pill">EVIDENCE-LED IMPROVEMENTS</span
+              ><span class="pill">MEASURE WHAT CHANGES</span>
+            </div>
+            <div class="cover-foot">
+              <div>
+                <b>Two connected stories</b
+                ><span>1 · The platform we are designing</span
+                ><span>2 · The Hinton evidence and improvement plan</span>
+              </div>
+              <div class="cover-callout">
+                Evidence over assumptions.<br />Clear decisions over technical
+                noise.
+              </div>
+            </div>
+          <div class="scroll-hint"><span class="scroll-dot"></span> Keep scrolling · each stop reveals the next part of the story</div></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Open with the business problem: brands need to know whether they
+              are discoverable and accurately represented when people ask search
+              engines and AI assistants for recommendations. This demo has two
+              halves: first, our platform design and its economics; second,
+              Hinton’s actual evidence, gaps and next steps. Clarify that this
+              is an approved design blueprint, not an already-built product.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>01 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="2">
+          <div class="slide-head">
+            <span class="kicker">PRODUCT VISION</span
+            ><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">01 · PRODUCT VISION</div>
+            <h1>One simple promise: discover, understand, improve.</h1>
+            <div class="three-cards">
+              <div class="feature">
+                <span class="num">01</span>
+                <h3>Can customers discover the brand?</h3>
+                <p>
+                  Measure traditional search visibility and presence in relevant
+                  AI answers.
+                </p>
+                <b>INTELLIGENCE</b>
+              </div>
+              <div class="feature">
+                <span class="num">02</span>
+                <h3>Is the brand represented accurately?</h3>
+                <p>
+                  Connect technical, content, entity and citation evidence to
+                  the gaps.
+                </p>
+                <b>DIAGNOSIS</b>
+              </div>
+              <div class="feature">
+                <span class="num">03</span>
+                <h3>What should the business improve next?</h3>
+                <p>
+                  Prioritise evidence-backed improvements, approve changes and
+                  measure again.
+                </p>
+                <b>OPTIMISATION</b>
+              </div>
+            </div>
+            <div class="flowline">
+              <span>DISCOVER</span><i>→</i><span>COLLECT</span><i>→</i
+              ><span>AUDIT</span><i>→</i><span>DIAGNOSE</span><i>→</i
+              ><span>IMPROVE</span><i>→</i><span>RE-MEASURE</span>
+            </div>
+          <div class="outcome-strip"><div><b>Better discoverability</b><small>Across search and AI answers</small></div><div><b>Clearer brand understanding</b><small>Accurate services, proof and positioning</small></div><div><b>Measurable improvement</b><small>Evidence, actions and re-testing</small></div></div></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Position BrandRankPilot AI as more than an AI mention tracker or a
+              conventional SEO audit tool. It connects observed visibility, the
+              reasons behind it, and a controlled improvement workflow. The
+              differentiator is not a magic score; it is evidence-linked
+              diagnosis and measurement over time.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>02 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="3">
+          <div class="slide-head">
+            <span class="kicker">PRODUCT STATUS</span
+            ><span class="timing">45 sec</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">IMPORTANT CONTEXT</div>
+            <h1>A designed product blueprint—not a live SaaS platform</h1>
+            <div class="two-col">
+              <div class="panel teal">
+                <div class="tag">COMPLETED / APPROVED</div>
+                <h3>Product and architecture design</h3>
+                <ul>
+                  <li>Product discovery and competitor research</li>
+                  <li>HLD v1.1 and LLD v1.3</li>
+                  <li>Database Design v1.1 and seven confirmed decisions</li>
+                  <li>Hybrid data-source and audit architecture</li>
+                  <li>Dashboard prototypes and implementation blueprint</li>
+                </ul>
+              </div>
+              <div class="panel amber">
+                <div class="tag">NOT STARTED</div>
+                <h3>Initial application implementation</h3>
+                <ul>
+                  <li>No production application or API</li>
+                  <li>No Prisma migrations applied or validated</li>
+                  <li>No live crawler or scheduled audit engine</li>
+                  <li>No production AI-provider connections</li>
+                  <li>No customer dashboard operating today</li>
+                </ul>
+              </div>
+            </div>
+            <div class="callout">
+              The approved blueprint gives us a clear path to build. It is not a live SaaS product yet. This
+              presentation describes the approved target architecture and the
+              evidence already collected—not deployed capabilities.
+            </div>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/HLD.md" target="_blank" rel="noopener">Approved HLD ↗</a><a class="reference-link" href="../../docs/02-architecture/LLD.md" target="_blank" rel="noopener">Approved LLD ↗</a><a class="reference-link" href="../../docs/03-data/database-design/Database_Design.md" target="_blank" rel="noopener">Database design ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Be precise. We have done discovery and design work. The repository
+              has a structured documentation and prototype foundation. The
+              initial database/Prisma package was prepared but not applied, run,
+              tested, or pushed. This distinction protects trust with the
+              owners.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>03 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="4">
+          <div class="slide-head">
+            <span class="kicker">PLATFORM MATRIX</span
+            ><span class="timing">2 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">02 · EIGHT-PLATFORM DISCOVERY</div>
+            <h1>Eight tools reviewed. Different jobs, different evidence.</h1>
+            <div class="table-wrap platform-wrap">
+              <table class="platform-table">
+                <thead>
+                  <tr>
+                    <th>Platform</th>
+                    <th>Purpose</th>
+                    <th>Status</th>
+                    <th>Output available?</th>
+                    <th>Finding / current evidence</th>
+                    <th>Limitation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Semrush</td>
+                    <td>SEO audit + AI visibility</td>
+                    <td>Tested</td>
+                    <td>Screenshots / dashboards</td>
+                    <td>
+                      AI score 14; 1 mention; 0 citations; Site Health 90%; 14
+                      errors, 93 warnings, 48 crawled pages
+                    </td>
+                    <td>
+                      No detailed URL/error export in supplied material; tool
+                      scores are vendor-defined.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Ahrefs</td>
+                    <td>SEO + Brand Radar / AI mentions</td>
+                    <td>Partial</td>
+                    <td>Project/dashboard screenshot only</td>
+                    <td>No clear complete AI checker result recorded.</td>
+                    <td>Do not present a numerical Ahrefs AI baseline.</td>
+                  </tr>
+                  <tr>
+                    <td>Profound</td>
+                    <td>GEO prompt tracking / sources</td>
+                    <td>Not run</td>
+                    <td>No</td>
+                    <td>No Hinton result available.</td>
+                    <td>Trial not started / no supplied output.</td>
+                  </tr>
+                  <tr>
+                    <td>Peec AI</td>
+                    <td>GEO visibility / position / sentiment</td>
+                    <td>Not run</td>
+                    <td>No</td>
+                    <td>No Hinton result available.</td>
+                    <td>
+                      Free GEO report was planned but not submitted/received.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Otterly.AI</td>
+                    <td>GEO coverage / prompts / citations</td>
+                    <td>Tested</td>
+                    <td>15-page PDF, 21 Dec 2026</td>
+                    <td>
+                      2.2% coverage; 1.0 position; one displayed prompt at 33%;
+                      181 report-wide citations across source categories (not
+                      all Hinton-owned).
+                    </td>
+                    <td>
+                      All engines/India/15 prompts; no sentiment or
+                      previous-period comparison.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Scrunch</td>
+                    <td>Estimated AI presence / competitors</td>
+                    <td>Partial</td>
+                    <td>Values transcribed in discovery notes</td>
+                    <td>
+                      Hinton 8%; Runway 90%; Synthesia 85%; HeyGen 80%; Wonder
+                      Dynamics 65%.
+                    </td>
+                    <td>
+                      Estimated mention rate; no complete original report
+                      located in current package.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>AthenaHQ</td>
+                    <td>GEO visibility / citation workflows</td>
+                    <td>Not run</td>
+                    <td>No</td>
+                    <td>No Hinton result available.</td>
+                    <td>Access/credits not confirmed.</td>
+                  </tr>
+                  <tr>
+                    <td>Writesonic</td>
+                    <td>AEO/GEO visibility + content workflow</td>
+                    <td>Not run</td>
+                    <td>No</td>
+                    <td>No Hinton result available.</td>
+                    <td>Trial terms/payment requirements not verified.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tiny">
+              “Not run” means no Hinton-specific vendor output is available in the supplied evidence. It
+              does not mean the platform lacks the capability. SerpApi homepage
+              extraction is a separate research utility.
+            </p>
+            <p class="tiny">
+              History: the original 21 Dec test plan marked all eight as not
+              run; this table reflects later reports/screenshots. <a href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Open original plan</a> · <a href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Open evidence review</a>.
+            </p>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Original 8-platform test plan ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Platform research & methodology ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Walk through each row, especially the four not run. Explain what
+              the intended evaluation was: Semrush and Ahrefs for SEO/AI
+              visibility; Profound, Peec and Otterly for GEO; Scrunch for AI
+              presence/agent experience; AthenaHQ for AI visibility workflows;
+              Writesonic for AEO/GEO and content. Make it explicit that this is
+              a tool discovery, not a benchmark of all eight with identical
+              prompts.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>04 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="5">
+          <div class="slide-head">
+            <span class="kicker">AUDIT METHODOLOGY</span
+            ><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">01 · THREE AUDIT DIMENSIONS</div>
+            <h1>SEO, AEO and GEO are related—but not interchangeable</h1>
+            <div class="three-cards audit-cards">
+              <div class="feature seo">
+                <div class="tag">WEBSITE READINESS</div>
+                <h3>Technical SEO</h3>
+                <p>
+                  Can crawlers access, understand and index the important pages?
+                  Are the technical signals coherent?
+                </p>
+                <small>Sources: crawler · GSC · PSI / CrUX</small>
+              </div>
+              <div class="feature aeo">
+                <div class="tag">ANSWER QUALITY</div>
+                <h3>AEO</h3>
+                <p>
+                  Does the website clearly and credibly answer the questions
+                  customers ask?
+                </p>
+                <small
+                  >Sources: page content · structured data · content
+                  evaluation</small
+                >
+              </div>
+              <div class="feature geo">
+                <div class="tag">OBSERVED AI PRESENCE</div>
+                <h3>GEO</h3>
+                <p>
+                  Do selected AI experiences mention, recommend or cite the
+                  brand for relevant prompts?
+                </p>
+                <small
+                  >Sources: controlled prompts · provider responses ·
+                  citations</small
+                >
+              </div>
+            </div>
+            <div class="callout">
+              No universal combined SEO+AEO+GEO score in the first release.
+              Missing provider data is not a zero and failed calls are excluded
+              from visibility denominators.
+            </div>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Audit automation design ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">SEO / AEO / GEO dimensions ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              This is a core methodological point. A technically sound website
+              may still be absent from AI answers. A brand may be mentioned but
+              not cited. A citation may be present without an explicit
+              recommendation. Keep all of those measures separate.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>05 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="6">
+          <div class="slide-head">
+            <span class="kicker">INTEGRATIONS</span
+            ><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">01 · DATA SOURCES & PROVIDERS</div>
+            <h1>Use the right source for the question</h1>
+            <div class="source-grid">
+              <div>
+                <h3>First-party / authorised</h3>
+                <ul>
+                  <li>Website crawler (Crawlee; HTTP-first)</li>
+                  <li>Google Search Console</li>
+                  <li>Google Analytics 4</li>
+                  <li>PageSpeed Insights / CrUX</li>
+                </ul>
+              </div>
+              <div>
+                <h3>AI answer collection</h3>
+                <ul>
+                  <li>OpenAI Responses API + web search</li>
+                  <li>Gemini generateContent + Search grounding</li>
+                  <li>Claude Messages API + web search</li>
+                  <li>Perplexity Agent API / web search</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Optional third-party data</h3>
+                <ul>
+                  <li>Backlink / SERP datasets</li>
+                  <li>Specialist GEO monitoring</li>
+                  <li>Only when a documented gap justifies the cost</li>
+                </ul>
+                <p class="tiny">
+                  No paid SEO/GEO vendor subscription is assumed in the base
+                  cost model.
+                </p>
+              </div>
+            </div>
+            <div class="callout">
+              Provider APIs are observations of those API surfaces—not proof of
+              identical consumer-app answers. We record provider, model, prompt,
+              locale, time and tool mode.
+            </div>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="../../docs/04-integrations/chunk-2/2_Data_Sources_and_Integrations_Specification.md" target="_blank" rel="noopener">Data source specification ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.4-AI_Platform_Integrations.md" target="_blank" rel="noopener">AI platform integrations ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Describe source hierarchy. Own crawler and authorised first-party
+              accounts offer repeatable data. AI providers are adapters.
+              Optional data vendors can supplement, but never define
+              BrandRankPilot's proprietary score. Mention the
+              API-versus-consumer-app distinction and the fact that provider
+              coverage, terms and tool availability change.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>06 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="7"><div class="slide-head"><span class="kicker">HINTON TODAY</span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHERE HINTON STANDS</div><h1>Three separate lenses. One clear baseline.</h1><p class="lead">The supplied evidence shows promising website foundations and some AI discovery—but not enough to claim broad search or AI visibility.</p>
+<div class="position-grid">
+ <article class="position-card seo"><span class="position-kicker">01 · TECHNICAL SEO</span><div class="position-status">Foundations visible · live health not fully verified</div><ul><li>Homepage title, description, canonical, robots and social metadata are present in the supplied source snapshot.</li><li>Organization / LocalBusiness and WebSite structured data are present.</li><li>Semrush reports <b>14 errors, 93 warnings and 48 crawled pages</b>; affected URLs and issue details are still missing.</li><li>GSC, GA4 and PSI/CrUX evidence has not been supplied.</li></ul><span class="category-pill">SEO · Verification needed</span></article>
+ <article class="position-card aeo"><span class="position-kicker">02 · AEO CONTENT QUALITY</span><div class="position-status">Promising structure · needs stronger proof</div><ul><li>Clear positioning: “human-directed, AI-executed”.</li><li>Distinct service pages, a six-step production process and customer FAQs appear in the supplied source snapshot.</li><li>Organization, LocalBusiness, Service, FAQPage, HowTo and Breadcrumb schema are generated in source.</li><li>Permissioned case studies and verifiable client outcomes can strengthen answer quality and trust.</li></ul><span class="category-pill">AEO · Qualitative review only</span></article>
+ <article class="position-card geo"><span class="position-kicker">03 · GEO VISIBILITY</span><div class="position-status">Some AI discovery · sparse prompt coverage</div><ul><li>Otterly reports <b>2.2% coverage</b> over 15 India prompts.</li><li>One displayed high-intent TVC prompt reached 33%; most other displayed prompts were 0%.</li><li>Hinton's TVC page and homepage appear in the citation-change list.</li><li>No previous-period trend or engine-level baseline is available in this report.</li></ul><span class="category-pill">GEO · Single-date vendor snapshot</span></article>
+</div>
+<div class="callout">Keep SEO, AEO and GEO separate. Technical readiness does not guarantee AI recommendations; content structure does not prove answer-engine visibility.</div>
+<div class="reference-links"><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Open consolidated Hinton evidence ↗</a><a class="reference-link" href="evidence/Semrush_and_more.docx" target="_blank" rel="noopener">Website source & vendor evidence ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Explain that the site has foundations worth building on, not a clean bill of health. The Site Health score and AI visibility are different measures. AEO is a qualitative source review, not a measured score. GEO is a limited vendor snapshot. We need GSC/GA4 and detailed crawl exports to establish business outcomes.</p></aside><div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
+<section class="slide" data-num="8">
+          <div class="slide-head">
+            <span class="kicker">OTTERLY FINDINGS</span
+            ><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">02 · OTTERLY REPORT · 21 DEC 2026</div>
+            <h1>Low coverage overall—with one clear prompt opportunity</h1>
+            <div class="report-kpis">
+              <div class="stat amber">
+                <strong>2.2%</strong><span>Brand coverage</span
+                ><small>15 prompts · India</small>
+              </div>
+              <div class="stat blue">
+                <strong>1.0</strong><span>Brand position</span
+                ><small>Vendor-reported</small>
+              </div>
+              <div class="stat">
+                <strong>—</strong><span>Sentiment</span
+                ><small>No data available</small>
+              </div>
+              <div class="stat">
+                <strong>0</strong><span>Previous periods</span
+                ><small>No trend comparison</small>
+              </div>
+            </div>
+            <div class="prompt-chart">
+              <div class="chart-head">
+                <b>Top 10 prompts displayed in report</b
+                ><span>One prompt at 33% · nine at 0%</span>
+              </div>
+              <div class="bar-row">
+                <label
+                  >AI filmmaking companies for broadcast-quality TVCs</label
+                >
+                <div class="bartrack"><i style="width: 33%"></i></div>
+                <b>33%</b>
+              </div>
+              <div class="bar-row">
+                <label>AI storyboards / animatics speed up pitching</label>
+                <div class="bartrack"><i style="width: 0%"></i></div>
+                <b>0%</b>
+              </div>
+              <div class="bar-row">
+                <label>Studios delivering TVCs without physical shoots</label>
+                <div class="bartrack"><i style="width: 0%"></i></div>
+                <b>0%</b>
+              </div>
+              <div class="bar-row">
+                <label>How to get a first AI TV commercial made</label>
+                <div class="bartrack"><i style="width: 0%"></i></div>
+                <b>0%</b>
+              </div>
+              <div class="bar-row">
+                <label>Best AI studios for ad films</label>
+                <div class="bartrack"><i style="width: 0%"></i></div>
+                <b>0%</b>
+              </div>
+              <div class="bar-row">
+                <label>AI brand and product film specialists</label>
+                <div class="bartrack"><i style="width: 0%"></i></div>
+                <b>0%</b>
+              </div>
+              <div class="bar-row">
+                <label>AI micro-dramas and viewer retention</label>
+                <div class="bartrack"><i style="width: 0%"></i></div>
+                <b>0%</b>
+              </div>
+              <div class="bar-row">
+                <label>Feature films and commercials</label>
+                <div class="bartrack"><i style="width: 0%"></i></div>
+                <b>0%</b>
+              </div>
+              <div class="bar-row">
+                <label>4K cinematic AI commercials</label>
+                <div class="bartrack"><i style="width: 0%"></i></div>
+                <b>0%</b>
+              </div>
+              <div class="bar-row">
+                <label>AI film studio for a product launch</label>
+                <div class="bartrack"><i style="width: 0%"></i></div>
+                <b>0%</b>
+              </div>
+            </div>
+            <div class="callout">
+              Interpretation: Hinton appears for a relevant high-intent TVC
+              question, but presence is sparse across the tracked sample. The
+              report is a one-date snapshot, not a trend or market-wide ranking.
+            </div>
+            <p class="tiny">
+              Source: <a href="evidence/OtterlyAI_Hinton_Brand_Report_2026-12-21.pdf" target="_blank" rel="noopener">open the original 15-page Otterly report</a>. Values shown are vendor-reported; the 33% figure is one displayed prompt, not the overall 2.2% rate.
+            </p>
+          </div>
+          <div class="evidence-visual"><a class="evidence-image" href="evidence/OtterlyAI_Hinton_Brand_Report_2026-12-21.pdf" target="_blank" rel="noopener"><img src="evidence/Otterly_Citation_Changes_Screenshot.png" alt="Otterly citation changes from Hinton report"><span>Open 15-page original report ↗</span></a><div class="evidence-caption"><b>What this tells us</b><p>Hinton has a relevant prompt foothold, but one strong prompt cannot represent market-wide visibility. The report has no prior period, so it is a baseline snapshot only.</p></div></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Use the report's actual filter context: All engines, India, 15
+              prompts, last 14 days, generated on 21 December. The brand
+              coverage card on page 2 rounds to 2%, while page 3 shows 2.2%.
+              Position 1.0 is vendor-defined and sentiment is unavailable. The
+              report has no prior period. Page 4 displays the top 10 prompts:
+              one at 33%, nine at 0%. Do not extrapolate the top 10 to all 15
+              without the raw prompt list.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>08 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="9">
+          <div class="slide-head">
+            <span class="kicker">CITATION ANALYSIS</span
+            ><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">02 · OTTERLY CITATION ECOSYSTEM</div>
+            <h1>181 report-wide citations: interpret the source mix</h1>
+            <div class="donut-panel">
+              <div
+                class="donut"
+                role="img"
+                aria-label="Otterly citation source categories"
+              >
+                <div class="donut-centre">
+                  <b>181</b><small>citations</small>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div>
+                  <i style="background: #47d4c2"></i><b>Brand</b
+                  ><strong>81%</strong>
+                </div>
+                <div>
+                  <i style="background: #7ca9ff"></i><b>Video</b
+                  ><strong>7%</strong>
+                </div>
+                <div>
+                  <i style="background: #b59aff"></i><b>News / Media</b
+                  ><strong>5%</strong>
+                </div>
+                <div>
+                  <i style="background: #f5bd69"></i><b>Blogs / Personal</b
+                  ><strong>3%</strong>
+                </div>
+                <div>
+                  <i style="background: #e58fc8"></i><b>Social</b
+                  ><strong>2%</strong>
+                </div>
+                <div>
+                  <i style="background: #7fd19c"></i><b>Government / NGO</b
+                  ><strong>2%</strong>
+                </div>
+                <div>
+                  <i style="background: #a9b9ca"></i><b>Education</b
+                  ><strong>&lt;1%</strong>
+                </div>
+              </div>
+            </div>
+            <p class="tiny">
+              Category percentages are rounded vendor classifications. The
+              simplified ring shows the six reported whole-percent categories;
+              Education was reported as &lt;1% and is not drawn to scale. “Brand”
+              is not Hinton-owned-domain share.
+            </p>
+            <div class="domain-list">
+              <h3>Top reported domain coverage</h3>
+              <div class="domain-bar">
+                <span>hintonstudios.com</span><i><b style="width: 100%"></b></i
+                ><strong>16%</strong>
+              </div>
+              <div class="domain-bar">
+                <span>amblefilms.in</span><i><b style="width: 56.2%"></b></i
+                ><strong>9%</strong>
+              </div>
+              <div class="domain-bar">
+                <span>youtube.com</span><i><b style="width: 56.2%"></b></i
+                ><strong>9%</strong>
+              </div>
+              <div class="domain-bar">
+                <span>sartajfilms.com</span><i><b style="width: 56.2%"></b></i
+                ><strong>9%</strong>
+              </div>
+              <div class="domain-bar">
+                <span>runway.com</span><i><b style="width: 43.8%"></b></i
+                ><strong>7%</strong>
+              </div>
+              <div class="domain-bar">
+                <span>animaticmedia.com</span><i><b style="width: 43.8%"></b></i
+                ><strong>7%</strong>
+              </div>
+              <div class="domain-bar">
+                <span>dreamshot.io</span><i><b style="width: 43.8%"></b></i
+                ><strong>7%</strong>
+              </div>
+              <div class="domain-bar">
+                <span>motionx.in</span><i><b style="width: 43.8%"></b></i
+                ><strong>7%</strong>
+              </div>
+              <p class="tiny">
+                Otterly's vendor category "Brand" is not the same as
+                Hinton-owned-domain share. Hintonstudios.com separately shows
+                16% domain coverage. These are answer-source metrics, not
+                backlink or referral-traffic share.
+              </p>
+                <p class="tiny">
+                  <a href="evidence/OtterlyAI_Hinton_Brand_Report_2026-12-21.pdf" target="_blank" rel="noopener">Open original Otterly report</a> · <a href="evidence/Otterly_Citation_Changes_Screenshot.png" target="_blank" rel="noopener">Open source chart screenshot</a>.
+                </p>
+            </div>
+            <div class="callout">
+              Hinton's TVC service page was listed as cited 6 times and the
+              homepage 3 times in the citation-change section. The report also
+              contained 162 URL results in the selected view; this is not the
+              same as the 181 citations total.
+            </div>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="evidence/OtterlyAI_Hinton_Brand_Report_2026-12-21.pdf" target="_blank" rel="noopener">Original Otterly report · pages 9–14 ↗</a><a class="reference-link" href="evidence/Otterly_Citation_Changes_Screenshot.png" target="_blank" rel="noopener">Citation-change screenshot ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Use this as a source-discovery slide, not a competitor
+              leaderboard. The source category is 81% “Brand” according to
+              Otterly's taxonomy. We should inspect which sites are in that
+              category and how authoritative they are before drawing a quality
+              conclusion. Top domain coverage: Hinton 16%, Amble Films 9%,
+              YouTube 9%, Sartaj Films 9%, Runway 7%, Animatic Media 7%,
+              Dreamshot 7%, MotionX 7%. Citation change list showed Hinton's TVC
+              page with 6 and homepage with 3. These are citation counts in the
+              vendor report. No referral traffic or backlinks are implied.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>09 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="10">
+          <div class="slide-head">
+            <span class="kicker">VENDOR SIGNALS</span
+            ><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">02 · OTHER VENDOR OUTPUTS</div>
+            <h1>
+              Three additional signals—kept in their own measurement systems
+            </h1>
+            <div class="vendor-columns">
+              <div class="vendor-box">
+                <div class="tag">SEMRUSH · AI CHECKER</div>
+                <div class="big-number">14</div>
+                <p>AI Visibility Score</p>
+                <div class="mini-kpis">
+                  <span><b>1</b> mention</span><span><b>0</b> citations</span
+                  ><span><b>697</b> audience reach</span>
+                </div>
+                <small
+                  >Screenshot transcription. The vendor-selected metaphysic.ai
+                  comparison showed score 26, 61 mentions and 1.6M reach.</small
+                >
+                <a class="source-exhibit" href="evidence/semrush-ai-visibility-overview.png" target="_blank" rel="noopener">
+                  <img src="evidence/semrush-ai-visibility-overview.png" alt="Original Semrush AI visibility screenshot" loading="lazy" />
+                  <span>Open source screenshot</span>
+                </a>
+                <a href="evidence/semrush-ai-competitor-comparison.png" target="_blank" rel="noopener">View vendor comparison exhibit ↗</a>
+              </div>
+              <div class="vendor-box">
+                <div class="tag">SEMRUSH · SITE AUDIT</div>
+                <div class="big-number">90%</div>
+                <p>Site Health</p>
+                <div class="mini-kpis">
+                  <span><b>14</b> errors</span><span><b>93</b> warnings</span
+                  ><span><b>48</b> pages</span
+                  ><span><b>6</b> Authority Score</span>
+                </div>
+                <small
+                  >Vendor dashboard screenshot. Detailed affected URLs were not
+                  included.</small
+                >
+                <a class="source-exhibit" href="evidence/semrush-site-performance-and-health.png" target="_blank" rel="noopener">
+                  <img src="evidence/semrush-site-performance-and-health.png" alt="Original Semrush Site Health screenshot" loading="lazy" />
+                  <span>Open Site Health exhibit</span>
+                </a>
+              </div>
+              <div class="vendor-box">
+                <div class="tag">SCRUNCH · ESTIMATED MENTION RATE</div>
+                <div class="rankbars">
+                  <div>
+                    <span>Runway</span><i><b style="width: 90%"></b></i
+                    ><strong>90%</strong>
+                  </div>
+                  <div>
+                    <span>Synthesia</span><i><b style="width: 85%"></b></i
+                    ><strong>85%</strong>
+                  </div>
+                  <div>
+                    <span>HeyGen</span><i><b style="width: 80%"></b></i
+                    ><strong>80%</strong>
+                  </div>
+                  <div>
+                    <span>Wonder Dynamics</span><i><b style="width: 65%"></b></i
+                    ><strong>65%</strong>
+                  </div>
+                  <div>
+                    <span>Hinton Studios</span><i><b style="width: 8%"></b></i
+                    ><strong>8%</strong>
+                  </div>
+                </div>
+                <small
+                  >Values recorded in discovery notes from supplied screenshot;
+                  no complete Scrunch report available here.</small
+                >
+                <a class="source-exhibit" href="evidence/scrunch-estimated-mention-rate.png" target="_blank" rel="noopener">
+                  <img src="evidence/scrunch-estimated-mention-rate.png" alt="Original Scrunch estimated mention-rate screenshot" loading="lazy" />
+                  <span>Open estimate exhibit</span>
+                </a>
+              </div>
+            </div>
+            <div class="callout">
+              Do not compare Semrush 14, Otterly 2.2% and Scrunch 8%
+              numerically. They are different vendor metrics, cohorts and
+              methods.
+            </div>
+          </div>
+          <div class="evidence-gallery">
+<a href="evidence/semrush-ai-visibility-overview.png" target="_blank" rel="noopener"><img src="evidence/semrush-ai-visibility-overview.png" alt="Semrush AI visibility screenshot"><span>Semrush AI visibility ↗</span></a>
+<a href="evidence/semrush-site-performance-and-health.png" target="_blank" rel="noopener"><img src="evidence/semrush-site-performance-and-health.png" alt="Semrush site health screenshot"><span>Semrush Site Health ↗</span></a>
+<a href="evidence/scrunch-estimated-mention-rate.png" target="_blank" rel="noopener"><img src="evidence/scrunch-estimated-mention-rate.png" alt="Scrunch estimated mention rate screenshot"><span>Scrunch estimate ↗</span></a>
+<a href="evidence/ahrefs-project-overview.png" target="_blank" rel="noopener"><img src="evidence/ahrefs-project-overview.png" alt="Ahrefs partial project screenshot"><span>Ahrefs partial evidence ↗</span></a>
+</div><div class="reference-links"><a class="reference-link" href="evidence/Semrush_Ahrefs_Scrunch_Source_Screenshots.docx" target="_blank" rel="noopener">Original Semrush / Ahrefs / Scrunch evidence file ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              This slide triangulates, it does not average. Semrush AI
+              Visibility Score 14, 1 mention, zero citations, audience reach
+              697; metaphysic.ai appeared in the vendor-selected comparison as
+              score 26, 61 mentions and 1.6M reach. Separate Semrush Site Audit screenshot showed Site
+              Health 90%, 14 errors, 93 warnings, 48 crawled pages, Authority
+              Score 6. The Scrunch estimate gives Hinton 8% versus larger AI
+              platforms. Runway, Synthesia, HeyGen and Wonder Dynamics are AI
+              creation platforms—not necessarily direct service-company
+              competitors. Label the comparison accordingly.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>10 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="11">
+          <div class="slide-head">
+            <span class="kicker">RECOMMENDATIONS</span
+            ><span class="timing">2 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">02 · IMPROVEMENT OPPORTUNITIES</div>
+            <h1>
+              Start with verified blockers; then strengthen proof and coverage
+            </h1>
+            <div class="priority-list">
+              <div class="priority high">
+                <span>HIGH</span>
+                <div>
+                  <b>Inspect all 14 Semrush errors and 93 warnings</b
+                  ><small
+                    >Export affected URLs, issue type and severity. Fix verified
+                    issues on core service, portfolio and contact pages
+                    first.</small
+                  >
+                </div>
+                <em>SEO</em>
+              </div>
+              <div class="priority high">
+                <span>HIGH</span>
+                <div>
+                  <b>Connect GSC and GA4 read-only</b
+                  ><small
+                    >Establish query, landing-page, country, conversion and
+                    key-event baselines; confirm property and event
+                    quality.</small
+                  >
+                </div>
+                <em>SEO / measurement</em>
+              </div>
+              <div class="priority high">
+                <span>HIGH</span>
+                <div>
+                  <b>Run a controlled GEO baseline</b
+                  ><small
+                    >35 high-intent prompts × 4 APIs × 3 repeats. Track mention,
+                    recommendation, owned citation and accuracy.</small
+                  >
+                </div>
+                <em>GEO</em>
+              </div>
+              <div class="priority high">
+                <span>HIGH</span>
+                <div>
+                  <b>Publish verified case studies</b
+                  ><small
+                    >Turn Tata 1mg, Domino’s and Kookie &amp; Kandy work into
+                    permissioned proof pages with process, deliverables and
+                    outcomes that can be supported.</small
+                  >
+                </div>
+                <em>AEO / GEO</em>
+              </div>
+              <div class="priority MID">
+                <span>MID</span>
+                <div>
+                  <b>Close prompt-level content gaps</b
+                  ><small
+                    >Deepen answers around first AI TVC, no-shoot production,
+                    animatics, product launches and micro-drama use
+                    cases.</small
+                  >
+                </div>
+                <em>AEO</em>
+              </div>
+              <div class="priority MID">
+                <span>MID</span>
+                <div>
+                  <b>Build credible third-party sources</b
+                  ><small
+                    >Earn relevant editorial, partner, client and industry
+                    references; expand the citation ecosystem without fabricated
+                    mentions.</small
+                  >
+                </div>
+                <em>GEO</em>
+              </div>
+              <div class="priority low">
+                <span>LOW</span>
+                <div>
+                  <b>Verify sitemap freshness and locale metadata</b
+                  ><small
+                    >Replace hard-coded last-modified dates with accurate update
+                    data; confirm en_IN / en_US intent.</small
+                  >
+                </div>
+                <em>SEO</em>
+              </div>
+            </div>
+            <p class="tiny">
+              No current evidence supports classifying a specific technical
+              error as Critical. Priority here reflects recommended sequencing
+              and business leverage, pending URL-level verification.
+            </p>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Hinton evidence & recommendations ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Discovery context ↗</a><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Audit methodology ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Explain why HIGH means address early based on likely leverage, not
+              that the evidence already proves a catastrophic defect. The
+              Semrush dashboard has counts without detailed issue descriptions.
+              First retrieve the URL-level export, then classify. GSC/GA4 are
+              missing, so we do not yet know search queries, clicks, organic
+              leads or conversion quality. GEO baseline uses fixed prompts and
+              repeats. Case studies are based on actual client work but need
+              permission and verified outcome data. The sitemap source code uses
+              fixed lastModified values; verify emitted sitemap and actual
+              update dates before change. There are no confirmed critical
+              technical errors in the supplied evidence.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>11 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="12">
+          <div class="slide-head">
+            <span class="kicker">ROADMAP</span><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">02 · PROPOSED 30 / 60 / 90-DAY SEQUENCE</div>
+            <h1>A staged roadmap from baseline to measurable improvement</h1>
+            <p class="tiny">Indicative timing only; depends on Hinton authorization, data access, owner approval and delivery capacity.</p>
+            <div class="roadmap">
+              <div class="road">
+                <div class="when">DAYS 0–14</div>
+                <h3>Verify &amp; establish baseline</h3>
+                <ul>
+                  <li>Obtain Semrush issue export</li>
+                  <li>Connect GSC + GA4</li>
+                  <li>Run approved technical crawl</li>
+                  <li>Freeze 35 prompt set and repeat protocol</li>
+                </ul>
+                <small
+                  >Success: complete source coverage and reproducible
+                  baseline.</small
+                >
+              </div>
+              <div class="road">
+                <div class="when">DAYS 15–30</div>
+                <h3>Fix high-value pages</h3>
+                <ul>
+                  <li>Resolve confirmed crawl/index/meta issues</li>
+                  <li>Improve top service-page answer sections</li>
+                  <li>Validate structured data and sitemap</li>
+                  <li>Create one approved case study</li>
+                </ul>
+                <small
+                  >Success: fewer verified high-priority issues; better page
+                  clarity.</small
+                >
+              </div>
+              <div class="road">
+                <div class="when">DAYS 31–60</div>
+                <h3>Strengthen proof &amp; sources</h3>
+                <ul>
+                  <li>Publish more approved case studies</li>
+                  <li>Build video transcripts and answer assets</li>
+                  <li>Earn relevant third-party references</li>
+                  <li>Re-test prompts across providers</li>
+                </ul>
+                <small
+                  >Success: more complete answers and additional credible
+                  citations.</small
+                >
+              </div>
+              <div class="road">
+                <div class="when">DAYS 61–90+</div>
+                <h3>Measure, learn, iterate</h3>
+                <ul>
+                  <li>Repeat matched SEO/AEO/GEO cohorts</li>
+                  <li>Compare prompt coverage and citation sources</li>
+                  <li>Track organic traffic and qualified enquiries</li>
+                  <li>Retire low-impact actions; reprioritise</li>
+                </ul>
+                <small
+                  >Success: documented before/after observations and business
+                  signals.</small
+                >
+              </div>
+            </div>
+            <div class="callout">
+              Directly measure verified crawl issues, page/content coverage and
+              matched prompt observations. Traffic and qualified leads require
+              GSC/GA4 access and reliable event setup. Rankings, AI mentions,
+              citations and recommendations can change independently; no outcome
+              is guaranteed.
+            </div>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Hinton evidence & roadmap ↗</a><a class="reference-link" href="../../docs/08-delivery/Implementation_Blueprint.md" target="_blank" rel="noopener">Product implementation sequencing ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              The roadmap is staged. Days 0–14 close the evidence gaps. Days
+              15–30 resolve verified high-impact issues and add stronger answers
+              to priority service pages. Days 31–60 build case studies and
+              third-party sources. Days 61–90 onward is a continuous measurement
+              loop. Report both search visibility measures and downstream
+              business outcomes when tracking has been configured. Do not
+              guarantee recommendations or traffic uplift.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>12 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="13">
+          <div class="slide-head">
+            <span class="kicker">SUCCESS MEASUREMENT</span
+            ><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">02 · HOW WE WILL MEASURE IMPROVEMENT</div>
+            <h1>Separate leading indicators from business outcomes</h1>
+            <div class="metric-grid">
+              <div class="metric">
+                <b>Technical SEO</b
+                ><span
+                  >crawl coverage · status/errors · indexability signals ·
+                  canonical consistency · CWV</span
+                ><small
+                  >Directly measurable from crawl, GSC and PSI/CrUX.</small
+                >
+              </div>
+              <div class="metric">
+                <b>AEO</b
+                ><span
+                  >question coverage · answer completeness · evidence quality ·
+                  entity consistency</span
+                ><small
+                  >Measured through versioned rubric + human review.</small
+                >
+              </div>
+              <div class="metric">
+                <b>GEO</b
+                ><span
+                  >mention rate · explicit recommendation rate · owned-domain
+                  citation rate · factual accuracy</span
+                ><small
+                  >Measured against valid repeated answers and fixed
+                  cohorts.</small
+                >
+              </div>
+              <div class="metric">
+                <b>Business outcomes</b
+                ><span
+                  >organic clicks · qualified visits · lead events · enquiry
+                  quality</span
+                ><small
+                  >Needs GSC/GA4 access and properly configured events.</small
+                >
+              </div>
+            </div>
+            <div class="callout">
+              Directly measurable: crawl errors, metadata, answer completeness,
+              test mention/citation observations. Uncertain: future AI
+              recommendations, citation growth and rankings. Long-term:
+              qualified demand and conversion impact, which require attribution
+              and time.
+            </div>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Measurement definitions ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.1-Google_Search_Console_Integration.md" target="_blank" rel="noopener">GSC integration ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.2-Google_Analytics_4_Integration.md" target="_blank" rel="noopener">GA4 integration ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              This is the control plan. The early leading indicators are crawl
+              and content quality. GEO outputs are probabilistic and must use
+              fixed prompt sets and repeats. Business value is ultimately
+              qualified traffic and enquiries, which cannot be attributed from a
+              visibility score alone. No guarantees. We need access to Analytics
+              and conversion events to connect the technical work to commercial
+              outcomes.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>13 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="14">
+          <div class="slide-head">
+            <span class="kicker">ARCHITECTURE</span
+            ><span class="timing">5 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">01 · HIGH-LEVEL ARCHITECTURE</div>
+            <h1>The approved design: one platform, specialised engines, trusted evidence</h1>
+            <div class="arch-mini">
+              <div class="arch-row">
+                <div class="arch-node customer">
+                  Brand owner<br /><small
+                    >brand, website, market, competitors</small
+                  >
+                </div>
+                <span class="arr">→</span>
+                <div class="arch-node customer">
+                  Dashboard + Clerk<br /><small
+                    >sign-in · setup · reports</small
+                  >
+                </div>
+              </div>
+              <div class="arch-row">
+                <div class="arch-node core">
+                  NestJS modular monolith<br /><small
+                    >tenant access · orchestration · audit services</small
+                  >
+                </div>
+                <span class="arr">→</span>
+                <div class="arch-node core">
+                  Workers + adapters<br /><small
+                    >crawler · APIs · AI prompts</small
+                  >
+                </div>
+              </div>
+              <div class="arch-row split">
+                <div class="arch-node current">
+                  Technical SEO<br /><small>Phase-one vertical slice</small>
+                </div>
+                <div class="arch-node future">
+                  AEO content quality<br /><small>planned capability</small>
+                </div>
+                <div class="arch-node future">
+                  GEO visibility<br /><small>planned capability</small>
+                </div>
+                <div class="arch-node future">
+                  Competitor intelligence<br /><small>planned capability</small>
+                </div>
+              </div>
+              <div class="arch-row">
+                <div class="arch-node data">
+                  PostgreSQL + RLS<br /><small
+                    >tenant-safe records · history</small
+                  >
+                </div>
+                <div class="arch-node data">
+                  Redis + BullMQ<br /><small>asynchronous jobs</small>
+                </div>
+                <div class="arch-node data">
+                  Local files → S3<br /><small
+                    >raw evidence · report artifacts</small
+                  >
+                </div>
+              </div>
+              <div class="arch-row external">
+                <span>Website</span><span>GSC / GA4 / PSI / CrUX</span
+                ><span>OpenAI / Gemini / Claude / Perplexity</span
+                ><span>Optional third-party data</span>
+              </div>
+            </div>
+            <div class="legend-row">
+              <span>● agreed foundation / phase-one</span
+              ><span>● later planned capability</span
+              ><span>● external source</span>
+            </div>
+            <div class="callout">
+              Approved architecture: modular monolith + independently scalable
+              workers. The AI and external API adapters are designed, not
+              connected yet.
+            </div>
+          </div>
+          <div class="design-image-strip">
+<a class="design-image" href="../../docs/04-integrations/assets/BrandRankPilot_AI_Chunk2_Visual_Diagrams/2_4_fig01_ai_provider_architecture.png" target="_blank" rel="noopener"><img src="../../docs/04-integrations/assets/BrandRankPilot_AI_Chunk2_Visual_Diagrams/2_4_fig01_ai_provider_architecture.png" alt="AI provider architecture diagram"><span>AI provider adapter design ↗</span></a>
+<a class="design-image" href="../../docs/04-integrations/assets/BrandRankPilot_AI_Section_2.5_Visual_Diagrams/fig10_complete_dataflow.gv.png" target="_blank" rel="noopener"><img src="../../docs/04-integrations/assets/BrandRankPilot_AI_Section_2.5_Visual_Diagrams/fig10_complete_dataflow.gv.png" alt="First-party collection complete data flow"><span>First-party evidence data flow ↗</span></a>
+</div>
+<div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/HLD.md" target="_blank" rel="noopener">HLD · approved design ↗</a><a class="reference-link" href="../../docs/02-architecture/LLD.md" target="_blank" rel="noopener">LLD · engineering detail ↗</a><a class="reference-link" href="../../docs/08-delivery/Implementation_Blueprint.md" target="_blank" rel="noopener">Implementation blueprint ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Walk top to bottom. The customer sets up a brand and connects
+              authorised sources. The NestJS platform orchestrates work. The
+              first vertical slice is the crawler, evidence layer, deterministic
+              Technical SEO rules and report. AEO and GEO are separate engines
+              planned for later phases. We use PostgreSQL as the system of
+              record, Redis/BullMQ for jobs and a replaceable storage adapter.
+              Four AI providers are behind adapters, not hard-coded into
+              business logic. Point to the separate architecture HTML for
+              detailed inspection.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>14 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="15">
+          <div class="slide-head">
+            <span class="kicker">WORKFLOW</span
+            ><span class="timing">2 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">01 · END-TO-END WORKFLOW</div>
+            <h1>From sign-up to an evidence-backed action plan</h1>
+            <div class="steps">
+              <div class="step">
+                <b>1</b>
+                <div>
+                  <strong>Onboard</strong
+                  ><small
+                    >Brand name, domain, services, location, audience and
+                    approved competitors.</small
+                  >
+                </div>
+              </div>
+              <div class="step">
+                <b>2</b>
+                <div>
+                  <strong>Connect sources</strong
+                  ><small
+                    >Website access plus optional customer-authorised GSC, GA4
+                    and performance sources.</small
+                  >
+                </div>
+              </div>
+              <div class="step">
+                <b>3</b>
+                <div>
+                  <strong>Collect evidence</strong
+                  ><small
+                    >Discover URLs, fetch pages, capture raw snapshots and
+                    source provenance.</small
+                  >
+                </div>
+              </div>
+              <div class="step">
+                <b>4</b>
+                <div>
+                  <strong>Evaluate separately</strong
+                  ><small
+                    >Technical SEO, AEO content quality and GEO visibility each
+                    use distinct methods.</small
+                  >
+                </div>
+              </div>
+              <div class="step">
+                <b>5</b>
+                <div>
+                  <strong>Diagnose &amp; prioritise</strong
+                  ><small
+                    >Link each issue to evidence, impact, confidence, effort and
+                    dependencies.</small
+                  >
+                </div>
+              </div>
+              <div class="step">
+                <b>6</b>
+                <div>
+                  <strong>Approve &amp; improve</strong
+                  ><small
+                    >Human-approved website/content changes; retain action
+                    history.</small
+                  >
+                </div>
+              </div>
+              <div class="step">
+                <b>7</b>
+                <div>
+                  <strong>Re-measure</strong
+                  ><small
+                    >Compare like-for-like runs and show what changed and what
+                    remains uncertain.</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">End-to-end audit workflow ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.5-First_Party_Data_Collection.md" target="_blank" rel="noopener">Crawler and collection design ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Explain the customer experience rather than implementation
+              details. A customer starts with the website and brand facts.
+              First-party collection is separate from AI answer testing. Each
+              source has its own status, so a failed GSC call doesn't become a
+              negative SEO result. The customer receives an evidence-backed
+              report and a prioritised list. Any publishing or external change
+              is approval-gated.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>15 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="16">
+          <div class="slide-head">
+            <span class="kicker">TRADE-OFFS</span
+            ><span class="timing">3 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">01 · ARCHITECTURE TRADE-OFFS</div>
+            <h1>Strong control and flexibility—at a real operational cost</h1>
+            <div class="trade-grid">
+              <div class="trade">
+                <h3>Advantages</h3>
+                <ul>
+                  <li>
+                    <b>Control:</b> own evidence, methodology, history and
+                    recommendations.
+                  </li>
+                  <li>
+                    <b>Flexibility:</b> provider adapters reduce lock-in and
+                    allow model changes.
+                  </li>
+                  <li>
+                    <b>Scalability:</b> modular monolith + separate workers
+                    scales by workload.
+                  </li>
+                  <li>
+                    <b>Differentiation:</b> SEO + AEO + GEO in one explainable
+                    workflow.
+                  </li>
+                  <li>
+                    <b>Optimisation:</b> route simple analysis to lower-cost
+                    models; reserve stronger models for hard tasks.
+                  </li>
+                </ul>
+              </div>
+              <div class="trade risk">
+                <h3>Risks &amp; mitigations</h3>
+                <ul>
+                  <li>
+                    <b>Operational complexity:</b> staged MVP, managed services,
+                    observability and runbooks.
+                  </li>
+                  <li>
+                    <b>AI cost variability:</b> per-tenant budgets, search-call
+                    caps, token metering and retries control.
+                  </li>
+                  <li>
+                    <b>GEO volatility:</b> repeated prompts, dated cohorts,
+                    model/channel separation and confidence labels.
+                  </li>
+                  <li>
+                    <b>Provider limits:</b> capability registry, quotas, backoff
+                    and partial-run reporting.
+                  </li>
+                  <li>
+                    <b>Data quality:</b> provenance, evidence checks, human
+                    review and explicit unknown states.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="callout">
+              Assessment: appropriate for a product whose core value is evidence
+              and repeatable measurement—provided we build in stages and do not
+              attempt every integration and automation capability at once.
+            </div>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/HLD.md" target="_blank" rel="noopener">Architecture decisions & trade-offs ↗</a><a class="reference-link" href="../../docs/09-security-operations/Infrastructure_Plan.md" target="_blank" rel="noopener">Infrastructure approach ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Be honest. The platform has real engineering complexity. Its
+              reason to exist is to own the normalised evidence, methodology and
+              improvement loop rather than just resell vendor metrics. The
+              architecture is suitable for the current stage: a modular monolith
+              avoids premature microservices while background workers isolate
+              crawl and AI load. Do not promise a completely autonomous
+              optimisation engine. Public-facing changes remain human-approved.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>16 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="17"><div class="slide-head"><span class="kicker">PRODUCT PREVIEW</span><span class="timing">1 min</span></div><div class="slide-body"><div class="eyebrow">EXPLORE THE PROTOTYPE SCREENS</div><h1>The design is not just a document. Explore the product experience.</h1><p class="lead">These interactive screens help make the intended customer journey tangible. They are design prototypes—not a deployed product.</p>
+<div class="prototype-grid">
+<a class="prototype-card" href="../prototypes/stitch/overview/code.html" target="_blank" rel="noopener"><span>01</span><b>Overview dashboard</b><small>Brand pulse, metrics and next actions</small><em>Open prototype ↗</em></a>
+<a class="prototype-card" href="../prototypes/stitch/ai_visibility/code.html" target="_blank" rel="noopener"><span>02</span><b>AI visibility</b><small>Mentions, citations and provider insights</small><em>Open prototype ↗</em></a>
+<a class="prototype-card" href="../prototypes/stitch/website_audit/code.html" target="_blank" rel="noopener"><span>03</span><b>Website audit</b><small>Technical findings and audit evidence</small><em>Open prototype ↗</em></a>
+<a class="prototype-card" href="../prototypes/stitch/competitors/code.html" target="_blank" rel="noopener"><span>04</span><b>Competitors</b><small>Competitive landscape and comparisons</small><em>Open prototype ↗</em></a>
+<a class="prototype-card" href="../prototypes/stitch/reports/code.html" target="_blank" rel="noopener"><span>05</span><b>Reports</b><small>Evidence-backed reporting experience</small><em>Open prototype ↗</em></a>
+<a class="prototype-card" href="../prototypes/stitch/optimization_tasks/code.html" target="_blank" rel="noopener"><span>06</span><b>Optimization tasks</b><small>Prioritised actions and progress</small><em>Open prototype ↗</em></a>
+<a class="prototype-card" href="../prototypes/stitch/content_studio/code.html" target="_blank" rel="noopener"><span>07</span><b>Content studio</b><small>Content ideas and approval workflow</small><em>Open prototype ↗</em></a>
+<a class="prototype-card" href="../prototypes/stitch/brand_settings/code.html" target="_blank" rel="noopener"><span>08</span><b>Brand settings</b><small>Brand, domain and configuration</small><em>Open prototype ↗</em></a>
+</div>
+<div class="callout">Open only the screen relevant to the discussion. The prototype directory also contains design-system notes and component direction.</div>
+<div class="reference-links"><a class="reference-link" href="../prototypes/stitch/brandrankpilot_ai_design_system.md" target="_blank" rel="noopener">Design-system notes ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Show the prototypes as a preview of the customer experience, not as implemented capabilities. Open the overview first, then AI visibility and reports if the audience wants a closer look. The prototype screens are separate HTML pages and open in a new tab.</p></aside><div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
+<section class="slide" data-num="18"><div class="slide-head"><span class="kicker">OWNER DECISION</span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHAT SHOULD WE DO NEXT?</div><h1>Don't choose between SaaS and Hinton. Sequence them.</h1><p class="lead">Hinton can be the lighthouse pilot that proves the workflow. The SaaS product should remain the long-term asset—but we should earn the right to build more of it through a focused pilot.</p>
+<div class="decision-grid">
+<article class="decision-option"><span class="position-kicker">OPTION A</span><h3>SaaS-first</h3><p>Continue broad product implementation immediately.</p><ul><li>Builds reusable platform capability.</li><li>Higher risk of building before the workflow is proven.</li><li>Requires engineering investment before customer outcomes are demonstrated.</li></ul></article>
+<article class="decision-option"><span class="position-kicker">OPTION B</span><h3>Hinton-only</h3><p>Focus entirely on improving Hinton's digital presence.</p><ul><li>Can produce a quicker client improvement programme.</li><li>Validates real recommendations and business value.</li><li>Risks becoming one-off consulting without reusable product assets.</li></ul></article>
+<article class="decision-option recommended"><span class="recommended-label">RECOMMENDED</span><span class="position-kicker">OPTION C</span><h3>Staged: Hinton + SaaS</h3><p>Use Hinton to validate the first repeatable workflow; build only the minimum reusable SaaS slice.</p><ul><li>Start with Hinton's data access, verified fixes and controlled GEO baseline.</li><li>Document repeatable steps and evidence structures.</li><li>Then implement crawl → evidence → technical SEO → report as the first SaaS slice.</li></ul></article>
+</div>
+<div class="next-steps">
+<div><b>1 · Secure inputs</b><small>Semrush issue export, GSC, GA4, PSI/CrUX and permissioned case-study facts.</small></div>
+<div><b>2 · Agree pilot success</b><small>Priority URLs, 35 prompts, provider/locale settings, owners and re-test date.</small></div>
+<div><b>3 · Run a focused improvement sprint</b><small>Fix verified issues, strengthen service answers and build credible proof.</small></div>
+<div><b>4 · Productise what repeats</b><small>Turn evidence collection, rules, findings and reporting into reusable SaaS modules.</small></div>
+</div>
+<div class="callout">Decision requested: approve the staged pilot approach and Hinton data-access work before committing to a full production build.</div></div><aside class="speaker-notes"><b>Presenter notes</b><p>The best business path is not a false either/or. Hinton gives us a real environment to validate the audit method, recommendation quality and outcome measurement. Keep the SaaS thesis, but don't rush into every module. First prove a repeatable workflow with Hinton, then automate the parts that repeat. Ask the owners to approve the pilot access and staged implementation principle.</p></aside><div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
+<section class="slide" data-num="19"><div class="slide-head"><span class="kicker">SAAS COST</span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHAT DOES CONTINUING THE SAAS PRODUCT COST?</div><h1>Build locally first. Pay for production when we are ready.</h1><div class="cost-stage">
+<div class="cost-stage-primary"><span class="position-kicker">NOW · BUILD / VALIDATE LOCALLY</span><strong>₹0</strong><small>Initial recurring infrastructure target. Local PostgreSQL, Redis, crawler and file storage; Clerk Hobby. Developer time and salaries are separate.</small></div>
+<div class="cost-stage-arrow">→</div>
+<div class="cost-stage-secondary"><span class="position-kicker">LATER · PAID PRODUCTION</span><strong>Scale with customers</strong><small>Cloud hosting, managed database and queue, storage, monitoring, crawling and AI usage.</small></div>
+</div>
+<div class="scenario-cards simple-costs">
+<div class="scenario"><span>SMALL · 10 BRANDS</span><b>$1.17k–$1.66k</b><small>per month · about $117–166 / brand</small></div>
+<div class="scenario"><span>MEDIUM · 50 BRANDS</span><b>$2.48k–$3.50k</b><small>per month · about $50–70 / brand</small></div>
+<div class="scenario"><span>GROWTH · 100 BRANDS</span><b>$4.36k–$6.10k</b><small>per month · about $44–61 / brand</small></div>
+</div>
+<div class="cost-driver-row"><div><b>Mostly fixed / step-fixed</b><small>Core compute, database, queue, load balancing, monitoring and developer seats.</small></div><div><b>Grows with usage</b><small>AI runs and search calls, crawl/browser work, storage and data transfer.</small></div></div>
+<details class="cost-detail"><summary>What is included—and what is not</summary><div class="cost-detail-body"><p><b>Planning assumptions:</b> 35 GEO prompts × 4 providers × 3 repeats × 4 weekly cycles (1,680 provider runs per brand/month); around 2,000 page fetches per brand/month; 30 pages with monthly content analysis. Includes a $20–25 per-brand AI allowance and two developer Copilot seats.</p><p><b>Indicative model only:</b> Infrastructure is a planning range, not a configured AWS Pricing Calculator quote. USD/month before taxes and currency conversion. Not a binding vendor quotation.</p><p><b>Not included:</b> engineering salaries, customer support, sales/marketing, GST/taxes, optional SEO/GEO vendor subscriptions, proxies, high-volume coding-agent overages and customer-specific integrations.</p><p>Actual usage should be metered per brand; budgets should cap prompts, repeats, crawl depth, browser rendering and search tool calls.</p></div></details>
+<div class="reference-links"><a class="reference-link" href="../../docs/09-security-operations/Infrastructure_Plan.md" target="_blank" rel="noopener">Infrastructure plan ↗</a><a class="reference-link" href="https://calculator.aws/" target="_blank" rel="noopener">AWS Pricing Calculator ↗</a><a class="reference-link" href="https://platform.openai.com/pricing/" target="_blank" rel="noopener">OpenAI API prices ↗</a><a class="reference-link" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API prices ↗</a><a class="reference-link" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude API prices ↗</a><a class="reference-link" href="https://docs.perplexity.ai/docs/getting-started/pricing" target="_blank" rel="noopener">Perplexity API prices ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Keep the cost discussion simple. Today the approved path is local-first with a zero recurring infrastructure target. The three production scenarios are planning ranges from the existing cost model, not vendor quotations. The main variable is AI query volume and crawling. Staffing and third-party data subscriptions are not included. A real AWS Pricing Calculator estimate is needed before production commitment.</p></aside><div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
+<section class="slide" data-num="20">
+          <div class="slide-head">
+            <span class="kicker">CLOSING</span
+            ><span class="timing">45 sec</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">CLOSE · OWNER DISCUSSION</div>
+            <h1>A focused next step can validate the entire opportunity</h1>
+            <p class="lead">
+              BrandRankPilot AI gives a business a clear view of how it is
+              discovered, represented and cited—and an evidence-backed plan for
+              what to improve next.
+            </p>
+            <div class="closing-grid">
+              <div>
+                <b>For BrandRankPilot AI</b
+                ><span
+                  >Build the first vertical slice. Prove evidence quality and
+                  tenant-safe measurement before expanding integrations.</span
+                >
+              </div>
+              <div>
+                <b>For Hinton Studios</b
+                ><span
+                  >Verify the technical issue list, gain first-party data
+                  access, expand high-intent content proof and start a
+                  controlled GEO baseline.</span
+                >
+              </div>
+            </div>
+            <div class="closing-line">
+              No guaranteed AI rankings. No opaque scores. Evidence, actions and
+              re-measurement.
+            </div>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Product discovery ↗</a><a class="reference-link" href="../../docs/02-architecture/HLD.md" target="_blank" rel="noopener">Approved architecture ↗</a><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Hinton evidence and roadmap ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Close by asking the owners to align on the product's scope and the
+              Hinton pilot's next data-access steps. Don't imply the product is
+              ready to onboard customers. Ask permission to proceed with
+              obtaining the Semrush detail export, GSC/GA4 access and an agreed
+              GEO test protocol. The company owner should understand the
+              production cost envelope and what assumptions would change it.
+            </p>
+          </aside>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>20 / 20</span>
+          </div>
+        </section>
+</main>
+      <dialog id="contentsDialog" aria-labelledby="contentsTitle">
+        <div class="contents-head">
+          <div>
+            <p>OWNER DEMO · NAVIGATION</p>
+            <h2 id="contentsTitle">Follow the story</h2>
+          </div>
+          <button class="contents-close" id="closeContents" aria-label="Close contents">×</button>
+        </div>
+        <div class="contents-intro">Jump to any part. The full story is designed to be followed by scrolling.</div><div class="contents-list" id="contentsList"></div>
+      </dialog>
+    </div>
+    <script>
+const allSlides=[...document.querySelectorAll(".slide")];
+let index=0;
+const progress=document.querySelector(".progress i");
+const counter=document.querySelector("#counter");
+const contentsDialog=document.querySelector("#contentsDialog");
+const contentsList=document.querySelector("#contentsList");
+const notesButton=document.querySelector("#notes");
+function updateActive(n,hash=true){
+ index=Math.max(0,Math.min(allSlides.length-1,n));
+ allSlides.forEach((slide,i)=>{slide.classList.toggle("active",i===index);if(i===index)slide.setAttribute("aria-current","step");else slide.removeAttribute("aria-current");});
+ progress.style.width=((index+1)/allSlides.length)*100+"%";
+ counter.textContent=(index+1)+" / "+allSlides.length;
+ const footer=allSlides[index].querySelector(".slide-foot span:last-child");
+ if(footer)footer.textContent=String(index+1).padStart(2,"0")+" / "+String(allSlides.length).padStart(2,"0");
+ if(hash)history.replaceState(null,"","#step-"+(index+1));
+}
+function show(n){const target=Math.max(0,Math.min(allSlides.length-1,n));allSlides[target].scrollIntoView({behavior:"smooth",block:"start"});updateActive(target);}
+function renderContents(){
+ contentsList.replaceChildren();
+ allSlides.forEach((slide,i)=>{const button=document.createElement("button"),num=document.createElement("span"),title=document.createElement("b"),timing=document.createElement("small");num.textContent=String(i+1).padStart(2,"0");title.textContent=slide.querySelector("h1")?.textContent.trim()||"Untitled section";timing.textContent=slide.querySelector(".timing")?.textContent.trim()||"";button.append(num,title,timing);button.addEventListener("click",()=>{show(i);contentsDialog.close();});contentsList.append(button);});
+}
+document.querySelector("#contents").addEventListener("click",()=>{renderContents();contentsDialog.showModal();});
+document.querySelector("#closeContents").addEventListener("click",()=>contentsDialog.close());
+document.querySelector("#prev").addEventListener("click",()=>show(index-1));
+document.querySelector("#next").addEventListener("click",()=>show(index+1));
+notesButton.addEventListener("click",()=>{const open=document.body.classList.toggle("notes-open");notesButton.setAttribute("aria-pressed",String(open));});
+document.addEventListener("keydown",e=>{
+ if(contentsDialog.open)return;
+ if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+ if(["ArrowDown","PageDown"," "].includes(e.key)){e.preventDefault();show(index+1);}
+ else if(["ArrowUp","PageUp"].includes(e.key)){e.preventDefault();show(index-1);}
+ else if(e.key.toLowerCase()==="n"){const open=document.body.classList.toggle("notes-open");notesButton.setAttribute("aria-pressed",String(open));}
+ else if(e.key.toLowerCase()==="c"){renderContents();contentsDialog.showModal();}
+ else if(e.key==="Home")show(0);else if(e.key==="End")show(allSlides.length-1);
+});
+const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible)updateActive(allSlides.indexOf(visible.target),false);},{threshold:[0.25,0.5,0.75]});
+allSlides.forEach(slide=>observer.observe(slide));
+const step=Number(location.hash.match(/(?:step|slide)-(\d+)/)?.[1]);
+if(step>0&&step<=allSlides.length){index=step-1;allSlides[index].scrollIntoView({behavior:"instant",block:"start"});}
+updateActive(index,false);
+</script>
+  </body>
+</html>
