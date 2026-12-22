@@ -1,0 +1,310 @@
+original_or_derived_name,archive_path,type
+Chart.csv,01_GSC/extracted_exports/Coverage-all-known-pages-2026-12-22/Chart.csv,extracted/derived
+Critical issues.csv,01_GSC/extracted_exports/Coverage-all-known-pages-2026-12-22/Critical issues.csv,extracted/derived
+Metadata.csv,01_GSC/extracted_exports/Coverage-all-known-pages-2026-12-22/Metadata.csv,extracted/derived
+Non-critical issues.csv,01_GSC/extracted_exports/Coverage-all-known-pages-2026-12-22/Non-critical issues.csv,extracted/derived
+Chart.csv,01_GSC/extracted_exports/Coverage-sitemap-scope-2026-12-22/Chart.csv,extracted/derived
+Critical issues.csv,01_GSC/extracted_exports/Coverage-sitemap-scope-2026-12-22/Critical issues.csv,extracted/derived
+Metadata.csv,01_GSC/extracted_exports/Coverage-sitemap-scope-2026-12-22/Metadata.csv,extracted/derived
+Non-critical issues.csv,01_GSC/extracted_exports/Coverage-sitemap-scope-2026-12-22/Non-critical issues.csv,extracted/derived
+Chart.csv,01_GSC/extracted_exports/HTTPS-2026-12-22/Chart.csv,extracted/derived
+Table.csv,01_GSC/extracted_exports/HTTPS-2026-12-22/Table.csv,extracted/derived
+Chart.csv,01_GSC/extracted_exports/Performance-on-Search-2026-12-22/Chart.csv,extracted/derived
+Countries.csv,01_GSC/extracted_exports/Performance-on-Search-2026-12-22/Countries.csv,extracted/derived
+Devices.csv,01_GSC/extracted_exports/Performance-on-Search-2026-12-22/Devices.csv,extracted/derived
+Filters.csv,01_GSC/extracted_exports/Performance-on-Search-2026-12-22/Filters.csv,extracted/derived
+Pages.csv,01_GSC/extracted_exports/Performance-on-Search-2026-12-22/Pages.csv,extracted/derived
+Queries.csv,01_GSC/extracted_exports/Performance-on-Search-2026-12-22/Queries.csv,extracted/derived
+Search appearance.csv,01_GSC/extracted_exports/Performance-on-Search-2026-12-22/Search appearance.csv,extracted/derived
+hintonstudios.com-Coverage-2026-12-22 (1).zip,01_GSC/original_exports/Coverage-all-known-pages-2026-12-22.zip,original upload or copied evidence
+hintonstudios.com-Coverage-2026-12-22.zip,01_GSC/original_exports/Coverage-sitemap-scope-2026-12-22.zip,original upload or copied evidence
+hintonstudios.com-Https-2026-12-22.zip,01_GSC/original_exports/HTTPS-2026-12-22.zip,original upload or copied evidence
+hintonstudios.com-Performance-on-Search-2026-12-22.zip,01_GSC/original_exports/Performance-on-Search-2026-12-22.zip,original upload or copied evidence
+234712.jpg,01_GSC/screenshots/01-performance-queries-export-menu.jpg,original upload or copied evidence
+234721.jpg,01_GSC/screenshots/02-domain-property-and-sitemap-navigation.jpg,original upload or copied evidence
+234724.jpg,01_GSC/screenshots/03-core-web-vitals-report.jpg,original upload or copied evidence
+234726.jpg,01_GSC/screenshots/04-search-console-achievements.jpg,original upload or copied evidence
+234728.jpg,01_GSC/screenshots/05-search-console-navigation.jpg,original upload or copied evidence
+image(3).webp,01_GSC/screenshots/06-redirect-validation-details.webp,original upload or copied evidence
+image(4).webp,01_GSC/screenshots/07-redirect-examples.webp,original upload or copied evidence
+image(5).webp,01_GSC/screenshots/08-not-found-404-examples.webp,original upload or copied evidence
+image(6).webp,01_GSC/screenshots/09-404-report-sitemap-scope.webp,original upload or copied evidence
+Events_Event_name.csv,02_GA4/exports/Events_Event_name.csv,original upload or copied evidence
+Pages_and_screens_Page_path_and_screen_class.csv,02_GA4/exports/Pages_and_screens_Page_path_and_screen_class.csv,original upload or copied evidence
+Traffic_acquisition_Session_primary_channel_group_(Default_Channel_Group).csv,02_GA4/exports/Traffic_acquisition_Session_primary_channel_group_(Default_Channel_Group).csv,original upload or copied evidence
+View_user_engagement_&_retention_overview.csv,02_GA4/exports/View_user_engagement_&_retention_overview.csv,original upload or copied evidence
+image(7).webp,02_GA4/screenshots/01-web-stream-details.webp,original upload or copied evidence
+image(8).webp,02_GA4/screenshots/02-realtime-zero-users-before-test.webp,original upload or copied evidence
+image(9).webp,02_GA4/screenshots/03-realtime-two-active-users-after-test.webp,original upload or copied evidence
+image(10).webp,02_GA4/screenshots/04-traffic-acquisition-navigation-search.webp,original upload or copied evidence
+image(20261222-122508).webp,02_GA4/screenshots/05-traffic-acquisition-report.webp,original upload or copied evidence
+image(20261222-123504).webp,02_GA4/screenshots/06-landing-page-report-discovery.webp,original upload or copied evidence
+image(20261222-124356).webp,03_GBP/screenshots/01-public-business-profile-listing.webp,original upload or copied evidence
+image(20261222-124634).webp,03_GBP/screenshots/02-management-access-request-pending.webp,original upload or copied evidence
+hintonstudios.com_AIPerformanceOverviewStats_12_22_2026.csv,04_Bing/exports/hintonstudios.com_AIPerformanceOverviewStats_12_22_2026.csv,original upload or copied evidence
+hintonstudios.com_ReferringDomains_12_22_2026.csv,04_Bing/exports/hintonstudios.com_ReferringDomains_12_22_2026.csv,original upload or copied evidence
+hintonstudios.com_SEOAnalysisSummary_2026_12_22.csv,04_Bing/exports/hintonstudios.com_SEOAnalysisSummary_2026_12_22.csv,original upload or copied evidence
+hintonstudios.com_SearchPerformanceOverview_All_12_22_2026.csv,04_Bing/exports/hintonstudios.com_SearchPerformanceOverview_All_12_22_2026.csv,original upload or copied evidence
+hintonstudios.com_SiteExplorerUrls_12_22_2026.csv,04_Bing/exports/hintonstudios.com_SiteExplorerUrls_12_22_2026.csv,original upload or copied evidence
+hintonstudios.com_sitemaps_12_22_2026.csv,04_Bing/exports/hintonstudios.com_sitemaps_12_22_2026.csv,original upload or copied evidence
+hintonstudios.com_IssueDetailsBySeverity_12_22_2026.csv,04_Bing/historical_site_scan/IssueDetailsBySeverity-uploaded-2026-12-22-historical-scan-2026-09-30.csv,original upload or copied evidence
+image(20261222-125246).webp,04_Bing/screenshots/01-bing-webmaster-tools-dashboard.webp,original upload or copied evidence
+Semrush_and_more.docx,05_Vendor_Evidence/docx/Semrush_and_more.docx,original upload or copied evidence
+image1.png,05_Vendor_Evidence/docx_media/image1.png,extracted/derived
+image2.png,05_Vendor_Evidence/docx_media/image2.png,extracted/derived
+image3.png,05_Vendor_Evidence/docx_media/image3.png,extracted/derived
+image4.png,05_Vendor_Evidence/docx_media/image4.png,extracted/derived
+image5.png,05_Vendor_Evidence/docx_media/image5.png,extracted/derived
+image6.png,05_Vendor_Evidence/docx_media/image6.png,extracted/derived
+image7.png,05_Vendor_Evidence/docx_media/image7.png,extracted/derived
+image8.png,05_Vendor_Evidence/docx_media/image8.png,extracted/derived
+Semrush_and_more-extracted.md,05_Vendor_Evidence/docx_text/Semrush_and_more-extracted.md,extracted/derived
+Hintonstudios-Brand-Report-2026-12-21 (1).pdf.txt,05_Vendor_Evidence/pdf_text/Hintonstudios-Brand-Report-2026-12-21 (1).pdf.txt,extracted/derived
+Hintonstudios-Brand-Report-2026-12-21.pdf.txt,05_Vendor_Evidence/pdf_text/Hintonstudios-Brand-Report-2026-12-21.pdf.txt,extracted/derived
+Hintonstudios-Brand-Report-2026-12-21 (1).pdf,05_Vendor_Evidence/pdfs/Hintonstudios-Brand-Report-2026-12-21 (1).pdf,original upload or copied evidence
+Hintonstudios-Brand-Report-2026-12-21.pdf,05_Vendor_Evidence/pdfs/Hintonstudios-Brand-Report-2026-12-21.pdf,original upload or copied evidence
+image(20261221-151806).png,05_Vendor_Evidence/screenshots/01-otterly-domain-coverage-evidence.png,original upload or copied evidence
+image(1).webp,06_Supporting_Design_Screenshots/01-data-source-architecture-slide.webp,original upload or copied evidence
+image(2).webp,06_Supporting_Design_Screenshots/02-hinton-baseline-slide-screenshot.webp,original upload or copied evidence
+image.webp,06_Supporting_Design_Screenshots/03-demo-navigation-controls-screenshot.webp,original upload or copied evidence
+settings.json,07_Website_Source_Snapshot/extracted/hinton-website-0/.claude/settings.json,extracted/derived
+hooks.json,07_Website_Source_Snapshot/extracted/hinton-website-0/.codex/hooks.json,extracted/derived
+.cursorrules,07_Website_Source_Snapshot/extracted/hinton-website-0/.cursorrules,extracted/derived
+.env.example,07_Website_Source_Snapshot/extracted/hinton-website-0/.env.example,extracted/derived
+.gitignore,07_Website_Source_Snapshot/extracted/hinton-website-0/.gitignore,extracted/derived
+AGENTS.md,07_Website_Source_Snapshot/extracted/hinton-website-0/AGENTS.md,extracted/derived
+CLAUDE.md,07_Website_Source_Snapshot/extracted/hinton-website-0/CLAUDE.md,extracted/derived
+HOW_TO_USE.md,07_Website_Source_Snapshot/extracted/hinton-website-0/HOW_TO_USE.md,extracted/derived
+README.md,07_Website_Source_Snapshot/extracted/hinton-website-0/README.md,extracted/derived
+README.md,07_Website_Source_Snapshot/extracted/hinton-website-0/art-source/loader/README.md,extracted/derived
+clean-git.sh,07_Website_Source_Snapshot/extracted/hinton-website-0/clean-git.sh,extracted/derived
+eslint.config.mjs,07_Website_Source_Snapshot/extracted/hinton-website-0/eslint.config.mjs,extracted/derived
+extract.sh,07_Website_Source_Snapshot/extracted/hinton-website-0/extract.sh,extracted/derived
+filter_svg.py,07_Website_Source_Snapshot/extracted/hinton-website-0/filter_svg.py,extracted/derived
+next.config.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/next.config.ts,extracted/derived
+app.json,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/.obsidian/app.json,extracted/derived
+appearance.json,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/.obsidian/appearance.json,extracted/derived
+core-plugins.json,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/.obsidian/core-plugins.json,extracted/derived
+graph.json,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/.obsidian/graph.json,extracted/derived
+workspace.json,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/.obsidian/workspace.json,extracted/derived
+README.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/README.md,extracted/derived
+data-flow.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/architecture/data-flow.md,extracted/derived
+environment-variables.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/architecture/environment-variables.md,extracted/derived
+folder-structure.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/architecture/folder-structure.md,extracted/derived
+system-overview.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/architecture/system-overview.md,extracted/derived
+tech-stack.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/architecture/tech-stack.md,extracted/derived
+README.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/backend/README.md,extracted/derived
+api-architecture.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/backend/api-architecture.md,extracted/derived
+changelog.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/changelog.md,extracted/derived
+decisions-log.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/decisions-log.md,extracted/derived
+animation-system.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/animation-system.md,extracted/derived
+blog-cover-prompts.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/blog-cover-prompts.md,extracted/derived
+client-logo-sources.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/client-logo-sources.md,extracted/derived
+component-conventions.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/component-conventions.md,extracted/derived
+animation-springs.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/components/animation-springs.md,extracted/derived
+common.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/components/common.md,extracted/derived
+ui.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/components/ui.md,extracted/derived
+design-system.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/design-system.md,extracted/derived
+home-page.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/home-page.md,extracted/derived
+hooks.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/hooks.md,extracted/derived
+html-semantics.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/html-semantics.md,extracted/derived
+journal-artwork.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/journal-artwork.md,extracted/derived
+launch-readiness.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/launch-readiness.md,extracted/derived
+routing.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/routing.md,extracted/derived
+seo-metadata.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/seo-metadata.md,extracted/derived
+service-pages.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/service-pages.md,extracted/derived
+smooth-scroll.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/smooth-scroll.md,extracted/derived
+text-engine-reference.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/text-engine-reference.md,extracted/derived
+text-engine.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/text-engine.md,extracted/derived
+utils.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/frontend/utils.md,extracted/derived
+README.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/meta/README.md,extracted/derived
+changelog.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/meta/changelog.md,extracted/derived
+decisions-log.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/meta/decisions-log.md,extracted/derived
+tech-stack.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/tech-stack.md,extracted/derived
+adr-note.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/templates/adr-note.md,extracted/derived
+component-note.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/templates/component-note.md,extracted/derived
+hook-note.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/templates/hook-note.md,extracted/derived
+ai-agent-guide.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/workflows/ai-agent-guide.md,extracted/derived
+generic-layout-prompt.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/workflows/generic-layout-prompt.md,extracted/derived
+new-page.md,07_Website_Source_Snapshot/extracted/hinton-website-0/obsidian/workflows/new-page.md,extracted/derived
+package-lock.json,07_Website_Source_Snapshot/extracted/hinton-website-0/package-lock.json,extracted/derived
+package.json,07_Website_Source_Snapshot/extracted/hinton-website-0/package.json,extracted/derived
+postcss.config.mjs,07_Website_Source_Snapshot/extracted/hinton-website-0/postcss.config.mjs,extracted/derived
+.gitkeep,07_Website_Source_Snapshot/extracted/hinton-website-0/public/assets/.gitkeep,extracted/derived
+form-delivery.test.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/scripts/form-delivery.test.ts,extracted/derived
+generate-service-navigation.mjs,07_Website_Source_Snapshot/extracted/hinton-website-0/scripts/generate-service-navigation.mjs,extracted/derived
+google-conversions.test.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/scripts/google-conversions.test.ts,extracted/derived
+google-tag.test.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/scripts/google-tag.test.ts,extracted/derived
+meta-contact.test.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/scripts/meta-contact.test.ts,extracted/derived
+resend-mail.test.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/scripts/resend-mail.test.ts,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/about/page.tsx,extracted/derived
+route.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/api/contact/route.ts,extracted/derived
+route.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/api/video-report/route.ts,extracted/derived
+apple-icon.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/apple-icon.tsx,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/audio-samples/page.tsx,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/blog/[slug]/page.tsx,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/blog/page.tsx,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/contact/page.tsx,extracted/derived
+error.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/error.tsx,extracted/derived
+globals.css,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/globals.css,extracted/derived
+icon.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/icon.tsx,extracted/derived
+layout.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/layout.tsx,extracted/derived
+manifest.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/manifest.ts,extracted/derived
+not-found.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/not-found.tsx,extracted/derived
+opengraph-image.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/opengraph-image.tsx,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/page.tsx,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/privacy-policy/page.tsx,extracted/derived
+robots.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/robots.ts,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/services/[slug]/page.tsx,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/services/page.tsx,extracted/derived
+sitemap.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/sitemap.ts,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/terms-and-conditions/page.tsx,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/testimonials/trendloud/page.tsx,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/thank-you/page.tsx,extracted/derived
+twitter-image.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/twitter-image.tsx,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/video-marketing-report/page.tsx,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/work/[slug]/page.tsx,extracted/derived
+page.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/app/work/page.tsx,extracted/derived
+analytics.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/analytics/analytics.tsx,extracted/derived
+canvas-particles.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/animation/canvas-particles.tsx,extracted/derived
+animated-var-text-tag.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/animation/springs/animated-var-text-tag.tsx,extracted/derived
+handle.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/animation/springs/handle.tsx,extracted/derived
+hover.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/animation/springs/hover.tsx,extracted/derived
+in-view.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/animation/springs/in-view.tsx,extracted/derived
+progress-trigger.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/animation/springs/progress-trigger.tsx,extracted/derived
+spring-trigger.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/animation/springs/spring-trigger.tsx,extracted/derived
+spring.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/animation/springs/spring.tsx,extracted/derived
+article-card.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/blog/article-card.tsx,extracted/derived
+article-engagement.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/blog/article-engagement.tsx,extracted/derived
+editorial-shell.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/blog/editorial-shell.tsx,extracted/derived
+Cookie.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/Cookie/Cookie.tsx,extracted/derived
+CookieBanner.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/Cookie/CookieBanner.tsx,extracted/derived
+CookieButton.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/Cookie/CookieButton.tsx,extracted/derived
+CookiePreferencesModal.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/Cookie/CookiePreferencesModal.tsx,extracted/derived
+LazyCookie.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/Cookie/LazyCookie.tsx,extracted/derived
+cookieStore.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/Cookie/cookieStore.ts,extracted/derived
+index.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/Cookie/index.ts,extracted/derived
+connect-modal.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/connect-modal.tsx,extracted/derived
+drifting-strip.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/drifting-strip.tsx,extracted/derived
+film-player.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/film-player.tsx,extracted/derived
+glass-play-button.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/glass-play-button.tsx,extracted/derived
+adaptive-grid.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/grid/adaptive-grid.tsx,extracted/derived
+grid.config.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/grid/grid.config.ts,extracted/derived
+index.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/grid/index.ts,extracted/derived
+reduced-motion.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/reduced-motion.tsx,extracted/derived
+share-video.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/share-video.tsx,extracted/derived
+site-overlays.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/site-overlays.tsx,extracted/derived
+skeleton-image.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/skeleton-image.tsx,extracted/derived
+skeleton-loader.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/skeleton-loader.tsx,extracted/derived
+skeleton-video.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/skeleton-video.tsx,extracted/derived
+social-links.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/social-links.tsx,extracted/derived
+video-modal.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/common/video-modal.tsx,extracted/derived
+enquiry-form.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/contact/enquiry-form.tsx,extracted/derived
+form-feedback.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/contact/form-feedback.tsx,extracted/derived
+appear.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/ui/appear.tsx,extracted/derived
+arrow-button.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/ui/arrow-button.tsx,extracted/derived
+audio-player.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/ui/audio-player.tsx,extracted/derived
+container.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/ui/container.tsx,extracted/derived
+eyebrow.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/ui/eyebrow.tsx,extracted/derived
+flare-media.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/ui/flare-media.tsx,extracted/derived
+icon-arrow.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/ui/icon-arrow.tsx,extracted/derived
+in-view-video.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/ui/in-view-video.tsx,extracted/derived
+reveal-on-load.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/ui/reveal-on-load.tsx,extracted/derived
+text-reveal.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/components/ui/text-reveal.tsx,extracted/derived
+article-types.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/data/article-types.ts,extracted/derived
+articles.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/data/articles.ts,extracted/derived
+audio-samples.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/data/audio-samples.ts,extracted/derived
+clients.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/data/clients.ts,extracted/derived
+featured-articles.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/data/featured-articles.ts,extracted/derived
+home.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/data/mocks/home.ts,extracted/derived
+services.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/data/mocks/services.ts,extracted/derived
+work.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/data/mocks/work.ts,extracted/derived
+service-navigation.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/data/service-navigation.ts,extracted/derived
+social-links.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/data/social-links.ts,extracted/derived
+testimonial.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/data/testimonial.ts,extracted/derived
+env.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/env.ts,extracted/derived
+use-dynamic-in-view.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/animation/use-dynamic-in-view.ts,extracted/derived
+use-in-view-ref.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/animation/use-in-view-ref.ts,extracted/derived
+use-loop-in-view.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/animation/use-loop-in-view.ts,extracted/derived
+use-progress-trigger.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/animation/use-progress-trigger.ts,extracted/derived
+use-render-loop.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/animation/use-render-loop.ts,extracted/derived
+use-spring-trigger.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/animation/use-spring-trigger.ts,extracted/derived
+user-resize-loop.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/animation/user-resize-loop.ts,extracted/derived
+use-scroll.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/smooth-scroll/use-scroll.ts,extracted/derived
+use-adaptive-grid.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/use-adaptive-grid.ts,extracted/derived
+use-enquiry-form.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/use-enquiry-form.ts,extracted/derived
+use-loader.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/use-loader.ts,extracted/derived
+use-showreel-layout.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/use-showreel-layout.ts,extracted/derived
+use-window-size.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/hooks/use-window-size.ts,extracted/derived
+scroll-layout.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/layouts/scroll-layout.tsx,extracted/derived
+ticker.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/animation/ticker.ts,extracted/derived
+index.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/api/index.ts,extracted/derived
+api-client.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/api-client.ts,extracted/derived
+brand.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/brand.ts,extracted/derived
+enquiry-receipt.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/enquiry-receipt.ts,extracted/derived
+form-delivery.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/form-delivery.ts,extracted/derived
+google-conversions.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/google-conversions.ts,extracted/derived
+google-tag.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/google-tag.ts,extracted/derived
+loader-config.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/loader-config.ts,extracted/derived
+mail.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/mail.ts,extracted/derived
+media-posters.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/media-posters.ts,extracted/derived
+meta-contact.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/meta-contact.ts,extracted/derived
+meta-conversions.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/meta-conversions.ts,extracted/derived
+resend-mail.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/resend-mail.ts,extracted/derived
+site.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/site.ts,extracted/derived
+config.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/springs/config.ts,extracted/derived
+submission-guard.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/submission-guard.ts,extracted/derived
+website-audit.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/website-audit.ts,extracted/derived
+whatsapp.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/lib/whatsapp.ts,extracted/derived
+use-ui-store.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/store/use-ui-store.ts,extracted/derived
+use-video-store.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/store/use-video-store.ts,extracted/derived
+index.css,07_Website_Source_Snapshot/extracted/hinton-website-0/src/style/index.css,extracted/derived
+springs.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/types/springs.ts,extracted/derived
+coords.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/utils/animation/coords.ts,extracted/derived
+is-bot.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/utils/is-bot.ts,extracted/derived
+lvh.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/utils/lvh.ts,extracted/derived
+math.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/utils/math.ts,extracted/derived
+scroll-to.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/utils/scroll-to.ts,extracted/derived
+generate-page-metadata.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/utils/seo/generate-page-metadata.ts,extracted/derived
+structured-data.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/utils/seo/structured-data.ts,extracted/derived
+geometry.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/utils/showreel/geometry.ts,extracted/derived
+timeline.ts,07_Website_Source_Snapshot/extracted/hinton-website-0/src/utils/showreel/timeline.ts,extracted/derived
+blog.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/blog.tsx,extracted/derived
+contact.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/contact.tsx,extracted/derived
+editorial.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/editorial.tsx,extracted/derived
+client-logo-marquee.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/client-logo-marquee.tsx,extracted/derived
+client-strip.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/client-strip.tsx,extracted/derived
+client-testimonial.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/client-testimonial.tsx,extracted/derived
+cta-block.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/cta-block.tsx,extracted/derived
+featured-articles.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/featured-articles.tsx,extracted/derived
+marquee.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/marquee.tsx,extracted/derived
+project-planner.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/project-planner.tsx,extracted/derived
+seo-capabilities.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/seo-capabilities.tsx,extracted/derived
+seo-faq.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/seo-faq.tsx,extracted/derived
+seo-footer.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/seo-footer.tsx,extracted/derived
+seo-how-to.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/seo-how-to.tsx,extracted/derived
+services-menu.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/services-menu.tsx,extracted/derived
+showreel-stage.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/showreel-stage.tsx,extracted/derived
+site-header.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/site-header.tsx,extracted/derived
+starting-points.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home/starting-points.tsx,extracted/derived
+home.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/home.tsx,extracted/derived
+privacy-policy.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/privacy-policy.tsx,extracted/derived
+report-form.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/report-form.tsx,extracted/derived
+report-view.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/report-view.tsx,extracted/derived
+service-cta.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/services/service-cta.tsx,extracted/derived
+service-faq.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/services/service-faq.tsx,extracted/derived
+service-hero.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/services/service-hero.tsx,extracted/derived
+service-media-wall.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/services/service-media-wall.tsx,extracted/derived
+service-narrative.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/services/service-narrative.tsx,extracted/derived
+service-process.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/services/service-process.tsx,extracted/derived
+service-view.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/services/service-view.tsx,extracted/derived
+services-index-view.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/services/services-index-view.tsx,extracted/derived
+site-map-view.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/site-map/site-map-view.tsx,extracted/derived
+testimonial-watch.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/testimonial-watch.tsx,extracted/derived
+thank-you.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/thank-you.tsx,extracted/derived
+film-view.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/work/film-view.tsx,extracted/derived
+work-view.tsx,07_Website_Source_Snapshot/extracted/hinton-website-0/src/views/work/work-view.tsx,extracted/derived
+trace_logo.py,07_Website_Source_Snapshot/extracted/hinton-website-0/trace_logo.py,extracted/derived
+tsconfig.json,07_Website_Source_Snapshot/extracted/hinton-website-0/tsconfig.json,extracted/derived
+hinton-website-0.zip,07_Website_Source_Snapshot/hinton-website-0.zip,original upload or copied evidence
+README.md,README.md,original upload or copied evidence
