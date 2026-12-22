@@ -1316,14 +1316,14 @@
       }
     
 /* Funnel / scroll-story presentation. */
-html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:62px}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory;scroll-snap-stop:normal;scroll-padding-top:62px}
 body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
 .deck{height:auto!important;min-height:100%;display:block!important}
 .topbar{position:sticky;top:0;z-index:40;height:58px;background:#06101df2;backdrop-filter:blur(14px)}
 .topbar-sub{color:#7f9bb7;font-weight:600;letter-spacing:.08em}
 .progress{position:sticky;top:58px;z-index:39}
 .slides{display:block!important;position:static!important;height:auto!important;min-height:0!important;overflow:visible!important;scroll-snap-type:y proximity}
-.slide,.slide.active{display:flex!important;position:relative!important;inset:auto!important;width:100%;height:auto!important;min-height:calc(100svh - 62px);max-width:1500px;overflow:visible!important;margin:0 auto;padding:clamp(34px,5vw,72px) clamp(20px,5vw,76px) 26px;scroll-snap-align:start;scroll-margin-top:65px;border-bottom:1px solid #1f354c}
+.slide,.slide.active{display:flex!important;position:relative!important;inset:auto!important;width:100%;height:auto!important;min-height:calc(100svh - 62px);max-width:1500px;overflow:visible!important;margin:0 auto;padding:clamp(34px,5vw,72px) clamp(20px,5vw,76px) 26px;scroll-snap-align:start;scroll-snap-stop:normal;scroll-margin-top:0;border-bottom:1px solid #1f354c}
 .slide.active{animation:storyReveal .45s ease both}
 @keyframes storyReveal{from{opacity:.82;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .slide-body{margin:24px 0 0}
@@ -1397,6 +1397,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
 .controls button:disabled { opacity: .42; cursor: not-allowed; }
 #notes[aria-pressed="true"] { border-color: var(--teal); color: #9cf2e7; background: #123b42; }
 .speaker-notes { pointer-events: auto; }
+
+.reference-links,.evidence-gallery,.evidence-visual,.design-image-strip{align-items:flex-start;align-content:flex-start;flex:0 0 auto;height:auto;min-height:0}
+.reference-link,.evidence-image,.evidence-gallery>a,.design-image{flex:0 0 auto;align-self:flex-start;height:auto;min-height:0}
+.reference-link{max-width:max-content;white-space:nowrap}
+.controls{align-items:center}
+.controls button{flex:0 0 auto;width:auto;height:auto;min-height:36px;white-space:nowrap}
+.controls button:disabled{opacity:.42;cursor:not-allowed}
 </style>
   </head>
   <body>
@@ -1552,8 +1559,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               presentation describes the approved target architecture and the
               evidence already collected—not deployed capabilities.
             </div>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/HLD.md" target="_blank" rel="noopener">Approved HLD ↗</a><a class="reference-link" href="../../docs/02-architecture/LLD.md" target="_blank" rel="noopener">Approved LLD ↗</a><a class="reference-link" href="../../docs/03-data/database-design/Database_Design.md" target="_blank" rel="noopener">Database design ↗</a></div><aside class="speaker-notes">
+          
+<div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/HLD.md" target="_blank" rel="noopener">Approved HLD ↗</a><a class="reference-link" href="../../docs/02-architecture/LLD.md" target="_blank" rel="noopener">Approved LLD ↗</a><a class="reference-link" href="../../docs/03-data/database-design/Database_Design.md" target="_blank" rel="noopener">Database design ↗</a></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               Be precise. We have done discovery and design work. The repository
@@ -1686,8 +1695,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               History: the original 21 Dec test plan marked all eight as not
               run; this table reflects later reports/screenshots. <a href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Open original plan</a> · <a href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Open evidence review</a>.
             </p>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Original 8-platform test plan ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Platform research & methodology ↗</a></div><aside class="speaker-notes">
+          
+<div class="reference-links"><a class="reference-link" href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Original 8-platform test plan ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Platform research & methodology ↗</a></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               Walk through each row, especially the four not run. Explain what
@@ -1752,8 +1763,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               Missing provider data is not a zero and failed calls are excluded
               from visibility denominators.
             </div>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Audit automation design ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">SEO / AEO / GEO dimensions ↗</a></div><aside class="speaker-notes">
+          
+<div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Audit automation design ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">SEO / AEO / GEO dimensions ↗</a></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               This is a core methodological point. A technically sound website
@@ -1812,8 +1825,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               identical consumer-app answers. We record provider, model, prompt,
               locale, time and tool mode.
             </div>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="../../docs/04-integrations/chunk-2/2_Data_Sources_and_Integrations_Specification.md" target="_blank" rel="noopener">Data source specification ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.4-AI_Platform_Integrations.md" target="_blank" rel="noopener">AI platform integrations ↗</a></div><aside class="speaker-notes">
+          
+<div class="reference-links"><a class="reference-link" href="../../docs/04-integrations/chunk-2/2_Data_Sources_and_Integrations_Specification.md" target="_blank" rel="noopener">Data source specification ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.4-AI_Platform_Integrations.md" target="_blank" rel="noopener">AI platform integrations ↗</a></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               Describe source hierarchy. Own crawler and authorised first-party
@@ -1929,8 +1944,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
             <p class="tiny">
               Source: <a href="evidence/OtterlyAI_Hinton_Brand_Report_2026-12-21.pdf" target="_blank" rel="noopener">open the original 15-page Otterly report</a>. Values shown are vendor-reported; the 33% figure is one displayed prompt, not the overall 2.2% rate.
             </p>
-          </div>
-          <div class="evidence-visual"><a class="evidence-image" href="evidence/OtterlyAI_Hinton_Brand_Report_2026-12-21.pdf" target="_blank" rel="noopener"><img src="evidence/Otterly_Citation_Changes_Screenshot.png" alt="Otterly citation changes from Hinton report"><span>Open 15-page original report ↗</span></a><div class="evidence-caption"><b>What this tells us</b><p>Hinton has a relevant prompt foothold, but one strong prompt cannot represent market-wide visibility. The report has no prior period, so it is a baseline snapshot only.</p></div></div><aside class="speaker-notes">
+          
+<div class="evidence-visual"><a class="evidence-image" href="evidence/OtterlyAI_Hinton_Brand_Report_2026-12-21.pdf" target="_blank" rel="noopener"><img src="evidence/Otterly_Citation_Changes_Screenshot.png" alt="Otterly citation changes from Hinton report"><span>Open 15-page original report ↗</span></a><div class="evidence-caption"><b>What this tells us</b><p>Hinton has a relevant prompt foothold, but one strong prompt cannot represent market-wide visibility. The report has no prior period, so it is a baseline snapshot only.</p></div></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               Use the report's actual filter context: All engines, India, 15
@@ -2052,8 +2069,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               contained 162 URL results in the selected view; this is not the
               same as the 181 citations total.
             </div>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="evidence/OtterlyAI_Hinton_Brand_Report_2026-12-21.pdf" target="_blank" rel="noopener">Original Otterly report · pages 9–14 ↗</a><a class="reference-link" href="evidence/Otterly_Citation_Changes_Screenshot.png" target="_blank" rel="noopener">Citation-change screenshot ↗</a></div><aside class="speaker-notes">
+          
+<div class="reference-links"><a class="reference-link" href="evidence/OtterlyAI_Hinton_Brand_Report_2026-12-21.pdf" target="_blank" rel="noopener">Original Otterly report · pages 9–14 ↗</a><a class="reference-link" href="evidence/Otterly_Citation_Changes_Screenshot.png" target="_blank" rel="noopener">Citation-change screenshot ↗</a></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               Use this as a source-discovery slide, not a competitor
@@ -2158,13 +2177,16 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               numerically. They are different vendor metrics, cohorts and
               methods.
             </div>
-          </div>
-          <div class="evidence-gallery">
+          
+<div class="evidence-gallery">
 <a href="evidence/semrush-ai-visibility-overview.png" target="_blank" rel="noopener"><img src="evidence/semrush-ai-visibility-overview.png" alt="Semrush AI visibility screenshot"><span>Semrush AI visibility ↗</span></a>
 <a href="evidence/semrush-site-performance-and-health.png" target="_blank" rel="noopener"><img src="evidence/semrush-site-performance-and-health.png" alt="Semrush site health screenshot"><span>Semrush Site Health ↗</span></a>
 <a href="evidence/scrunch-estimated-mention-rate.png" target="_blank" rel="noopener"><img src="evidence/scrunch-estimated-mention-rate.png" alt="Scrunch estimated mention rate screenshot"><span>Scrunch estimate ↗</span></a>
 <a href="evidence/ahrefs-project-overview.png" target="_blank" rel="noopener"><img src="evidence/ahrefs-project-overview.png" alt="Ahrefs partial project screenshot"><span>Ahrefs partial evidence ↗</span></a>
-</div><div class="reference-links"><a class="reference-link" href="evidence/Semrush_Ahrefs_Scrunch_Source_Screenshots.docx" target="_blank" rel="noopener">Original Semrush / Ahrefs / Scrunch evidence file ↗</a></div><aside class="speaker-notes">
+</div>
+<div class="reference-links"><a class="reference-link" href="evidence/Semrush_Ahrefs_Scrunch_Source_Screenshots.docx" target="_blank" rel="noopener">Original Semrush / Ahrefs / Scrunch evidence file ↗</a></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               This slide triangulates, it does not average. Semrush AI
@@ -2282,8 +2304,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               error as Critical. Priority here reflects recommended sequencing
               and business leverage, pending URL-level verification.
             </p>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Hinton evidence & recommendations ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Discovery context ↗</a><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Audit methodology ↗</a></div><aside class="speaker-notes">
+          
+<div class="reference-links"><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Hinton evidence & recommendations ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Discovery context ↗</a><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Audit methodology ↗</a></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               Explain why HIGH means address early based on likely leverage, not
@@ -2377,8 +2401,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               citations and recommendations can change independently; no outcome
               is guaranteed.
             </div>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Hinton evidence & roadmap ↗</a><a class="reference-link" href="../../docs/08-delivery/Implementation_Blueprint.md" target="_blank" rel="noopener">Product implementation sequencing ↗</a></div><aside class="speaker-notes">
+          
+<div class="reference-links"><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Hinton evidence & roadmap ↗</a><a class="reference-link" href="../../docs/08-delivery/Implementation_Blueprint.md" target="_blank" rel="noopener">Product implementation sequencing ↗</a></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               The roadmap is staged. Days 0–14 close the evidence gaps. Days
@@ -2449,8 +2475,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               qualified demand and conversion impact, which require attribution
               and time.
             </div>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Measurement definitions ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.1-Google_Search_Console_Integration.md" target="_blank" rel="noopener">GSC integration ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.2-Google_Analytics_4_Integration.md" target="_blank" rel="noopener">GA4 integration ↗</a></div><aside class="speaker-notes">
+          
+<div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Measurement definitions ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.1-Google_Search_Console_Integration.md" target="_blank" rel="noopener">GSC integration ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.2-Google_Analytics_4_Integration.md" target="_blank" rel="noopener">GA4 integration ↗</a></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               This is the control plan. The early leading indicators are crawl
@@ -2547,12 +2575,15 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               workers. The AI and external API adapters are designed, not
               connected yet.
             </div>
-          </div>
-          <div class="design-image-strip">
+          
+<div class="design-image-strip">
 <a class="design-image" href="../../docs/04-integrations/assets/BrandRankPilot_AI_Chunk2_Visual_Diagrams/2_4_fig01_ai_provider_architecture.png" target="_blank" rel="noopener"><img src="../../docs/04-integrations/assets/BrandRankPilot_AI_Chunk2_Visual_Diagrams/2_4_fig01_ai_provider_architecture.png" alt="AI provider architecture diagram"><span>AI provider adapter design ↗</span></a>
 <a class="design-image" href="../../docs/04-integrations/assets/BrandRankPilot_AI_Section_2.5_Visual_Diagrams/fig10_complete_dataflow.gv.png" target="_blank" rel="noopener"><img src="../../docs/04-integrations/assets/BrandRankPilot_AI_Section_2.5_Visual_Diagrams/fig10_complete_dataflow.gv.png" alt="First-party collection complete data flow"><span>First-party evidence data flow ↗</span></a>
 </div>
-<div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/HLD.md" target="_blank" rel="noopener">HLD · approved design ↗</a><a class="reference-link" href="../../docs/02-architecture/LLD.md" target="_blank" rel="noopener">LLD · engineering detail ↗</a><a class="reference-link" href="../../docs/08-delivery/Implementation_Blueprint.md" target="_blank" rel="noopener">Implementation blueprint ↗</a></div><aside class="speaker-notes">
+<div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/HLD.md" target="_blank" rel="noopener">HLD · approved design ↗</a><a class="reference-link" href="../../docs/02-architecture/LLD.md" target="_blank" rel="noopener">LLD · engineering detail ↗</a><a class="reference-link" href="../../docs/08-delivery/Implementation_Blueprint.md" target="_blank" rel="noopener">Implementation blueprint ↗</a></div>
+</div>
+          
+<aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               Walk top to bottom. The customer sets up a brand and connects
@@ -2651,8 +2682,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
                 </div>
               </div>
             </div>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">End-to-end audit workflow ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.5-First_Party_Data_Collection.md" target="_blank" rel="noopener">Crawler and collection design ↗</a></div><aside class="speaker-notes">
+          
+<div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">End-to-end audit workflow ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.5-First_Party_Data_Collection.md" target="_blank" rel="noopener">Crawler and collection design ↗</a></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               Explain the customer experience rather than implementation
@@ -2734,8 +2767,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               and repeatable measurement—provided we build in stages and do not
               attempt every integration and automation capability at once.
             </div>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/HLD.md" target="_blank" rel="noopener">Architecture decisions & trade-offs ↗</a><a class="reference-link" href="../../docs/09-security-operations/Infrastructure_Plan.md" target="_blank" rel="noopener">Infrastructure approach ↗</a></div><aside class="speaker-notes">
+          
+<div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/HLD.md" target="_blank" rel="noopener">Architecture decisions & trade-offs ↗</a><a class="reference-link" href="../../docs/09-security-operations/Infrastructure_Plan.md" target="_blank" rel="noopener">Infrastructure approach ↗</a></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               Be honest. The platform has real engineering complexity. Its
@@ -2825,8 +2860,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               No guaranteed AI rankings. No opaque scores. Evidence, actions and
               re-measurement.
             </div>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Product discovery ↗</a><a class="reference-link" href="../../docs/02-architecture/HLD.md" target="_blank" rel="noopener">Approved architecture ↗</a><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Hinton evidence and roadmap ↗</a></div><aside class="speaker-notes">
+          
+<div class="reference-links"><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Product discovery ↗</a><a class="reference-link" href="../../docs/02-architecture/HLD.md" target="_blank" rel="noopener">Approved architecture ↗</a><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Hinton evidence and roadmap ↗</a></div>
+</div>
+          <aside class="speaker-notes">
             <b>Presenter notes</b>
             <p>
               Close by asking the owners to align on the product's scope and the
@@ -2856,149 +2893,24 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
     </div>
     <script>
 (() => {
-  const slides = [...document.querySelectorAll(".slide")];
-  const progress = document.querySelector(".progress i");
-  const counter = document.querySelector("#counter");
-  const contentsDialog = document.querySelector("#contentsDialog");
-  const contentsList = document.querySelector("#contentsList");
-  const contentsButton = document.querySelector("#contents");
-  const closeContentsButton = document.querySelector("#closeContents");
-  const previousButton = document.querySelector("#prev");
-  const nextButton = document.querySelector("#next");
-  const notesButton = document.querySelector("#notes");
-
-  if (!slides.length || !progress || !counter || !contentsDialog || !contentsList ||
-      !contentsButton || !closeContentsButton || !previousButton || !nextButton || !notesButton) {
-    console.error("BrandRankPilot demo: required navigation element is missing.", {
-      slides: slides.length, progress, counter, contentsDialog, contentsList,
-      contentsButton, closeContentsButton, previousButton, nextButton, notesButton
-    });
-    return;
-  }
-
-  let activeIndex = 0;
-  let scrollTimer = null;
-
-  function setNotes(open) {
-    document.body.classList.toggle("notes-open", open);
-    notesButton.setAttribute("aria-pressed", String(open));
-    notesButton.textContent = open ? "Hide notes (N)" : "Notes (N)";
-  }
-
-  function updateActive(nextIndex, updateHash = true) {
-    activeIndex = Math.max(0, Math.min(slides.length - 1, nextIndex));
-    slides.forEach((slide, index) => {
-      const isActive = index === activeIndex;
-      slide.classList.toggle("active", isActive);
-      if (isActive) slide.setAttribute("aria-current", "step");
-      else slide.removeAttribute("aria-current");
-    });
-    progress.style.width = ((activeIndex + 1) / slides.length) * 100 + "%";
-    counter.textContent = (activeIndex + 1) + " / " + slides.length;
-    const footer = slides[activeIndex].querySelector(".slide-foot span:last-child");
-    if (footer) footer.textContent =
-      String(activeIndex + 1).padStart(2, "0") + " / " +
-      String(slides.length).padStart(2, "0");
-    previousButton.disabled = activeIndex === 0;
-    nextButton.disabled = activeIndex === slides.length - 1;
-    if (updateHash) history.replaceState(null, "", "#step-" + (activeIndex + 1));
-  }
-
-  function goTo(nextIndex, behavior = "smooth") {
-    const targetIndex = Math.max(0, Math.min(slides.length - 1, nextIndex));
-    const target = slides[targetIndex];
-    if (!target) return;
-    updateActive(targetIndex);
-    target.scrollIntoView({ behavior, block: "start" });
-  }
-
-  function renderContents() {
-    contentsList.replaceChildren();
-    slides.forEach((slide, index) => {
-      const button = document.createElement("button");
-      const number = document.createElement("span");
-      const title = document.createElement("b");
-      const timing = document.createElement("small");
-      number.textContent = String(index + 1).padStart(2, "0");
-      title.textContent = slide.querySelector("h1")?.textContent.trim() || "Untitled section";
-      timing.textContent = slide.querySelector(".timing")?.textContent.trim() || "";
-      button.type = "button";
-      button.setAttribute("aria-current", index === activeIndex ? "step" : "false");
-      button.append(number, title, timing);
-      button.addEventListener("click", () => {
-        goTo(index);
-        contentsDialog.close();
-      });
-      contentsList.append(button);
-    });
-  }
-
-  contentsButton.addEventListener("click", () => {
-    renderContents();
-    if (!contentsDialog.open) contentsDialog.showModal();
-  });
-  closeContentsButton.addEventListener("click", () => contentsDialog.close());
-  previousButton.addEventListener("click", () => goTo(activeIndex - 1));
-  nextButton.addEventListener("click", () => goTo(activeIndex + 1));
-  notesButton.addEventListener("click", () => setNotes(!document.body.classList.contains("notes-open")));
-
-  document.addEventListener("keydown", event => {
-    if (contentsDialog.open) {
-      if (event.key === "Escape") contentsDialog.close();
-      return;
-    }
-    if (["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName)) return;
-    if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(event.key)) {
-      event.preventDefault();
-      goTo(activeIndex + 1);
-    } else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(event.key)) {
-      event.preventDefault();
-      goTo(activeIndex - 1);
-    } else if (event.key.toLowerCase() === "n") {
-      event.preventDefault();
-      setNotes(!document.body.classList.contains("notes-open"));
-    } else if (event.key.toLowerCase() === "c") {
-      event.preventDefault();
-      renderContents();
-      contentsDialog.showModal();
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      goTo(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      goTo(slides.length - 1);
-    }
-  });
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(entry => entry.isIntersecting)
-        .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
-      if (visible) updateActive(slides.indexOf(visible.target), false);
-    }, { threshold: [0.25, 0.5, 0.75] });
-    slides.forEach(slide => observer.observe(slide));
-  } else {
-    window.addEventListener("scroll", () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        let nearest = 0;
-        let distance = Number.POSITIVE_INFINITY;
-        slides.forEach((slide, index) => {
-          const candidate = Math.abs(slide.getBoundingClientRect().top - 64);
-          if (candidate < distance) { nearest = index; distance = candidate; }
-        });
-        updateActive(nearest, false);
-      }, 80);
-    }, { passive: true });
-  }
-
-  const requestedStep = Number(location.hash.match(/(?:step|slide)-(\d+)/)?.[1]);
-  if (requestedStep > 0 && requestedStep <= slides.length) {
-    activeIndex = requestedStep - 1;
-    slides[activeIndex].scrollIntoView({ behavior: "instant", block: "start" });
-  }
-  updateActive(activeIndex, false);
-  setNotes(false);
+ const slides=[...document.querySelectorAll(".slide")],progress=document.querySelector(".progress i"),counter=document.querySelector("#counter");
+ const dialog=document.querySelector("#contentsDialog"),list=document.querySelector("#contentsList"),contents=document.querySelector("#contents"),close=document.querySelector("#closeContents");
+ const prev=document.querySelector("#prev"),next=document.querySelector("#next"),notes=document.querySelector("#notes");
+ if(!slides.length||!progress||!counter||!dialog||!list||!contents||!close||!prev||!next||!notes){console.error("BrandRankPilot demo: required navigation element is missing.");return;}
+ let active=0,settleTimer=null,framePending=false;
+ function setNotes(open){document.body.classList.toggle("notes-open",open);notes.setAttribute("aria-pressed",String(open));notes.textContent=open?"Hide notes (N)":"Notes (N)";}
+ function update(index,hash=true){const target=Math.max(0,Math.min(slides.length-1,index));if(target!==active||!slides[target].classList.contains("active")){active=target;slides.forEach((slide,i)=>{const on=i===active;slide.classList.toggle("active",on);if(on)slide.setAttribute("aria-current","step");else slide.removeAttribute("aria-current");});}progress.style.width=((active+1)/slides.length)*100+"%";counter.textContent=(active+1)+" / "+slides.length;prev.disabled=active===0;next.disabled=active===slides.length-1;if(hash)history.replaceState(null,"","#step-"+(active+1));}
+ function updateFooters(){slides.forEach((slide,i)=>{const f=slide.querySelector(".slide-foot span:last-child");if(f)f.textContent=String(i+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");});}
+ function nearest(){const bar=document.querySelector(".progress"),offset=bar?bar.getBoundingClientRect().bottom:0;let best=0,dist=Infinity;slides.forEach((slide,i)=>{const d=Math.abs(slide.getBoundingClientRect().top-offset);if(d<dist){best=i;dist=d;}});return best;}
+ function sync(){framePending=false;update(nearest(),false);}
+ function onScroll(){if(!framePending){framePending=true;requestAnimationFrame(sync);}clearTimeout(settleTimer);settleTimer=setTimeout(()=>update(nearest(),false),180);}
+ function go(index){const target=Math.max(0,Math.min(slides.length-1,index));update(target);slides[target].scrollIntoView({behavior:"smooth",block:"start"});}
+ function render(){list.replaceChildren();slides.forEach((slide,i)=>{const b=document.createElement("button"),n=document.createElement("span"),t=document.createElement("b"),tm=document.createElement("small");n.textContent=String(i+1).padStart(2,"0");t.textContent=slide.querySelector("h1")?.textContent.trim()||"Untitled section";tm.textContent=slide.querySelector(".timing")?.textContent.trim()||"";b.type="button";b.setAttribute("aria-current",i===active?"step":"false");b.append(n,t,tm);b.addEventListener("click",()=>{go(i);dialog.close();});list.append(b);});}
+ contents.addEventListener("click",()=>{render();if(!dialog.open)dialog.showModal();});close.addEventListener("click",()=>dialog.close());prev.addEventListener("click",()=>go(active-1));next.addEventListener("click",()=>go(active+1));notes.addEventListener("click",()=>setNotes(!document.body.classList.contains("notes-open")));
+ document.addEventListener("keydown",e=>{if(dialog.open){if(e.key==="Escape")dialog.close();return;}if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;if(["ArrowDown","ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();go(active+1);}else if(["ArrowUp","ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(active-1);}else if(e.key.toLowerCase()==="n"){e.preventDefault();setNotes(!document.body.classList.contains("notes-open"));}else if(e.key.toLowerCase()==="c"){e.preventDefault();render();dialog.showModal();}else if(e.key==="Home"){e.preventDefault();go(0);}else if(e.key==="End"){e.preventDefault();go(slides.length-1);}});
+ window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",onScroll);
+ const requested=Number(location.hash.match(/(?:step|slide)-(\d+)/)?.[1]);if(requested>0&&requested<=slides.length)active=requested-1;
+ updateFooters();update(active,false);setNotes(false);if(requested>0&&requested<=slides.length)slides[active].scrollIntoView({behavior:"instant",block:"start"});
 })();
 </script>
   </body>
