@@ -1393,19 +1393,22 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide.active,.scroll-dot{animation:none}}
 @media print{html{scroll-snap-type:none}body{overflow:visible!important}.slide,.slide.active{min-height:100vh;page-break-after:always}}
 
+
+.controls button:disabled { opacity: .42; cursor: not-allowed; }
+#notes[aria-pressed="true"] { border-color: var(--teal); color: #9cf2e7; background: #123b42; }
+.speaker-notes { pointer-events: auto; }
 </style>
   </head>
   <body>
     <div class="deck">
       <div class="topbar">
         <div class="brand">BRANDRANKPILOT AI <span class="topbar-sub">· THE VISIBILITY GROWTH STORY</span></div>
-        <div class="controls">
-          <button
-            id="contents" aria-haspopup="dialog" aria-controls="contentsDialog">Journey (C)</button>
-          <button id="prev" aria-label="Previous section" title="Previous section">
-            ← <span class="label">Prev</span></button
-          ><span id="counter" class="brand" aria-live="polite">1 / 20</span> →</button
-          ><button id="notes" aria-pressed="false" title="Toggle presenter notes">Notes (N)</button>
+        <div class="controls" role="group" aria-label="Demo navigation">
+          <button id="contents" type="button" aria-haspopup="dialog" aria-controls="contentsDialog">Journey (C)</button>
+          <button id="prev" type="button" aria-label="Previous section" title="Previous section">← <span class="label">Prev</span></button>
+          <span id="counter" class="brand" aria-live="polite">1 / 20</span>
+          <button id="next" type="button" aria-label="Next section" title="Next section"><span class="label">Next</span> →</button>
+          <button id="notes" type="button" aria-pressed="false" title="Toggle presenter notes">Notes (N)</button>
         </div>
       </div>
       <div class="progress"><i></i></div>
@@ -2852,46 +2855,151 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
       </dialog>
     </div>
     <script>
-const allSlides=[...document.querySelectorAll(".slide")];
-let index=0;
-const progress=document.querySelector(".progress i");
-const counter=document.querySelector("#counter");
-const contentsDialog=document.querySelector("#contentsDialog");
-const contentsList=document.querySelector("#contentsList");
-const notesButton=document.querySelector("#notes");
-function updateActive(n,hash=true){
- index=Math.max(0,Math.min(allSlides.length-1,n));
- allSlides.forEach((slide,i)=>{slide.classList.toggle("active",i===index);if(i===index)slide.setAttribute("aria-current","step");else slide.removeAttribute("aria-current");});
- progress.style.width=((index+1)/allSlides.length)*100+"%";
- counter.textContent=(index+1)+" / "+allSlides.length;
- const footer=allSlides[index].querySelector(".slide-foot span:last-child");
- if(footer)footer.textContent=String(index+1).padStart(2,"0")+" / "+String(allSlides.length).padStart(2,"0");
- if(hash)history.replaceState(null,"","#step-"+(index+1));
-}
-function show(n){const target=Math.max(0,Math.min(allSlides.length-1,n));allSlides[target].scrollIntoView({behavior:"smooth",block:"start"});updateActive(target);}
-function renderContents(){
- contentsList.replaceChildren();
- allSlides.forEach((slide,i)=>{const button=document.createElement("button"),num=document.createElement("span"),title=document.createElement("b"),timing=document.createElement("small");num.textContent=String(i+1).padStart(2,"0");title.textContent=slide.querySelector("h1")?.textContent.trim()||"Untitled section";timing.textContent=slide.querySelector(".timing")?.textContent.trim()||"";button.append(num,title,timing);button.addEventListener("click",()=>{show(i);contentsDialog.close();});contentsList.append(button);});
-}
-document.querySelector("#contents").addEventListener("click",()=>{renderContents();contentsDialog.showModal();});
-document.querySelector("#closeContents").addEventListener("click",()=>contentsDialog.close());
-document.querySelector("#prev").addEventListener("click",()=>show(index-1));
-document.querySelector("#next").addEventListener("click",()=>show(index+1));
-notesButton.addEventListener("click",()=>{const open=document.body.classList.toggle("notes-open");notesButton.setAttribute("aria-pressed",String(open));});
-document.addEventListener("keydown",e=>{
- if(contentsDialog.open)return;
- if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
- if(["ArrowDown","PageDown"," "].includes(e.key)){e.preventDefault();show(index+1);}
- else if(["ArrowUp","PageUp"].includes(e.key)){e.preventDefault();show(index-1);}
- else if(e.key.toLowerCase()==="n"){const open=document.body.classList.toggle("notes-open");notesButton.setAttribute("aria-pressed",String(open));}
- else if(e.key.toLowerCase()==="c"){renderContents();contentsDialog.showModal();}
- else if(e.key==="Home")show(0);else if(e.key==="End")show(allSlides.length-1);
-});
-const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible)updateActive(allSlides.indexOf(visible.target),false);},{threshold:[0.25,0.5,0.75]});
-allSlides.forEach(slide=>observer.observe(slide));
-const step=Number(location.hash.match(/(?:step|slide)-(\d+)/)?.[1]);
-if(step>0&&step<=allSlides.length){index=step-1;allSlides[index].scrollIntoView({behavior:"instant",block:"start"});}
-updateActive(index,false);
+(() => {
+  const slides = [...document.querySelectorAll(".slide")];
+  const progress = document.querySelector(".progress i");
+  const counter = document.querySelector("#counter");
+  const contentsDialog = document.querySelector("#contentsDialog");
+  const contentsList = document.querySelector("#contentsList");
+  const contentsButton = document.querySelector("#contents");
+  const closeContentsButton = document.querySelector("#closeContents");
+  const previousButton = document.querySelector("#prev");
+  const nextButton = document.querySelector("#next");
+  const notesButton = document.querySelector("#notes");
+
+  if (!slides.length || !progress || !counter || !contentsDialog || !contentsList ||
+      !contentsButton || !closeContentsButton || !previousButton || !nextButton || !notesButton) {
+    console.error("BrandRankPilot demo: required navigation element is missing.", {
+      slides: slides.length, progress, counter, contentsDialog, contentsList,
+      contentsButton, closeContentsButton, previousButton, nextButton, notesButton
+    });
+    return;
+  }
+
+  let activeIndex = 0;
+  let scrollTimer = null;
+
+  function setNotes(open) {
+    document.body.classList.toggle("notes-open", open);
+    notesButton.setAttribute("aria-pressed", String(open));
+    notesButton.textContent = open ? "Hide notes (N)" : "Notes (N)";
+  }
+
+  function updateActive(nextIndex, updateHash = true) {
+    activeIndex = Math.max(0, Math.min(slides.length - 1, nextIndex));
+    slides.forEach((slide, index) => {
+      const isActive = index === activeIndex;
+      slide.classList.toggle("active", isActive);
+      if (isActive) slide.setAttribute("aria-current", "step");
+      else slide.removeAttribute("aria-current");
+    });
+    progress.style.width = ((activeIndex + 1) / slides.length) * 100 + "%";
+    counter.textContent = (activeIndex + 1) + " / " + slides.length;
+    const footer = slides[activeIndex].querySelector(".slide-foot span:last-child");
+    if (footer) footer.textContent =
+      String(activeIndex + 1).padStart(2, "0") + " / " +
+      String(slides.length).padStart(2, "0");
+    previousButton.disabled = activeIndex === 0;
+    nextButton.disabled = activeIndex === slides.length - 1;
+    if (updateHash) history.replaceState(null, "", "#step-" + (activeIndex + 1));
+  }
+
+  function goTo(nextIndex, behavior = "smooth") {
+    const targetIndex = Math.max(0, Math.min(slides.length - 1, nextIndex));
+    const target = slides[targetIndex];
+    if (!target) return;
+    updateActive(targetIndex);
+    target.scrollIntoView({ behavior, block: "start" });
+  }
+
+  function renderContents() {
+    contentsList.replaceChildren();
+    slides.forEach((slide, index) => {
+      const button = document.createElement("button");
+      const number = document.createElement("span");
+      const title = document.createElement("b");
+      const timing = document.createElement("small");
+      number.textContent = String(index + 1).padStart(2, "0");
+      title.textContent = slide.querySelector("h1")?.textContent.trim() || "Untitled section";
+      timing.textContent = slide.querySelector(".timing")?.textContent.trim() || "";
+      button.type = "button";
+      button.setAttribute("aria-current", index === activeIndex ? "step" : "false");
+      button.append(number, title, timing);
+      button.addEventListener("click", () => {
+        goTo(index);
+        contentsDialog.close();
+      });
+      contentsList.append(button);
+    });
+  }
+
+  contentsButton.addEventListener("click", () => {
+    renderContents();
+    if (!contentsDialog.open) contentsDialog.showModal();
+  });
+  closeContentsButton.addEventListener("click", () => contentsDialog.close());
+  previousButton.addEventListener("click", () => goTo(activeIndex - 1));
+  nextButton.addEventListener("click", () => goTo(activeIndex + 1));
+  notesButton.addEventListener("click", () => setNotes(!document.body.classList.contains("notes-open")));
+
+  document.addEventListener("keydown", event => {
+    if (contentsDialog.open) {
+      if (event.key === "Escape") contentsDialog.close();
+      return;
+    }
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName)) return;
+    if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(event.key)) {
+      event.preventDefault();
+      goTo(activeIndex + 1);
+    } else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(event.key)) {
+      event.preventDefault();
+      goTo(activeIndex - 1);
+    } else if (event.key.toLowerCase() === "n") {
+      event.preventDefault();
+      setNotes(!document.body.classList.contains("notes-open"));
+    } else if (event.key.toLowerCase() === "c") {
+      event.preventDefault();
+      renderContents();
+      contentsDialog.showModal();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      goTo(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      goTo(slides.length - 1);
+    }
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting)
+        .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
+      if (visible) updateActive(slides.indexOf(visible.target), false);
+    }, { threshold: [0.25, 0.5, 0.75] });
+    slides.forEach(slide => observer.observe(slide));
+  } else {
+    window.addEventListener("scroll", () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        let nearest = 0;
+        let distance = Number.POSITIVE_INFINITY;
+        slides.forEach((slide, index) => {
+          const candidate = Math.abs(slide.getBoundingClientRect().top - 64);
+          if (candidate < distance) { nearest = index; distance = candidate; }
+        });
+        updateActive(nearest, false);
+      }, 80);
+    }, { passive: true });
+  }
+
+  const requestedStep = Number(location.hash.match(/(?:step|slide)-(\d+)/)?.[1]);
+  if (requestedStep > 0 && requestedStep <= slides.length) {
+    activeIndex = requestedStep - 1;
+    slides[activeIndex].scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  updateActive(activeIndex, false);
+  setNotes(false);
+})();
 </script>
   </body>
 </html>
