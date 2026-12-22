@@ -12,7 +12,7 @@ The product must report observed results transparently. AI answers vary by platf
 
 ## Project status
 
-This workspace currently contains product and architecture planning documents plus static HTML dashboard mockups. The stack and workflows below are recommendations, not a statement that a production application or its integrations have been implemented.
+This workspace currently contains product and architecture planning documents, static HTML dashboard mockups, and reserved directory placeholders. No application code, API contracts, database migrations, tests, or integrations have been implemented. The stack and workflows below are recommendations, not a statement that a production application or its integrations have been implemented.
 
 Hinton Studios, an AI filmmaking and video production studio in Bengaluru, is the proposed initial pilot candidate. Its use as a pilot and the proposed customer segments, pricing, competitor assessments, and success targets all require validation.
 

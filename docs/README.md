@@ -12,7 +12,14 @@ This folder is the canonical home for product, architecture, data, integration, 
 - `04-integrations/assets/` — integration diagrams grouped by subject.
 - `08-delivery/` — implementation blueprint and delivery planning.
 - `09-security-operations/` — infrastructure and operational planning.
+- `05-audit-methodology/`, `06-api/`, `07-design/`, and `10-research/` — reserved sections for future specifications.
 - `archive/` — superseded specifications and historical exports, not active guidance.
+
+The subject-specific integration folders under `04-integrations/` are reserved for future separation; the current source-of-truth specifications remain together in `04-integrations/chunk-2/`.
+
+## Scaffold Status
+
+Directories containing only `.gitkeep` are reserved locations from the proposed project structure. They do not indicate implemented application code, API contracts, database migrations, tests, infrastructure, or approved methodology. Add substantive files when those areas are ready; do not create empty specification documents merely to fill the tree.
 
 ## Document Status and Versions
 
