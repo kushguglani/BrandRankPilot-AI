@@ -1397,6 +1397,35 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
 .controls button:disabled { opacity: .42; cursor: not-allowed; }
 #notes[aria-pressed="true"] { border-color: var(--teal); color: #9cf2e7; background: #123b42; }
 .speaker-notes { pointer-events: auto; }
+
+/* Five-act executive funnel */
+.act-group{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.act-badge{font-size:9px;letter-spacing:.14em;padding:4px 9px;border-radius:99px;background:#102a40;border:1px solid #2c526e;color:var(--teal);font-weight:800}
+.chapter-rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;gap:8px;padding:10px 6px;border-radius:999px;background:#081526dd;border:1px solid #223b54;backdrop-filter:blur(8px)}
+.chapter-rail button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #486684;background:transparent;cursor:pointer;position:relative;transition:transform .2s,background .2s,border-color .2s}
+.chapter-rail button:hover{border-color:var(--teal);transform:scale(1.3)}
+.chapter-rail button.active{background:var(--teal);border-color:var(--teal);height:22px;border-radius:99px}
+.chapter-rail button::after{content:attr(data-label);position:absolute;right:18px;top:50%;transform:translateY(-50%);background:#0d1f33;color:#e4f1ff;border:1px solid #2f4c69;padding:4px 8px;border-radius:6px;font-size:10px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.chapter-rail button:hover::after{opacity:1}
+.next-cue{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin:18px 0 12px;padding:9px 15px;border-radius:999px;background:#0e2438;border:1px solid #284b66;color:#bfe9e4;font:inherit;font-size:12px;font-weight:650;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.next-cue i{font-style:normal;color:var(--teal);font-weight:800}
+.next-cue:hover{transform:translateY(2px);border-color:var(--teal);background:#123347}
+.matrix-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.filter-btn{padding:7px 14px;border-radius:999px;border:1px solid #2e4a65;background:#102338;color:#c8daea;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.filter-btn:hover{border-color:var(--teal)}
+.filter-btn.active,.filter-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#05201e}
+.filter-status{margin-left:auto;align-self:center;color:var(--muted);font-size:11px}
+tr.is-hidden{display:none}
+.bartrack i,.domain-bar>i>b,.rankbars i b{transform-origin:left center;transform:scaleX(0);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.slide.in-view .bartrack i,.slide.in-view .domain-bar>i>b,.slide.in-view .rankbars i b{transform:scaleX(1)}
+.notes-open .slide .speaker-notes{display:none}
+.notes-open .slide.is-active .speaker-notes{display:block}
+.chapter-rail button:focus-visible,.filter-btn:focus-visible,.next-cue:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.controls button:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:980px){.chapter-rail{display:none}}
+@media(max-width:600px){.next-cue{max-width:100%;white-space:normal;text-align:left}.filter-status{width:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){.bartrack i,.domain-bar>i>b,.rankbars i b{transform:scaleX(1);transition:none}.next-cue,.chapter-rail button{transition:none}}
+
 </style>
   </head>
   <body>
@@ -1412,8 +1441,9 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
         </div>
       </div>
       <div class="progress"><i></i></div>
+<nav class="chapter-rail" id="chapterRail" aria-label="Story chapters"></nav>
       <main class="slides" id="storySlides">
-<section class="slide" data-num="1">
+<section class="slide" data-num="1" data-act="ACT 1 · HOOK">
           <div class="slide-head">
             <span class="kicker">INTRODUCTION</span
             ><span class="timing">1 min</span>
@@ -1453,12 +1483,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               is an approved design blueprint, not an already-built product.
             </p>
           </aside>
-          <div class="slide-foot">
+          <button type="button" class="next-cue" data-target="2"><span>Next: See the one simple promise behind BrandRankPilot AI</span><i>↓</i></button>
+<div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>01 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="2">
+<section class="slide" data-num="2" data-act="ACT 1 · HOOK">
           <div class="slide-head">
             <span class="kicker">PRODUCT VISION</span
             ><span class="timing">1 min</span>
@@ -1510,12 +1541,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               diagnosis and measurement over time.
             </p>
           </aside>
-          <div class="slide-foot">
+          <button type="button" class="next-cue" data-target="3"><span>Next: First, a quick transparency check on what's ready today</span><i>↓</i></button>
+<div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>02 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="3">
+<section class="slide" data-num="3" data-act="ACT 1 · HOOK">
           <div class="slide-head">
             <span class="kicker">PRODUCT STATUS</span
             ><span class="timing">45 sec</span>
@@ -1563,281 +1595,22 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               owners.
             </p>
           </aside>
-          <div class="slide-foot">
+          <button type="button" class="next-cue" data-target="4"><span>Next: Now let's look at real evidence from Hinton Studios</span><i>↓</i></button>
+<div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>03 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="4">
-          <div class="slide-head">
-            <span class="kicker">PLATFORM MATRIX</span
-            ><span class="timing">2 min</span>
-          </div>
-          <div class="slide-body">
-            <div class="eyebrow">02 · EIGHT-PLATFORM DISCOVERY</div>
-            <h1>Eight tools reviewed. Different jobs, different evidence.</h1>
-            <div class="table-wrap platform-wrap">
-              <table class="platform-table">
-                <thead>
-                  <tr>
-                    <th>Platform</th>
-                    <th>Purpose</th>
-                    <th>Status</th>
-                    <th>Output available?</th>
-                    <th>Finding / current evidence</th>
-                    <th>Limitation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Semrush</td>
-                    <td>SEO audit + AI visibility</td>
-                    <td>Tested</td>
-                    <td>Screenshots / dashboards</td>
-                    <td>
-                      AI score 14; 1 mention; 0 citations; Site Health 90%; 14
-                      errors, 93 warnings, 48 crawled pages
-                    </td>
-                    <td>
-                      No detailed URL/error export in supplied material; tool
-                      scores are vendor-defined.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Ahrefs</td>
-                    <td>SEO + Brand Radar / AI mentions</td>
-                    <td>Partial</td>
-                    <td>Project/dashboard screenshot only</td>
-                    <td>No clear complete AI checker result recorded.</td>
-                    <td>Do not present a numerical Ahrefs AI baseline.</td>
-                  </tr>
-                  <tr>
-                    <td>Profound</td>
-                    <td>GEO prompt tracking / sources</td>
-                    <td>Not run</td>
-                    <td>No</td>
-                    <td>No Hinton result available.</td>
-                    <td>Trial not started / no supplied output.</td>
-                  </tr>
-                  <tr>
-                    <td>Peec AI</td>
-                    <td>GEO visibility / position / sentiment</td>
-                    <td>Not run</td>
-                    <td>No</td>
-                    <td>No Hinton result available.</td>
-                    <td>
-                      Free GEO report was planned but not submitted/received.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Otterly.AI</td>
-                    <td>GEO coverage / prompts / citations</td>
-                    <td>Tested</td>
-                    <td>15-page PDF, 21 Dec 2026</td>
-                    <td>
-                      2.2% coverage; 1.0 position; one displayed prompt at 33%;
-                      181 report-wide citations across source categories (not
-                      all Hinton-owned).
-                    </td>
-                    <td>
-                      All engines/India/15 prompts; no sentiment or
-                      previous-period comparison.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Scrunch</td>
-                    <td>Estimated AI presence / competitors</td>
-                    <td>Partial</td>
-                    <td>Values transcribed in discovery notes</td>
-                    <td>
-                      Hinton 8%; Runway 90%; Synthesia 85%; HeyGen 80%; Wonder
-                      Dynamics 65%.
-                    </td>
-                    <td>
-                      Estimated mention rate; no complete original report
-                      located in current package.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>AthenaHQ</td>
-                    <td>GEO visibility / citation workflows</td>
-                    <td>Not run</td>
-                    <td>No</td>
-                    <td>No Hinton result available.</td>
-                    <td>Access/credits not confirmed.</td>
-                  </tr>
-                  <tr>
-                    <td>Writesonic</td>
-                    <td>AEO/GEO visibility + content workflow</td>
-                    <td>Not run</td>
-                    <td>No</td>
-                    <td>No Hinton result available.</td>
-                    <td>Trial terms/payment requirements not verified.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="tiny">
-              “Not run” means no Hinton-specific vendor output is available in the supplied evidence. It
-              does not mean the platform lacks the capability. SerpApi homepage
-              extraction is a separate research utility.
-            </p>
-            <p class="tiny">
-              History: the original 21 Dec test plan marked all eight as not
-              run; this table reflects later reports/screenshots. <a href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Open original plan</a> · <a href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Open evidence review</a>.
-            </p>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Original 8-platform test plan ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Platform research & methodology ↗</a></div><aside class="speaker-notes">
-            <b>Presenter notes</b>
-            <p>
-              Walk through each row, especially the four not run. Explain what
-              the intended evaluation was: Semrush and Ahrefs for SEO/AI
-              visibility; Profound, Peec and Otterly for GEO; Scrunch for AI
-              presence/agent experience; AthenaHQ for AI visibility workflows;
-              Writesonic for AEO/GEO and content. Make it explicit that this is
-              a tool discovery, not a benchmark of all eight with identical
-              prompts.
-            </p>
-          </aside>
-          <div class="slide-foot">
-            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>04 / 20</span>
-          </div>
-        </section>
-<section class="slide" data-num="5">
-          <div class="slide-head">
-            <span class="kicker">AUDIT METHODOLOGY</span
-            ><span class="timing">1 min</span>
-          </div>
-          <div class="slide-body">
-            <div class="eyebrow">01 · THREE AUDIT DIMENSIONS</div>
-            <h1>SEO, AEO and GEO are related—but not interchangeable</h1>
-            <div class="three-cards audit-cards">
-              <div class="feature seo">
-                <div class="tag">WEBSITE READINESS</div>
-                <h3>Technical SEO</h3>
-                <p>
-                  Can crawlers access, understand and index the important pages?
-                  Are the technical signals coherent?
-                </p>
-                <small>Sources: crawler · GSC · PSI / CrUX</small>
-              </div>
-              <div class="feature aeo">
-                <div class="tag">ANSWER QUALITY</div>
-                <h3>AEO</h3>
-                <p>
-                  Does the website clearly and credibly answer the questions
-                  customers ask?
-                </p>
-                <small
-                  >Sources: page content · structured data · content
-                  evaluation</small
-                >
-              </div>
-              <div class="feature geo">
-                <div class="tag">OBSERVED AI PRESENCE</div>
-                <h3>GEO</h3>
-                <p>
-                  Do selected AI experiences mention, recommend or cite the
-                  brand for relevant prompts?
-                </p>
-                <small
-                  >Sources: controlled prompts · provider responses ·
-                  citations</small
-                >
-              </div>
-            </div>
-            <div class="callout">
-              No universal combined SEO+AEO+GEO score in the first release.
-              Missing provider data is not a zero and failed calls are excluded
-              from visibility denominators.
-            </div>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Audit automation design ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">SEO / AEO / GEO dimensions ↗</a></div><aside class="speaker-notes">
-            <b>Presenter notes</b>
-            <p>
-              This is a core methodological point. A technically sound website
-              may still be absent from AI answers. A brand may be mentioned but
-              not cited. A citation may be present without an explicit
-              recommendation. Keep all of those measures separate.
-            </p>
-          </aside>
-          <div class="slide-foot">
-            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>05 / 20</span>
-          </div>
-        </section>
-<section class="slide" data-num="6">
-          <div class="slide-head">
-            <span class="kicker">INTEGRATIONS</span
-            ><span class="timing">1 min</span>
-          </div>
-          <div class="slide-body">
-            <div class="eyebrow">01 · DATA SOURCES & PROVIDERS</div>
-            <h1>Use the right source for the question</h1>
-            <div class="source-grid">
-              <div>
-                <h3>First-party / authorised</h3>
-                <ul>
-                  <li>Website crawler (Crawlee; HTTP-first)</li>
-                  <li>Google Search Console</li>
-                  <li>Google Analytics 4</li>
-                  <li>PageSpeed Insights / CrUX</li>
-                </ul>
-              </div>
-              <div>
-                <h3>AI answer collection</h3>
-                <ul>
-                  <li>OpenAI Responses API + web search</li>
-                  <li>Gemini generateContent + Search grounding</li>
-                  <li>Claude Messages API + web search</li>
-                  <li>Perplexity Agent API / web search</li>
-                </ul>
-              </div>
-              <div>
-                <h3>Optional third-party data</h3>
-                <ul>
-                  <li>Backlink / SERP datasets</li>
-                  <li>Specialist GEO monitoring</li>
-                  <li>Only when a documented gap justifies the cost</li>
-                </ul>
-                <p class="tiny">
-                  No paid SEO/GEO vendor subscription is assumed in the base
-                  cost model.
-                </p>
-              </div>
-            </div>
-            <div class="callout">
-              Provider APIs are observations of those API surfaces—not proof of
-              identical consumer-app answers. We record provider, model, prompt,
-              locale, time and tool mode.
-            </div>
-          </div>
-          <div class="reference-links"><a class="reference-link" href="../../docs/04-integrations/chunk-2/2_Data_Sources_and_Integrations_Specification.md" target="_blank" rel="noopener">Data source specification ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.4-AI_Platform_Integrations.md" target="_blank" rel="noopener">AI platform integrations ↗</a></div><aside class="speaker-notes">
-            <b>Presenter notes</b>
-            <p>
-              Describe source hierarchy. Own crawler and authorised first-party
-              accounts offer repeatable data. AI providers are adapters.
-              Optional data vendors can supplement, but never define
-              BrandRankPilot's proprietary score. Mention the
-              API-versus-consumer-app distinction and the fact that provider
-              coverage, terms and tool availability change.
-            </p>
-          </aside>
-          <div class="slide-foot">
-            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>06 / 20</span>
-          </div>
-        </section>
-<section class="slide" data-num="7"><div class="slide-head"><span class="kicker">HINTON TODAY</span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHERE HINTON STANDS</div><h1>Three separate lenses. One clear baseline.</h1><p class="lead">The supplied evidence shows promising website foundations and some AI discovery—but not enough to claim broad search or AI visibility.</p>
+<section class="slide" data-num="4" data-act="ACT 2 · PROOF"><div class="slide-head"><span class="act-group"><span class="kicker">HINTON TODAY</span><span class="act-badge">ACT 2 · PROOF</span></span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHERE HINTON STANDS</div><h1>Three separate lenses. One clear baseline.</h1><p class="lead">The supplied evidence shows promising website foundations and some AI discovery—but not enough to claim broad search or AI visibility.</p>
 <div class="position-grid">
  <article class="position-card seo"><span class="position-kicker">01 · TECHNICAL SEO</span><div class="position-status">Foundations visible · live health not fully verified</div><ul><li>Homepage title, description, canonical, robots and social metadata are present in the supplied source snapshot.</li><li>Organization / LocalBusiness and WebSite structured data are present.</li><li>Semrush reports <b>14 errors, 93 warnings and 48 crawled pages</b>; affected URLs and issue details are still missing.</li><li>GSC, GA4 and PSI/CrUX evidence has not been supplied.</li></ul><span class="category-pill">SEO · Verification needed</span></article>
  <article class="position-card aeo"><span class="position-kicker">02 · AEO CONTENT QUALITY</span><div class="position-status">Promising structure · needs stronger proof</div><ul><li>Clear positioning: “human-directed, AI-executed”.</li><li>Distinct service pages, a six-step production process and customer FAQs appear in the supplied source snapshot.</li><li>Organization, LocalBusiness, Service, FAQPage, HowTo and Breadcrumb schema are generated in source.</li><li>Permissioned case studies and verifiable client outcomes can strengthen answer quality and trust.</li></ul><span class="category-pill">AEO · Qualitative review only</span></article>
  <article class="position-card geo"><span class="position-kicker">03 · GEO VISIBILITY</span><div class="position-status">Some AI discovery · sparse prompt coverage</div><ul><li>Otterly reports <b>2.2% coverage</b> over 15 India prompts.</li><li>One displayed high-intent TVC prompt reached 33%; most other displayed prompts were 0%.</li><li>Hinton's TVC page and homepage appear in the citation-change list.</li><li>No previous-period trend or engine-level baseline is available in this report.</li></ul><span class="category-pill">GEO · Single-date vendor snapshot</span></article>
 </div>
 <div class="callout">Keep SEO, AEO and GEO separate. Technical readiness does not guarantee AI recommendations; content structure does not prove answer-engine visibility.</div>
-<div class="reference-links"><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Open consolidated Hinton evidence ↗</a><a class="reference-link" href="evidence/Semrush_and_more.docx" target="_blank" rel="noopener">Website source & vendor evidence ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Explain that the site has foundations worth building on, not a clean bill of health. The Site Health score and AI visibility are different measures. AEO is a qualitative source review, not a measured score. GEO is a limited vendor snapshot. We need GSC/GA4 and detailed crawl exports to establish business outcomes.</p></aside><div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
-<section class="slide" data-num="8">
+<div class="reference-links"><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Open consolidated Hinton evidence ↗</a><a class="reference-link" href="evidence/Semrush_and_more.docx" target="_blank" rel="noopener">Website source & vendor evidence ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Explain that the site has foundations worth building on, not a clean bill of health. The Site Health score and AI visibility are different measures. AEO is a qualitative source review, not a measured score. GEO is a limited vendor snapshot. We need GSC/GA4 and detailed crawl exports to establish business outcomes.</p></aside><button type="button" class="next-cue" data-target="5"><span>Next: Inside the Otterly report: the 2.2% vs. 33% opportunity</span><i>↓</i></button>
+<div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
+<section class="slide" data-num="5" data-act="ACT 2 · PROOF">
           <div class="slide-head">
             <span class="kicker">OTTERLY FINDINGS</span
             ><span class="timing">1 min</span>
@@ -1942,12 +1715,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               without the raw prompt list.
             </p>
           </aside>
-          <div class="slide-foot">
+          <button type="button" class="next-cue" data-target="6"><span>Next: Who gets cited across 181 report-wide citations?</span><i>↓</i></button>
+<div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>08 / 20</span>
+            ><span>05 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="9">
+<section class="slide" data-num="6" data-act="ACT 2 · PROOF">
           <div class="slide-head">
             <span class="kicker">CITATION ANALYSIS</span
             ><span class="timing">1 min</span>
@@ -2067,12 +1841,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               vendor report. No referral traffic or backlinks are implied.
             </p>
           </aside>
-          <div class="slide-foot">
+          <button type="button" class="next-cue" data-target="7"><span>Next: Cross-checking Semrush and Scrunch separately</span><i>↓</i></button>
+<div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>09 / 20</span>
+            ><span>06 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="10">
+<section class="slide" data-num="7" data-act="ACT 2 · PROOF">
           <div class="slide-head">
             <span class="kicker">VENDOR SIGNALS</span
             ><span class="timing">1 min</span>
@@ -2178,12 +1953,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               competitors. Label the comparison accordingly.
             </p>
           </aside>
-          <div class="slide-foot">
+          <button type="button" class="next-cue" data-target="8"><span>Next: What Hinton should fix and build first</span><i>↓</i></button>
+<div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>10 / 20</span>
+            ><span>07 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="11">
+<section class="slide" data-num="8" data-act="ACT 3 · PLAN">
           <div class="slide-head">
             <span class="kicker">RECOMMENDATIONS</span
             ><span class="timing">2 min</span>
@@ -2299,14 +2075,15 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               technical errors in the supplied evidence.
             </p>
           </aside>
-          <div class="slide-foot">
+          <button type="button" class="next-cue" data-target="9"><span>Next: How that maps onto a staged 30 / 60 / 90-day roadmap</span><i>↓</i></button>
+<div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>11 / 20</span>
+            ><span>08 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="12">
+<section class="slide" data-num="9" data-act="ACT 3 · PLAN">
           <div class="slide-head">
-            <span class="kicker">ROADMAP</span><span class="timing">1 min</span>
+            <span class="act-group"><span class="kicker">ROADMAP</span><span class="act-badge">ACT 3 · PLAN</span></span><span class="timing">1 min</span>
           </div>
           <div class="slide-body">
             <div class="eyebrow">02 · PROPOSED 30 / 60 / 90-DAY SEQUENCE</div>
@@ -2390,12 +2167,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               guarantee recommendations or traffic uplift.
             </p>
           </aside>
-          <div class="slide-foot">
+          <button type="button" class="next-cue" data-target="10"><span>Next: How we separate leading indicators from business outcomes</span><i>↓</i></button>
+<div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>12 / 20</span>
+            ><span>09 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="13">
+<section class="slide" data-num="10" data-act="ACT 3 · PLAN">
           <div class="slide-head">
             <span class="kicker">SUCCESS MEASUREMENT</span
             ><span class="timing">1 min</span>
@@ -2462,12 +2240,284 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               outcomes.
             </p>
           </aside>
-          <div class="slide-foot">
+          <button type="button" class="next-cue" data-target="11"><span>Next: How we evaluated 8 existing platforms to design our engine</span><i>↓</i></button>
+<div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>10 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="11" data-act="ACT 4 · MACHINE">
+          <div class="slide-head">
+            <span class="kicker">PLATFORM MATRIX</span
+            ><span class="timing">2 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">02 · EIGHT-PLATFORM DISCOVERY</div>
+            <h1>Eight tools reviewed. Different jobs, different evidence.</h1>
+            <div class="matrix-filters" role="group" aria-label="Filter platforms by status">
+<button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" aria-controls="platformTableBody">All (8)</button>
+<button type="button" class="filter-btn" data-filter="tested" aria-pressed="false" aria-controls="platformTableBody">Tested (2)</button>
+<button type="button" class="filter-btn" data-filter="partial" aria-pressed="false" aria-controls="platformTableBody">Partial (2)</button>
+<button type="button" class="filter-btn" data-filter="not-run" aria-pressed="false" aria-controls="platformTableBody">Not run (4)</button>
+<span class="filter-status" id="platformFilterStatus" role="status" aria-live="polite" aria-atomic="true">Showing all 8 platforms</span>
+</div>
+<div class="table-wrap platform-wrap">
+              <table class="platform-table">
+                <thead>
+                  <tr>
+                    <th>Platform</th>
+                    <th>Purpose</th>
+                    <th>Status</th>
+                    <th>Output available?</th>
+                    <th>Finding / current evidence</th>
+                    <th>Limitation</th>
+                  </tr>
+                </thead>
+                <tbody id="platformTableBody">
+                  <tr data-status="tested">
+                    <td>Semrush</td>
+                    <td>SEO audit + AI visibility</td>
+                    <td>Tested</td>
+                    <td>Screenshots / dashboards</td>
+                    <td>
+                      AI score 14; 1 mention; 0 citations; Site Health 90%; 14
+                      errors, 93 warnings, 48 crawled pages
+                    </td>
+                    <td>
+                      No detailed URL/error export in supplied material; tool
+                      scores are vendor-defined.
+                    </td>
+                  </tr>
+                  <tr data-status="partial">
+                    <td>Ahrefs</td>
+                    <td>SEO + Brand Radar / AI mentions</td>
+                    <td>Partial</td>
+                    <td>Project/dashboard screenshot only</td>
+                    <td>No clear complete AI checker result recorded.</td>
+                    <td>Do not present a numerical Ahrefs AI baseline.</td>
+                  </tr>
+                  <tr data-status="not-run">
+                    <td>Profound</td>
+                    <td>GEO prompt tracking / sources</td>
+                    <td>Not run</td>
+                    <td>No</td>
+                    <td>No Hinton result available.</td>
+                    <td>Trial not started / no supplied output.</td>
+                  </tr>
+                  <tr data-status="not-run">
+                    <td>Peec AI</td>
+                    <td>GEO visibility / position / sentiment</td>
+                    <td>Not run</td>
+                    <td>No</td>
+                    <td>No Hinton result available.</td>
+                    <td>
+                      Free GEO report was planned but not submitted/received.
+                    </td>
+                  </tr>
+                  <tr data-status="tested">
+                    <td>Otterly.AI</td>
+                    <td>GEO coverage / prompts / citations</td>
+                    <td>Tested</td>
+                    <td>15-page PDF, 21 Dec 2026</td>
+                    <td>
+                      2.2% coverage; 1.0 position; one displayed prompt at 33%;
+                      181 report-wide citations across source categories (not
+                      all Hinton-owned).
+                    </td>
+                    <td>
+                      All engines/India/15 prompts; no sentiment or
+                      previous-period comparison.
+                    </td>
+                  </tr>
+                  <tr data-status="partial">
+                    <td>Scrunch</td>
+                    <td>Estimated AI presence / competitors</td>
+                    <td>Partial</td>
+                    <td>Values transcribed in discovery notes</td>
+                    <td>
+                      Hinton 8%; Runway 90%; Synthesia 85%; HeyGen 80%; Wonder
+                      Dynamics 65%.
+                    </td>
+                    <td>
+                      Estimated mention rate; no complete original report
+                      located in current package.
+                    </td>
+                  </tr>
+                  <tr data-status="not-run">
+                    <td>AthenaHQ</td>
+                    <td>GEO visibility / citation workflows</td>
+                    <td>Not run</td>
+                    <td>No</td>
+                    <td>No Hinton result available.</td>
+                    <td>Access/credits not confirmed.</td>
+                  </tr>
+                  <tr data-status="not-run">
+                    <td>Writesonic</td>
+                    <td>AEO/GEO visibility + content workflow</td>
+                    <td>Not run</td>
+                    <td>No</td>
+                    <td>No Hinton result available.</td>
+                    <td>Trial terms/payment requirements not verified.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tiny">
+              “Not run” means no Hinton-specific vendor output is available in the supplied evidence. It
+              does not mean the platform lacks the capability. SerpApi homepage
+              extraction is a separate research utility.
+            </p>
+            <p class="tiny">
+              History: the original 21 Dec test plan marked all eight as not
+              run; this table reflects later reports/screenshots. <a href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Open original plan</a> · <a href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Open evidence review</a>.
+            </p>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Original 8-platform test plan ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Platform research & methodology ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Walk through each row, especially the four not run. Explain what
+              the intended evaluation was: Semrush and Ahrefs for SEO/AI
+              visibility; Profound, Peec and Otterly for GEO; Scrunch for AI
+              presence/agent experience; AthenaHQ for AI visibility workflows;
+              Writesonic for AEO/GEO and content. Make it explicit that this is
+              a tool discovery, not a benchmark of all eight with identical
+              prompts.
+            </p>
+          </aside>
+          <button type="button" class="next-cue" data-target="12"><span>Next: Why SEO, AEO and GEO must be measured separately</span><i>↓</i></button>
+<div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>11 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="12" data-act="ACT 4 · MACHINE">
+          <div class="slide-head">
+            <span class="kicker">AUDIT METHODOLOGY</span
+            ><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">01 · THREE AUDIT DIMENSIONS</div>
+            <h1>SEO, AEO and GEO are related—but not interchangeable</h1>
+            <div class="three-cards audit-cards">
+              <div class="feature seo">
+                <div class="tag">WEBSITE READINESS</div>
+                <h3>Technical SEO</h3>
+                <p>
+                  Can crawlers access, understand and index the important pages?
+                  Are the technical signals coherent?
+                </p>
+                <small>Sources: crawler · GSC · PSI / CrUX</small>
+              </div>
+              <div class="feature aeo">
+                <div class="tag">ANSWER QUALITY</div>
+                <h3>AEO</h3>
+                <p>
+                  Does the website clearly and credibly answer the questions
+                  customers ask?
+                </p>
+                <small
+                  >Sources: page content · structured data · content
+                  evaluation</small
+                >
+              </div>
+              <div class="feature geo">
+                <div class="tag">OBSERVED AI PRESENCE</div>
+                <h3>GEO</h3>
+                <p>
+                  Do selected AI experiences mention, recommend or cite the
+                  brand for relevant prompts?
+                </p>
+                <small
+                  >Sources: controlled prompts · provider responses ·
+                  citations</small
+                >
+              </div>
+            </div>
+            <div class="callout">
+              No universal combined SEO+AEO+GEO score in the first release.
+              Missing provider data is not a zero and failed calls are excluded
+              from visibility denominators.
+            </div>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Audit automation design ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">SEO / AEO / GEO dimensions ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              This is a core methodological point. A technically sound website
+              may still be absent from AI answers. A brand may be mentioned but
+              not cited. A citation may be present without an explicit
+              recommendation. Keep all of those measures separate.
+            </p>
+          </aside>
+          <button type="button" class="next-cue" data-target="13"><span>Next: Which data sources and AI APIs power each lens</span><i>↓</i></button>
+<div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>12 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="13" data-act="ACT 4 · MACHINE">
+          <div class="slide-head">
+            <span class="kicker">INTEGRATIONS</span
+            ><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">01 · DATA SOURCES & PROVIDERS</div>
+            <h1>Use the right source for the question</h1>
+            <div class="source-grid">
+              <div>
+                <h3>First-party / authorised</h3>
+                <ul>
+                  <li>Website crawler (Crawlee; HTTP-first)</li>
+                  <li>Google Search Console</li>
+                  <li>Google Analytics 4</li>
+                  <li>PageSpeed Insights / CrUX</li>
+                </ul>
+              </div>
+              <div>
+                <h3>AI answer collection</h3>
+                <ul>
+                  <li>OpenAI Responses API + web search</li>
+                  <li>Gemini generateContent + Search grounding</li>
+                  <li>Claude Messages API + web search</li>
+                  <li>Perplexity Agent API / web search</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Optional third-party data</h3>
+                <ul>
+                  <li>Backlink / SERP datasets</li>
+                  <li>Specialist GEO monitoring</li>
+                  <li>Only when a documented gap justifies the cost</li>
+                </ul>
+                <p class="tiny">
+                  No paid SEO/GEO vendor subscription is assumed in the base
+                  cost model.
+                </p>
+              </div>
+            </div>
+            <div class="callout">
+              Provider APIs are observations of those API surfaces—not proof of
+              identical consumer-app answers. We record provider, model, prompt,
+              locale, time and tool mode.
+            </div>
+          </div>
+          <div class="reference-links"><a class="reference-link" href="../../docs/04-integrations/chunk-2/2_Data_Sources_and_Integrations_Specification.md" target="_blank" rel="noopener">Data source specification ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.4-AI_Platform_Integrations.md" target="_blank" rel="noopener">AI platform integrations ↗</a></div><aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Describe source hierarchy. Own crawler and authorised first-party
+              accounts offer repeatable data. AI providers are adapters.
+              Optional data vendors can supplement, but never define
+              BrandRankPilot's proprietary score. Mention the
+              API-versus-consumer-app distinction and the fact that provider
+              coverage, terms and tool availability change.
+            </p>
+          </aside>
+          <button type="button" class="next-cue" data-target="14"><span>Next: Inside the approved high-level architecture</span><i>↓</i></button>
+<div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>13 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="14">
+<section class="slide" data-num="14" data-act="ACT 4 · MACHINE">
           <div class="slide-head">
             <span class="kicker">ARCHITECTURE</span
             ><span class="timing">5 min</span>
@@ -2566,12 +2616,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               detailed inspection.
             </p>
           </aside>
-          <div class="slide-foot">
+          <button type="button" class="next-cue" data-target="15"><span>Next: The 7-step end-to-end customer workflow</span><i>↓</i></button>
+<div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>14 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="15">
+<section class="slide" data-num="15" data-act="ACT 4 · MACHINE">
           <div class="slide-head">
             <span class="kicker">WORKFLOW</span
             ><span class="timing">2 min</span>
@@ -2664,12 +2715,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               is approval-gated.
             </p>
           </aside>
-          <div class="slide-foot">
+          <button type="button" class="next-cue" data-target="16"><span>Next: Honest trade-offs, risks, and mitigations</span><i>↓</i></button>
+<div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>15 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="16">
+<section class="slide" data-num="16" data-act="ACT 4 · MACHINE">
           <div class="slide-head">
             <span class="kicker">TRADE-OFFS</span
             ><span class="timing">3 min</span>
@@ -2747,12 +2799,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               optimisation engine. Public-facing changes remain human-approved.
             </p>
           </aside>
-          <div class="slide-foot">
+          <button type="button" class="next-cue" data-target="17"><span>Next: Preview the 8 interactive product prototype screens</span><i>↓</i></button>
+<div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>16 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="17"><div class="slide-head"><span class="kicker">PRODUCT PREVIEW</span><span class="timing">1 min</span></div><div class="slide-body"><div class="eyebrow">EXPLORE THE PROTOTYPE SCREENS</div><h1>The design is not just a document. Explore the product experience.</h1><p class="lead">These interactive screens help make the intended customer journey tangible. They are design prototypes—not a deployed product.</p>
+<section class="slide" data-num="17" data-act="ACT 4 · MACHINE"><div class="slide-head"><span class="act-group"><span class="kicker">PRODUCT PREVIEW</span><span class="act-badge">ACT 4 · MACHINE</span></span><span class="timing">1 min</span></div><div class="slide-body"><div class="eyebrow">EXPLORE THE PROTOTYPE SCREENS</div><h1>The design is not just a document. Explore the product experience.</h1><p class="lead">These interactive screens help make the intended customer journey tangible. They are design prototypes—not a deployed product.</p>
 <div class="prototype-grid">
 <a class="prototype-card" href="../prototypes/stitch/overview/code.html" target="_blank" rel="noopener"><span>01</span><b>Overview dashboard</b><small>Brand pulse, metrics and next actions</small><em>Open prototype ↗</em></a>
 <a class="prototype-card" href="../prototypes/stitch/ai_visibility/code.html" target="_blank" rel="noopener"><span>02</span><b>AI visibility</b><small>Mentions, citations and provider insights</small><em>Open prototype ↗</em></a>
@@ -2764,8 +2817,9 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
 <a class="prototype-card" href="../prototypes/stitch/brand_settings/code.html" target="_blank" rel="noopener"><span>08</span><b>Brand settings</b><small>Brand, domain and configuration</small><em>Open prototype ↗</em></a>
 </div>
 <div class="callout">Open only the screen relevant to the discussion. The prototype directory also contains design-system notes and component direction.</div>
-<div class="reference-links"><a class="reference-link" href="../prototypes/stitch/brandrankpilot_ai_design_system.md" target="_blank" rel="noopener">Design-system notes ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Show the prototypes as a preview of the customer experience, not as implemented capabilities. Open the overview first, then AI visibility and reports if the audience wants a closer look. The prototype screens are separate HTML pages and open in a new tab.</p></aside><div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
-<section class="slide" data-num="18"><div class="slide-head"><span class="kicker">OWNER DECISION</span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHAT SHOULD WE DO NEXT?</div><h1>Don't choose between SaaS and Hinton. Sequence them.</h1><p class="lead">Hinton can be the lighthouse pilot that proves the workflow. The SaaS product should remain the long-term asset—but we should earn the right to build more of it through a focused pilot.</p>
+<div class="reference-links"><a class="reference-link" href="../prototypes/stitch/brandrankpilot_ai_design_system.md" target="_blank" rel="noopener">Design-system notes ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Show the prototypes as a preview of the customer experience, not as implemented capabilities. Open the overview first, then AI visibility and reports if the audience wants a closer look. The prototype screens are separate HTML pages and open in a new tab.</p></aside><button type="button" class="next-cue" data-target="18"><span>Next: Three paths forward—and why Option C wins</span><i>↓</i></button>
+<div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
+<section class="slide" data-num="18" data-act="ACT 5 · THE ASK"><div class="slide-head"><span class="act-group"><span class="kicker">OWNER DECISION</span><span class="act-badge">ACT 5 · THE ASK</span></span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHAT SHOULD WE DO NEXT?</div><h1>Don't choose between SaaS and Hinton. Sequence them.</h1><p class="lead">Hinton can be the lighthouse pilot that proves the workflow. The SaaS product should remain the long-term asset—but we should earn the right to build more of it through a focused pilot.</p>
 <div class="decision-grid">
 <article class="decision-option"><span class="position-kicker">OPTION A</span><h3>SaaS-first</h3><p>Continue broad product implementation immediately.</p><ul><li>Builds reusable platform capability.</li><li>Higher risk of building before the workflow is proven.</li><li>Requires engineering investment before customer outcomes are demonstrated.</li></ul></article>
 <article class="decision-option"><span class="position-kicker">OPTION B</span><h3>Hinton-only</h3><p>Focus entirely on improving Hinton's digital presence.</p><ul><li>Can produce a quicker client improvement programme.</li><li>Validates real recommendations and business value.</li><li>Risks becoming one-off consulting without reusable product assets.</li></ul></article>
@@ -2777,8 +2831,9 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
 <div><b>3 · Run a focused improvement sprint</b><small>Fix verified issues, strengthen service answers and build credible proof.</small></div>
 <div><b>4 · Productise what repeats</b><small>Turn evidence collection, rules, findings and reporting into reusable SaaS modules.</small></div>
 </div>
-<div class="callout">Decision requested: approve the staged pilot approach and Hinton data-access work before committing to a full production build.</div></div><aside class="speaker-notes"><b>Presenter notes</b><p>The best business path is not a false either/or. Hinton gives us a real environment to validate the audit method, recommendation quality and outcome measurement. Keep the SaaS thesis, but don't rush into every module. First prove a repeatable workflow with Hinton, then automate the parts that repeat. Ask the owners to approve the pilot access and staged implementation principle.</p></aside><div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
-<section class="slide" data-num="19"><div class="slide-head"><span class="kicker">SAAS COST</span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHAT DOES CONTINUING THE SAAS PRODUCT COST?</div><h1>Build locally first. Pay for production when we are ready.</h1><div class="cost-stage">
+<div class="callout">Decision requested: approve the staged pilot approach and Hinton data-access work before committing to a full production build.</div></div><aside class="speaker-notes"><b>Presenter notes</b><p>The best business path is not a false either/or. Hinton gives us a real environment to validate the audit method, recommendation quality and outcome measurement. Keep the SaaS thesis, but don't rush into every module. First prove a repeatable workflow with Hinton, then automate the parts that repeat. Ask the owners to approve the pilot access and staged implementation principle.</p></aside><button type="button" class="next-cue" data-target="19"><span>Next: What continuing the SaaS product actually costs</span><i>↓</i></button>
+<div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
+<section class="slide" data-num="19" data-act="ACT 5 · THE ASK"><div class="slide-head"><span class="act-group"><span class="kicker">SAAS COST</span><span class="act-badge">ACT 5 · THE ASK</span></span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHAT DOES CONTINUING THE SAAS PRODUCT COST?</div><h1>Build locally first. Pay for production when we are ready.</h1><div class="cost-stage">
 <div class="cost-stage-primary"><span class="position-kicker">NOW · BUILD / VALIDATE LOCALLY</span><strong>₹0</strong><small>Initial recurring infrastructure target. Local PostgreSQL, Redis, crawler and file storage; Clerk Hobby. Developer time and salaries are separate.</small></div>
 <div class="cost-stage-arrow">→</div>
 <div class="cost-stage-secondary"><span class="position-kicker">LATER · PAID PRODUCTION</span><strong>Scale with customers</strong><small>Cloud hosting, managed database and queue, storage, monitoring, crawling and AI usage.</small></div>
@@ -2790,8 +2845,9 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
 </div>
 <div class="cost-driver-row"><div><b>Mostly fixed / step-fixed</b><small>Core compute, database, queue, load balancing, monitoring and developer seats.</small></div><div><b>Grows with usage</b><small>AI runs and search calls, crawl/browser work, storage and data transfer.</small></div></div>
 <details class="cost-detail"><summary>What is included—and what is not</summary><div class="cost-detail-body"><p><b>Planning assumptions:</b> 35 GEO prompts × 4 providers × 3 repeats × 4 weekly cycles (1,680 provider runs per brand/month); around 2,000 page fetches per brand/month; 30 pages with monthly content analysis. Includes a $20–25 per-brand AI allowance and two developer Copilot seats.</p><p><b>Indicative model only:</b> Infrastructure is a planning range, not a configured AWS Pricing Calculator quote. USD/month before taxes and currency conversion. Not a binding vendor quotation.</p><p><b>Not included:</b> engineering salaries, customer support, sales/marketing, GST/taxes, optional SEO/GEO vendor subscriptions, proxies, high-volume coding-agent overages and customer-specific integrations.</p><p>Actual usage should be metered per brand; budgets should cap prompts, repeats, crawl depth, browser rendering and search tool calls.</p></div></details>
-<div class="reference-links"><a class="reference-link" href="../../docs/09-security-operations/Infrastructure_Plan.md" target="_blank" rel="noopener">Infrastructure plan ↗</a><a class="reference-link" href="https://calculator.aws/" target="_blank" rel="noopener">AWS Pricing Calculator ↗</a><a class="reference-link" href="https://platform.openai.com/pricing/" target="_blank" rel="noopener">OpenAI API prices ↗</a><a class="reference-link" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API prices ↗</a><a class="reference-link" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude API prices ↗</a><a class="reference-link" href="https://docs.perplexity.ai/docs/getting-started/pricing" target="_blank" rel="noopener">Perplexity API prices ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Keep the cost discussion simple. Today the approved path is local-first with a zero recurring infrastructure target. The three production scenarios are planning ranges from the existing cost model, not vendor quotations. The main variable is AI query volume and crawling. Staffing and third-party data subscriptions are not included. A real AWS Pricing Calculator estimate is needed before production commitment.</p></aside><div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
-<section class="slide" data-num="20">
+<div class="reference-links"><a class="reference-link" href="../../docs/09-security-operations/Infrastructure_Plan.md" target="_blank" rel="noopener">Infrastructure plan ↗</a><a class="reference-link" href="https://calculator.aws/" target="_blank" rel="noopener">AWS Pricing Calculator ↗</a><a class="reference-link" href="https://platform.openai.com/pricing/" target="_blank" rel="noopener">OpenAI API prices ↗</a><a class="reference-link" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API prices ↗</a><a class="reference-link" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude API prices ↗</a><a class="reference-link" href="https://docs.perplexity.ai/docs/getting-started/pricing" target="_blank" rel="noopener">Perplexity API prices ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Keep the cost discussion simple. Today the approved path is local-first with a zero recurring infrastructure target. The three production scenarios are planning ranges from the existing cost model, not vendor quotations. The main variable is AI query volume and crawling. Staffing and third-party data subscriptions are not included. A real AWS Pricing Calculator estimate is needed before production commitment.</p></aside><button type="button" class="next-cue" data-target="20"><span>Next: The closing summary and immediate next step</span><i>↓</i></button>
+<div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
+<section class="slide" data-num="20" data-act="ACT 5 · THE ASK">
           <div class="slide-head">
             <span class="kicker">CLOSING</span
             ><span class="timing">45 sec</span>
@@ -2866,9 +2922,10 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
   const previousButton = document.querySelector("#prev");
   const nextButton = document.querySelector("#next");
   const notesButton = document.querySelector("#notes");
+  const rail = document.querySelector("#chapterRail");
 
   if (!slides.length || !progress || !counter || !contentsDialog || !contentsList ||
-      !contentsButton || !closeContentsButton || !previousButton || !nextButton || !notesButton) {
+      !contentsButton || !closeContentsButton || !previousButton || !nextButton || !notesButton || !rail) {
     console.error("BrandRankPilot demo: required navigation element is missing.", {
       slides: slides.length, progress, counter, contentsDialog, contentsList,
       contentsButton, closeContentsButton, previousButton, nextButton, notesButton
@@ -2890,6 +2947,7 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
     slides.forEach((slide, index) => {
       const isActive = index === activeIndex;
       slide.classList.toggle("active", isActive);
+      slide.classList.toggle("is-active", isActive);
       if (isActive) slide.setAttribute("aria-current", "step");
       else slide.removeAttribute("aria-current");
     });
@@ -2901,6 +2959,7 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
       String(slides.length).padStart(2, "0");
     previousButton.disabled = activeIndex === 0;
     nextButton.disabled = activeIndex === slides.length - 1;
+    railButtons.forEach((button, index) => { button.classList.toggle("active", index === activeIndex); button.setAttribute("aria-current", index === activeIndex ? "step" : "false"); });
     if (updateHash) history.replaceState(null, "", "#step-" + (activeIndex + 1));
   }
 
@@ -2911,6 +2970,50 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
     updateActive(targetIndex);
     target.scrollIntoView({ behavior, block: "start" });
   }
+
+  const railButtons = slides.map((slide, index) => {
+    const button = document.createElement("button");
+    const title = slide.querySelector(".kicker")?.textContent.trim() || ("Stop " + (index + 1));
+    button.type = "button";
+    button.setAttribute("data-label", String(index + 1).padStart(2, "0") + " · " + title);
+    button.setAttribute("aria-label", "Jump to " + title);
+    button.addEventListener("click", () => goTo(index));
+    rail.append(button);
+    return button;
+  });
+
+  document.querySelectorAll(".next-cue").forEach(button => {
+    button.addEventListener("click", () => {
+      const target = Number(button.getAttribute("data-target"));
+      if (Number.isInteger(target)) goTo(target - 1);
+    });
+  });
+
+  const filterButtons = [...document.querySelectorAll(".filter-btn")];
+  const platformRows = [...document.querySelectorAll("#platformTableBody tr")];
+  const filterStatus = document.querySelector("#platformFilterStatus");
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const filter = button.getAttribute("data-filter");
+      filterButtons.forEach(item => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      let visible = 0;
+      platformRows.forEach(row => {
+        const show = filter === "all" || row.getAttribute("data-status") === filter;
+        row.classList.toggle("is-hidden", !show);
+        if (show) visible += 1;
+      });
+      if (filterStatus) {
+        const label = filter === "not-run" ? "not run" : filter;
+        filterStatus.textContent = filter === "all"
+          ? "Showing all " + visible + " platforms"
+          : "Showing " + visible + " " + label + " platforms";
+      }
+    });
+  });
 
   function renderContents() {
     contentsList.replaceChildren();
@@ -2972,6 +3075,7 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
+      entries.filter(entry => entry.isIntersecting).forEach(entry => entry.target.classList.add("in-view"));
       const visible = entries.filter(entry => entry.isIntersecting)
         .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
       if (visible) updateActive(slides.indexOf(visible.target), false);
@@ -2998,6 +3102,7 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
     slides[activeIndex].scrollIntoView({ behavior: "instant", block: "start" });
   }
   updateActive(activeIndex, false);
+  slides[activeIndex].classList.add("in-view");
   setNotes(false);
 })();
 </script>
