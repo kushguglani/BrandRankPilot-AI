@@ -5,1405 +5,778 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>BrandRankPilot AI — The Visibility Growth Story</title>
     <style>
-      :root {
-        --bg: #07111f;
-        --panel: #0d1c30;
-        --panel2: #132942;
-        --line: #29425d;
-        --txt: #f1f6ff;
-        --muted: #9db0c7;
-        --teal: #46d6c3;
-        --blue: #7aa8ff;
-        --violet: #bea5ff;
-        --amber: #ffc978;
-        --red: #ff8d8d;
-        --green: #90e1a7;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-      }
-      body {
-        background: radial-gradient(
-          1000px 650px at 12% 0%,
-          #142d46 0%,
-          var(--bg) 58%
-        );
-        color: var(--txt);
-        font:
-          15px/1.45 Inter,
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          sans-serif;
-        overflow: hidden;
-      }
-      .deck {
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-      }
-      .topbar {
-        height: 52px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 28px;
-        border-bottom: 1px solid #203750;
-        background: #06101dcc;
-      }
-      .brand {
-        font-size: 12px;
-        letter-spacing: 0.15em;
-        font-weight: 800;
-        color: #cde1f4;
-      }
-      .controls {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .controls button {
-        background: #14283f;
-        border: 1px solid #314a65;
-        color: #eaf3ff;
-        padding: 7px 11px;
-        border-radius: 9px;
-        cursor: pointer;
-      }
-      .controls button:hover {
-        border-color: var(--teal);
-      }
-      .controls button:focus-visible,
-      .contents-list button:focus-visible,
-      .contents-tabs button:focus-visible {
-        outline: 2px solid var(--teal);
-        outline-offset: 3px;
-      }
-      #contentsDialog {
-        width: min(760px, calc(100vw - 32px));
-        max-height: min(82vh, 760px);
-        border: 1px solid #39536d;
-        border-radius: 14px;
-        padding: 22px;
-        color: var(--txt);
-        background: #0c1a2b;
-        box-shadow: 0 24px 80px #0009;
-      }
-      #contentsDialog::backdrop {
-        background: #020813c9;
-        backdrop-filter: blur(5px);
-      }
-      .contents-head,
-      .contents-tabs,
-      .contents-list button {
-        display: flex;
-        align-items: center;
-      }
-      .contents-head {
-        justify-content: space-between;
-        gap: 16px;
-      }
-      .contents-head h2 {
-        margin: 5px 0 14px;
-        font-size: 24px;
-      }
-      .contents-head p {
-        margin: 0;
-        color: var(--teal);
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-      }
-      .contents-close,
-      .contents-tabs button,
-      .contents-list button {
-        color: var(--txt);
-        background: #14283f;
-        border: 1px solid #314a65;
-        cursor: pointer;
-      }
-      .contents-close {
-        width: 38px;
-        height: 38px;
-        border-radius: 8px;
-        font-size: 20px;
-      }
-      .contents-tabs {
-        gap: 8px;
-        margin: 0 0 12px;
-      }
-      .contents-tabs button {
-        padding: 8px 12px;
-        border-radius: 8px;
-      }
-      .contents-tabs button[aria-pressed="true"] {
-        color: #031513;
-        border-color: var(--teal);
-        background: var(--teal);
-      }
-      .contents-list {
-        display: grid;
-        gap: 7px;
-        max-height: 58vh;
-        overflow: auto;
-      }
-      .contents-list button {
-        justify-content: flex-start;
-        gap: 12px;
-        min-width: 0;
-        text-align: left;
-        padding: 10px 12px;
-        border-radius: 8px;
-      }
-      .contents-list button:hover {
-        border-color: var(--teal);
-      }
-      .contents-list button span {
-        flex: 0 0 42px;
-        color: var(--teal);
-        font-size: 11px;
-        font-weight: 800;
-      }
-      .contents-list button b {
-        min-width: 0;
-        flex: 1;
-        font-size: 13px;
-        font-weight: 650;
-      }
-      .contents-list button small {
-        flex: 0 0 auto;
-        color: var(--muted);
-        font-size: 11px;
-      }
-      .contents-empty {
-        color: var(--muted);
-        padding: 14px 0;
-      }
-      .progress {
-        height: 3px;
-        background: #20334a;
-      }
-      .progress i {
-        display: block;
-        height: 100%;
-        background: linear-gradient(90deg, var(--teal), var(--blue));
-        width: 4%;
-        transition: width 0.25s;
-      }
-      .slides {
-        flex: 1;
-        min-height: 0;
-        position: relative;
-      }
-      .slide {
-        display: none;
-        position: absolute;
-        inset: 0;
-        padding: clamp(22px, 3.7vw, 58px) clamp(24px, 5vw, 82px) 46px;
-        overflow: auto;
-        max-width: 1800px;
-        margin: auto;
-        width: 100%;
-      }
-      .slide.active {
-        display: flex;
-        flex-direction: column;
-        animation: enter 0.3s ease;
-      }
-      @keyframes enter {
-        from {
-          opacity: 0.2;
-          transform: translateY(8px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      .slide-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        color: var(--muted);
-        font-size: 11px;
-        letter-spacing: 0.18em;
-        font-weight: 800;
-      }
-      .eyebrow {
-        margin: 18px 0 9px;
-        color: var(--teal);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-      }
-      .slide h1 {
-        font-size: clamp(30px, 4vw, 56px);
-        letter-spacing: -0.045em;
-        line-height: 1.02;
-        margin: 0 0 20px;
-        max-width: 1200px;
-        font-weight: 780;
-      }
-      .slide h1 em {
-        font-style: normal;
-        color: var(--teal);
-      }
-      .slide h3 {
-        font-size: 18px;
-        letter-spacing: -0.02em;
-        margin: 7px 0 8px;
-      }
-      .lead {
-        font-size: clamp(18px, 1.85vw, 25px);
-        line-height: 1.36;
-        color: #cad9e9;
-        max-width: 980px;
-      }
-      .lead.smalllead {
-        font-size: 17px;
-        margin-top: 22px;
-      }
-      .slide-body {
-        width: 100%;
-        max-width: 1500px;
-        margin: auto 0;
-      }
-      .slide-foot {
-        position: absolute;
-        bottom: 15px;
-        left: clamp(24px, 5vw, 82px);
-        right: clamp(24px, 5vw, 82px);
-        display: flex;
-        justify-content: space-between;
-        color: #647d99;
-        font-size: 10px;
-        letter-spacing: 0.12em;
-        border-top: 1px solid #263b52;
-        padding-top: 8px;
-      }
-      .speaker-notes {
-        display: none;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 20;
-        background: #f3f7fc;
-        color: #172b40;
-        padding: 18px max(28px, 5vw);
-        box-shadow: 0 -8px 40px #0008;
-        max-height: 35vh;
-        overflow: auto;
-      }
-      .speaker-notes p {
-        margin: 5px 0 0;
-        max-width: 1300px;
-      }
-      .notes-open .speaker-notes {
-        display: block;
-      }
-      .pill {
-        display: inline-block;
-        border: 1px solid #39516b;
-        border-radius: 99px;
-        padding: 7px 12px;
-        font-size: 11px;
-        color: #d4e4f4;
-        margin: 0 6px 6px 0;
-      }
-      .pill.teal {
-        border-color: #2d827a;
-        color: #9cf2e7;
-      }
-      .pill.amber {
-        border-color: #8e6b31;
-        color: #ffe0a8;
-      }
-      .tag {
-        font-size: 10px;
-        letter-spacing: 0.16em;
-        font-weight: 800;
-        color: var(--teal);
-        text-transform: uppercase;
-      }
-      .hero-chips {
-        margin: 28px 0;
-      }
-      .cover-foot {
-        display: flex;
-        justify-content: space-between;
-        gap: 30px;
-        border-top: 1px solid #38506a;
-        padding-top: 25px;
-        margin-top: 36px;
-        max-width: 1100px;
-      }
-      .cover-foot div:first-child {
-        display: grid;
-        gap: 7px;
-        color: #b5c8dc;
-      }
-      .cover-foot div:first-child b {
-        color: white;
-        margin-bottom: 4px;
-      }
-      .cover-callout {
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--teal);
-        text-align: right;
-      }
-      .two-col {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-      }
-      .panel {
-        background: linear-gradient(140deg, #12283e, #0d1b2e);
-        border: 1px solid #2b455f;
-        border-radius: 16px;
-        padding: 20px 22px;
-        min-width: 0;
-      }
-      .panel.teal {
-        border-top: 3px solid var(--teal);
-      }
-      .panel.amber {
-        border-top: 3px solid var(--amber);
-      }
-      .panel ul {
-        padding-left: 19px;
-        color: #bbcadb;
-        margin: 10px 0 0;
-      }
-      .panel li {
-        margin: 7px 0;
-      }
-      .callout {
-        border-left: 3px solid var(--teal);
-        background: #0e2933;
-        padding: 13px 16px;
-        margin: 17px 0 0;
-        border-radius: 0 10px 10px 0;
-        color: #c7e9e5;
-        font-size: 14px;
-      }
-      .three-cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 15px;
-      }
-      .feature {
-        background: linear-gradient(145deg, #132943, #0d1b30);
-        border: 1px solid #2d4762;
-        border-radius: 16px;
-        padding: 20px;
-        min-height: 180px;
-      }
-      .feature .num {
-        font-size: 13px;
-        color: var(--teal);
-        font-weight: 800;
-      }
-      .feature p {
-        color: #afc2d6;
-      }
-      .feature b {
-        font-size: 10px;
-        letter-spacing: 0.12em;
-        color: var(--teal);
-      }
-      .feature.seo {
-        border-top: 3px solid var(--teal);
-      }
-      .feature.aeo {
-        border-top: 3px solid var(--blue);
-      }
-      .feature.geo {
-        border-top: 3px solid var(--violet);
-      }
-      .flowline {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        background: #0d2033;
-        padding: 15px 18px;
-        border: 1px solid #29415a;
-        border-radius: 12px;
-        margin-top: 18px;
-        font-size: 11px;
-        letter-spacing: 0.1em;
-        font-weight: 800;
-      }
-      .flowline i {
-        color: var(--teal);
-        font-size: 18px;
-        font-style: normal;
-      }
-      .arch-mini {
-        background: #0b1a2a;
-        border: 1px solid #2b455e;
-        border-radius: 16px;
-        padding: 16px;
-        display: grid;
-        gap: 10px;
-      }
-      .arch-row {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
-      .arch-node {
-        border-radius: 10px;
-        padding: 12px 17px;
-        text-align: center;
-        min-width: 180px;
-        border: 1px solid #43736f;
-        background: #103b40;
-        font-weight: 700;
-      }
-      .arch-node small {
-        display: block;
-        color: #a9c9ce;
-        font-size: 11px;
-        font-weight: 500;
-        margin-top: 4px;
-      }
-      .arch-node.core {
-        background: #163650;
-        border-color: #5681a6;
-      }
-      .arch-node.current {
-        background: #123b39;
-        border-color: var(--teal);
-      }
-      .arch-node.future {
-        background: #2b2748;
-        border-color: #917cc9;
-      }
-      .arch-node.data {
-        background: #152d3e;
-        border-color: #69849d;
-      }
-      .arch-node.customer {
-        background: #183847;
-        border-color: #5c9b9e;
-      }
-      .arch-row.external span {
-        font-size: 11px;
-        color: #ffd89a;
-        border: 1px solid #6f5934;
-        padding: 9px 12px;
-        border-radius: 8px;
-        background: #2c2b24;
-      }
-      .arr {
-        color: var(--teal);
-        font-size: 21px;
-      }
-      .legend-row {
-        display: flex;
-        gap: 18px;
-        flex-wrap: wrap;
-        color: var(--muted);
-        font-size: 11px;
-        margin: 7px 0;
-      }
-      .steps {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-      .step {
-        display: flex;
-        gap: 13px;
-        background: #102238;
-        border: 1px solid #28415c;
-        border-radius: 12px;
-        padding: 12px 14px;
-        align-items: flex-start;
-      }
-      .step > b {
-        flex: 0 0 27px;
-        height: 27px;
-        border-radius: 50%;
-        background: #164b4a;
-        color: #b5fff2;
-        display: grid;
-        place-items: center;
-      }
-      .step strong {
-        display: block;
-      }
-      .step small {
-        display: block;
-        color: var(--muted);
-        margin-top: 4px;
-      }
-      .audit-cards .feature {
-        min-height: 175px;
-      }
-      .audit-cards .feature small {
-        color: #93a9c1;
-      }
-      .source-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
-      .source-grid > div {
-        border: 1px solid #2d4760;
-        background: #102138;
-        border-radius: 13px;
-        padding: 18px;
-      }
-      .source-grid ul {
-        padding-left: 18px;
-        color: #b6c8da;
-      }
-      .tiny {
-        font-size: 11px;
-        color: #8da2bb;
-      }
-      .deliverables {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-      }
-      .deliverable {
-        border: 1px solid #2e455e;
-        background: #102139;
-        border-radius: 12px;
-        padding: 16px;
-      }
-      .deliverable span {
-        display: block;
-        color: var(--teal);
-        font-size: 11px;
-        font-weight: 800;
-      }
-      .deliverable b {
-        display: block;
-        margin: 5px 0;
-      }
-      .deliverable small {
-        color: var(--muted);
-      }
-      .assumption-strip {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 14px;
-      }
-      .assumption-strip span {
-        background: #132b43;
-        border: 1px solid #314d69;
-        padding: 8px 11px;
-        border-radius: 8px;
-        color: #c3d2e2;
-        font-size: 12px;
-      }
-      .big-number {
-        font-size: 54px;
-        line-height: 1;
-        color: var(--teal);
-        font-weight: 850;
-        letter-spacing: -0.05em;
-        margin: 14px 0 5px;
-      }
-      .table-wrap {
-        overflow: auto;
-        border: 1px solid #29415b;
-        border-radius: 13px;
-      }
-      .cost-breakdown {
-        border: 1px solid #29415b;
-        border-radius: 9px;
-        margin: 0 0 12px;
-        background: #0c1a2b;
-      }
-      .cost-breakdown summary {
-        cursor: pointer;
-        padding: 9px 12px;
-        color: #c6d6e6;
-        font-size: 12px;
-        font-weight: 700;
-      }
-      .cost-breakdown .table-wrap {
-        margin: 0 9px 9px;
-      }
-      .table-wrap table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 12px;
-        background: #0b1a2c;
-      }
-      .table-wrap th {
-        text-align: left;
-        background: #142b43;
-        color: #9db5cf;
-        padding: 10px 11px;
-        font-size: 10px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-      .table-wrap td {
-        padding: 10px 11px;
-        border-top: 1px solid #21364d;
-        color: #d1dceb;
-        vertical-align: top;
-      }
-      .table-wrap tr:nth-child(even) td {
-        background: #0f2033;
-      }
-      .compact th,
-      .compact td {
-        padding: 12px;
-      }
-      .token-cards {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-        margin: 15px 0;
-      }
-      .token-cards > div {
-        background: #132943;
-        border: 1px solid #2f4965;
-        border-radius: 12px;
-        padding: 14px;
-      }
-      .token-cards b {
-        display: block;
-        font-size: 25px;
-        color: var(--teal);
-      }
-      .token-cards small {
-        color: var(--muted);
-      }
-      .scenario-cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin-top: 15px;
-      }
-      .scenario {
-        background: #10243a;
-        border: 1px solid #2c465f;
-        border-radius: 14px;
-        padding: 15px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-      .scenario span {
-        font-size: 10px;
-        letter-spacing: 0.14em;
-        color: var(--teal);
-        font-weight: 800;
-      }
-      .scenario b {
-        font-size: 25px;
-        letter-spacing: -0.03em;
-      }
-      .scenario small {
-        color: var(--muted);
-      }
-      .scenario em {
-        font-style: normal;
-        color: var(--amber);
-        font-size: 13px;
-      }
-      .scenario strong {
-        margin-top: 5px;
-      }
-      .cost-insight {
-        border: 1px solid #315777;
-        background: #132e44;
-        border-radius: 12px;
-        padding: 16px;
-        margin-top: 16px;
-      }
-      .footnote {
-        color: #8fa4bb;
-        font-size: 11px;
-        margin-top: 10px;
-      }
-      .trade-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-      }
-      .trade {
-        background: #10273a;
-        border: 1px solid #2d5262;
-        border-top: 3px solid var(--teal);
-        padding: 18px;
-        border-radius: 13px;
-      }
-      .trade.risk {
-        border-top-color: var(--amber);
-      }
-      .trade ul {
-        padding-left: 18px;
-        color: #b9cadd;
-      }
-      .trade li {
-        margin: 8px 0;
-      }
-      .evidence-band {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-      }
-      .evidence-band > div {
-        background: #11263d;
-        border: 1px solid #2d4660;
-        border-radius: 12px;
-        padding: 17px;
-      }
-      .evidence-band strong {
-        font-size: 34px;
-        color: var(--teal);
-        display: block;
-      }
-      .evidence-band small {
-        color: var(--muted);
-      }
-      .platform-wrap table {
-        min-width: 1250px;
-      }
-      .platform-wrap td {
-        max-width: 250px;
-      }
-      .report-kpis {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-      }
-      .stat {
-        background: #10243a;
-        border: 1px solid #2d4964;
-        border-radius: 13px;
-        padding: 15px;
-      }
-      .stat strong {
-        font-size: 32px;
-        display: block;
-        color: #f5f8ff;
-      }
-      .stat.amber strong {
-        color: var(--amber);
-      }
-      .stat.blue strong {
-        color: var(--blue);
-      }
-      .stat span {
-        display: block;
-        font-weight: 700;
-      }
-      .stat small {
-        color: var(--muted);
-      }
-      .prompt-chart {
-        background: #0e2033;
-        border: 1px solid #2b435c;
-        border-radius: 14px;
-        padding: 14px;
-        margin-top: 13px;
-      }
-      .chart-head {
-        display: flex;
-        justify-content: space-between;
-        color: #b7c9db;
-        margin-bottom: 9px;
-        font-size: 12px;
-      }
-      .bar-row {
-        display: grid;
-        grid-template-columns: minmax(180px, 1.8fr) 3fr 38px;
-        gap: 12px;
-        align-items: center;
-        margin: 8px 0;
-        font-size: 11px;
-        color: #b8cadc;
-      }
-      .bartrack {
-        height: 10px;
-        border-radius: 100px;
-        background: #253b54;
-        overflow: hidden;
-      }
-      .bartrack i {
-        display: block;
-        height: 100%;
-        background: linear-gradient(90deg, var(--teal), var(--blue));
-        border-radius: 100px;
-      }
-      .bar-row b {
-        color: #f2f7fd;
-      }
-      .donut-panel {
-        display: grid;
-        grid-template-columns: 240px 1fr;
-        align-items: center;
-        gap: 25px;
-        background: #102239;
-        border: 1px solid #2b455f;
-        border-radius: 15px;
-        padding: 16px;
-      }
-      .donut {
-        width: 210px;
-        height: 210px;
-        margin: auto;
-        border-radius: 50%;
-        background: conic-gradient(
-          #47d4c2 0 81%,
-          #7ca9ff 81% 88%,
-          #b59aff 88% 93%,
-          #f5bd69 93% 96%,
-          #e58fc8 96% 98%,
-          #7fd19c 98% 99.7%,
-          #a9b9ca 99.7% 100%
-        );
-        display: grid;
-        place-items: center;
-      }
-      .donut-centre {
-        width: 128px;
-        height: 128px;
-        border-radius: 50%;
-        background: #102239;
-        display: grid;
-        place-content: center;
-        text-align: center;
-      }
-      .donut-centre b {
-        font-size: 31px;
-      }
-      .donut-centre small {
-        color: var(--muted);
-      }
-      .donut-legend {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .donut-legend div {
-        display: grid;
-        grid-template-columns: 12px 1fr auto;
-        align-items: center;
-        gap: 8px;
-        font-size: 12px;
-      }
-      .donut-legend i {
-        width: 10px;
-        height: 10px;
-        border-radius: 3px;
-      }
-      .donut-legend strong {
-        color: #e9f1fa;
-      }
-      .domain-list {
-        background: #102239;
-        border: 1px solid #2b455f;
-        border-radius: 15px;
-        padding: 15px;
-        margin-top: 12px;
-      }
-      .domain-bar {
-        display: grid;
-        grid-template-columns: 170px 1fr 34px;
-        gap: 10px;
-        align-items: center;
-        margin: 7px 0;
-        font-size: 11px;
-        color: #b7c9db;
-      }
-      .domain-bar > i {
-        height: 8px;
-        border-radius: 99px;
-        background: #243b53;
-        overflow: hidden;
-      }
-      .domain-bar > i > b {
-        display: block;
-        height: 100%;
-        background: #76a9ff;
-        border-radius: 99px;
-      }
-      .domain-bar strong {
-        color: white;
-      }
-      .vendor-columns {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 13px;
-      }
-      .vendor-box {
-        background: #102238;
-        border: 1px solid #2b455f;
-        border-radius: 14px;
-        padding: 16px;
-      }
-      .vendor-box .big-number {
-        font-size: 43px;
-      }
-      .source-exhibit {
-        display: block;
-        margin-top: 10px;
-        color: #b7c9db;
-        font-size: 10px;
-        text-decoration: none;
-      }
-      .source-exhibit img {
-        display: block;
-        width: 100%;
-        height: 92px;
-        object-fit: contain;
-        background: #f5f7fa;
-        border: 1px solid #53667c;
-        border-radius: 6px;
-      }
-      .source-exhibit span {
-        display: block;
-        margin-top: 4px;
-      }
-      .source-exhibit:hover span {
-        color: var(--teal);
-        text-decoration: underline;
-      }
-      .source-exhibit {
-        display: block;
-        margin-top: 10px;
-        color: #b7c9db;
-        font-size: 10px;
-        text-decoration: none;
-      }
-      .source-exhibit img {
-        display: block;
-        width: 100%;
-        height: 92px;
-        object-fit: contain;
-        background: #f5f7fa;
-        border: 1px solid #53667c;
-        border-radius: 6px;
-      }
-      .source-exhibit span {
-        display: block;
-        margin-top: 4px;
-      }
-      .source-exhibit:hover span {
-        color: var(--teal);
-        text-decoration: underline;
-      }
-      .mini-kpis {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-        color: var(--muted);
-        font-size: 12px;
-        margin: 12px 0;
-      }
-      .mini-kpis b {
-        font-size: 20px;
-        color: white;
-      }
-      .rankbars > div {
-        display: grid;
-        grid-template-columns: 120px 1fr 35px;
-        gap: 8px;
-        align-items: center;
-        margin: 10px 0;
-        font-size: 11px;
-      }
-      .rankbars i {
-        height: 8px;
-        background: #283d56;
-        border-radius: 99px;
-        overflow: hidden;
-      }
-      .rankbars i b {
-        display: block;
-        height: 100%;
-        background: linear-gradient(90deg, #7ca9ff, #b59aff);
-        border-radius: 99px;
-      }
-      .rankbars strong {
-        color: white;
-      }
-      .priority-list {
-        display: grid;
-        gap: 8px;
-      }
-      .priority {
-        display: grid;
-        grid-template-columns: 38px 1fr 150px;
-        gap: 12px;
-        align-items: center;
-        border: 1px solid #2d455e;
-        background: #102238;
-        border-radius: 11px;
-        padding: 10px 13px;
-      }
-      .priority > span {
-        display: grid;
-        place-items: center;
-        border-radius: 8px;
-        height: 30px;
-        font-weight: 900;
-        background: #533b22;
-        color: #ffd28e;
-      }
-      .priority.MID > span {
-        background: #283e5f;
-        color: #acd0ff;
-      }
-      .priority.low > span {
-        background: #2e3a46;
-        color: #c4d0df;
-      }
-      .priority b {
-        font-size: 13px;
-      }
-      .priority small {
-        display: block;
-        color: var(--muted);
-        font-size: 11px;
-        margin-top: 2px;
-      }
-      .priority em {
-        font-style: normal;
-        font-size: 11px;
-        color: #adc2d7;
-        text-align: right;
-      }
-      .roadmap {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-      }
-      .road {
-        border: 1px solid #30465d;
-        background: #102238;
-        border-radius: 13px;
-        padding: 15px;
-        position: relative;
-      }
-      .when {
-        font-size: 11px;
-        font-weight: 900;
-        letter-spacing: 0.13em;
-        color: var(--teal);
-      }
-      .road h3 {
-        font-size: 16px;
-      }
-      .road ul {
-        padding-left: 17px;
-        color: #b8c9da;
-        font-size: 12px;
-      }
-      .road li {
-        margin: 7px 0;
-      }
-      .road small {
-        display: block;
-        color: #8ea7c0;
-        margin-top: 10px;
-      }
-      .metric-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-      }
-      .metric {
-        border: 1px solid #2d465f;
-        background: #11243a;
-        border-radius: 13px;
-        padding: 18px;
-      }
-      .metric b {
-        font-size: 18px;
-        color: var(--teal);
-        display: block;
-        margin-bottom: 7px;
-      }
-      .metric span {
-        display: block;
-        color: #d5e1ee;
-      }
-      .metric small {
-        display: block;
-        color: var(--muted);
-        margin-top: 8px;
-      }
-      .geo-summary {
-        display: grid;
-        grid-template-columns: 1fr 1.4fr;
-        gap: 14px;
-      }
-      .geo-main {
-        background: #172d47;
-        border: 1px solid #35546f;
-        border-radius: 15px;
-        padding: 22px;
-      }
-      .geo-main .big-number {
-        font-size: 68px;
-        color: var(--amber);
-      }
-      .geo-main span {
-        color: var(--muted);
-        display: block;
-      }
-      .geo-main p {
-        color: #c7d6e4;
-      }
-      .geo-side {
-        display: grid;
-        gap: 9px;
-      }
-      .geo-side > div {
-        background: #10243a;
-        border: 1px solid #2d465f;
-        padding: 12px 14px;
-        border-radius: 10px;
-      }
-      .geo-side p {
-        margin: 4px 0 0;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .closing-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-        margin-top: 32px;
-      }
-      .closing-grid > div {
-        background: #122942;
-        border: 1px solid #35516d;
-        border-radius: 13px;
-        padding: 19px;
-      }
-      .closing-grid b {
-        display: block;
-        color: var(--teal);
-        margin-bottom: 7px;
-      }
-      .closing-grid span {
-        color: #c6d5e4;
-      }
-      .closing-line {
-        font-size: 19px;
-        font-weight: 750;
-        color: #d5e8f9;
-        margin-top: 28px;
-        border-top: 1px solid #304860;
-        padding-top: 18px;
-      }
-      .stat.amber {
-        border-color: #84643d;
-      }
-      .stat.blue {
-        border-color: #425b88;
-      }
-      @media (max-width: 900px) {
-        .slide {
-          padding: 24px 18px 46px;
-        }
-        .two-col,
-        .three-cards,
-        .trade-grid,
-        .source-grid,
-        .vendor-columns,
-        .geo-summary {
-          grid-template-columns: 1fr;
-        }
-        .roadmap {
-          grid-template-columns: 1fr 1fr;
-        }
-        .scenario-cards {
-          grid-template-columns: 1fr;
-        }
-        .report-kpis,
-        .evidence-band {
-          grid-template-columns: 1fr 1fr;
-        }
-        .donut-panel {
-          grid-template-columns: 1fr;
-        }
-        .steps {
-          grid-template-columns: 1fr;
-        }
-        .cover-foot {
-          flex-direction: column;
-        }
-        .cover-callout {
-          text-align: left;
-        }
-        .token-cards {
-          grid-template-columns: 1fr 1fr;
-        }
-        .metric-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-      @media (max-width: 570px) {
-        .roadmap {
-          grid-template-columns: 1fr;
-        }
-        .flowline {
-          flex-wrap: wrap;
-        }
-        .bar-row {
-          grid-template-columns: 1fr 2fr 35px;
-        }
-        .priority {
-          grid-template-columns: 32px 1fr;
-        }
-        .priority em {
-          display: none;
-        }
-        .controls .label {
-          display: none;
-        }
-        .slide h1 {
-          font-size: 32px;
-        }
-      }
-      @media print {
-        body {
-          overflow: visible;
-          background: #fff;
-          color: #111;
-        }
-        .topbar,
-        .progress,
-        .controls {
-          display: none;
-        }
-        #contentsDialog {
-          display: none;
-        }
-        .slides {
-          position: static;
-        }
-        .slide,
-        .slide.active {
-          display: flex !important;
-          position: relative;
-          height: 100vh;
-          page-break-after: always;
-          background: #07111f;
-          color: white;
-          overflow: hidden;
-        }
-        .speaker-notes {
-          display: none !important;
-        }
-      }
-    
-/* Funnel / scroll-story presentation. */
-html{scroll-behavior:smooth;scroll-snap-type:y mandatory;scroll-snap-stop:normal;scroll-padding-top:62px}
-body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
-.deck{height:auto!important;min-height:100%;display:block!important}
-.topbar{position:sticky;top:0;z-index:40;height:58px;background:#06101df2;backdrop-filter:blur(14px)}
-.topbar-sub{color:#7f9bb7;font-weight:600;letter-spacing:.08em}
-.progress{position:sticky;top:58px;z-index:39}
-.slides{display:block!important;position:static!important;height:auto!important;min-height:0!important;overflow:visible!important;scroll-snap-type:y proximity}
-.slide,.slide.active{display:flex!important;position:relative!important;inset:auto!important;width:100%;height:auto!important;min-height:calc(100svh - 62px);max-width:1500px;overflow:visible!important;margin:0 auto;padding:clamp(34px,5vw,72px) clamp(20px,5vw,76px) 26px;scroll-snap-align:start;scroll-snap-stop:normal;scroll-margin-top:0;border-bottom:1px solid #1f354c}
-.slide.active{animation:storyReveal .45s ease both}
-@keyframes storyReveal{from{opacity:.82;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.slide-body{margin:24px 0 0}
-.slide-foot{position:relative;left:auto;right:auto;bottom:auto;margin-top:auto;padding-top:12px}
-.scroll-hint{display:inline-flex;align-items:center;gap:10px;margin:26px 0 0;color:#8faac2;font-size:12px}
-.scroll-dot{width:8px;height:8px;display:inline-block;background:var(--teal);border-radius:50%;box-shadow:0 0 0 6px #46d6c320;animation:pulse 1.8s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 10px #46d6c308}}
-.outcome-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
-.outcome-strip>div,.cost-stage-primary,.cost-stage-secondary{background:#10243a;border:1px solid #2c4962;border-radius:13px;padding:16px}
-.outcome-strip b,.outcome-strip small{display:block}
-.outcome-strip b{color:#f1fbff}.outcome-strip small{color:var(--muted);margin-top:4px;font-size:12px}
-.reference-links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.reference-link{display:inline-flex;align-items:center;border:1px solid #31506c;border-radius:999px;background:#102a40;color:#bde9e3;padding:8px 12px;font-size:11px;font-weight:700;text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
-.reference-link:hover{border-color:var(--teal);background:#123b42;transform:translateY(-1px)}
-.position-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
-.position-card{min-width:0;border:1px solid #2e4964;border-radius:16px;padding:18px;background:linear-gradient(145deg,#132943,#0b1b2d)}
-.position-card.seo{border-top:3px solid var(--teal)}.position-card.aeo{border-top:3px solid var(--blue)}.position-card.geo{border-top:3px solid var(--violet)}
-.position-kicker{color:var(--teal);font-size:10px;font-weight:850;letter-spacing:.13em}
-.position-status{color:#eef5ff;font-size:16px;font-weight:750;line-height:1.3;margin:10px 0}
-.position-card ul{margin:10px 0 16px;padding-left:18px;color:#b9cadc;font-size:13px}
-.position-card li{margin:7px 0}.category-pill{display:inline-block;padding:6px 9px;border:1px solid #39546e;color:#a7bed3;border-radius:99px;font-size:10px}
-.evidence-visual{display:grid;grid-template-columns:minmax(180px,.8fr) 1.2fr;gap:16px;margin-top:18px;align-items:center}
-.evidence-image,.design-image{display:block;color:#c7e4f2;text-decoration:none;border:1px solid #29465f;border-radius:12px;background:#0e2033;overflow:hidden}
-.evidence-image img{display:block;width:100%;height:170px;object-fit:cover}
-.evidence-image span,.design-image span{display:block;padding:9px 12px;font-size:11px;font-weight:700}
-.evidence-caption{border:1px solid #29465f;border-radius:12px;padding:16px;background:#10243a;color:#bdd0e2}
-.evidence-caption p{margin:7px 0 0;font-size:13px}
-.evidence-gallery,.design-image-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-.evidence-gallery a,.design-image{min-width:0;color:#c7e4f2;text-decoration:none;border:1px solid #29465f;border-radius:12px;background:#0e2033;overflow:hidden}
-.evidence-gallery img,.design-image img{display:block;width:100%;height:120px;object-fit:cover}
-.evidence-gallery span{display:block;padding:8px 10px;font-size:10px;font-weight:700}
-.design-image-strip{grid-template-columns:repeat(2,1fr)}
-.design-image img{height:170px;object-fit:contain;background:#f5f7fb}
-.prototype-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
-.prototype-card{display:flex;flex-direction:column;min-height:142px;border:1px solid #2e4963;border-radius:14px;padding:15px;background:linear-gradient(145deg,#122a42,#0b1b2c);color:#eff8ff;text-decoration:none;transition:transform .2s,border-color .2s}
-.prototype-card:hover{transform:translateY(-3px);border-color:var(--teal)}
-.prototype-card span{color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.1em}
-.prototype-card b{margin:12px 0 5px;font-size:15px}
-.prototype-card small{color:#9fb4c9;line-height:1.4}
-.prototype-card em{font-style:normal;color:#9cece3;font-size:10px;font-weight:800;margin-top:auto;padding-top:11px}
-.decision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-.decision-option{position:relative;border:1px solid #304a64;border-radius:14px;padding:18px;background:#102238}
-.decision-option h3{font-size:20px;margin:8px 0}.decision-option p{color:#bdccdc;font-size:13px}
-.decision-option ul{margin:12px 0 0;padding-left:18px;color:#9fb4c9;font-size:12px}
-.decision-option li{margin:7px 0}.decision-option.recommended{border-color:#43bba9;background:linear-gradient(145deg,#123b3a,#10263a);box-shadow:0 12px 44px #061b1c60}
-.recommended-label{display:inline-block;margin:-5px 0 10px;padding:5px 8px;border-radius:99px;color:#06201e;background:var(--teal);font-size:9px;letter-spacing:.12em;font-weight:900}
-.next-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
-.next-steps>div,.cost-driver-row>div{border:1px solid #304c66;border-radius:11px;background:#0e2033;padding:12px}
-.next-steps b,.next-steps small,.cost-driver-row b,.cost-driver-row small{display:block}
-.next-steps b{color:#e9f5ff;font-size:12px}.next-steps small,.cost-driver-row small{color:#9fb4c9;margin-top:5px;font-size:11px}
-.cost-stage{display:grid;grid-template-columns:1fr 50px 1fr;gap:12px;align-items:center}
-.cost-stage-primary{border-color:#3a897c;background:linear-gradient(145deg,#123d3b,#102a39)}
-.cost-stage-primary strong,.cost-stage-secondary strong{display:block;font-size:35px;letter-spacing:-.04em;margin:6px 0;color:var(--teal)}
-.cost-stage-primary small,.cost-stage-secondary small{display:block;color:#a9bfd1;font-size:12px}
-.cost-stage-arrow{text-align:center;color:var(--teal);font-size:30px}
-.scenario-cards.simple-costs{grid-template-columns:repeat(3,1fr);margin:16px 0}
-.simple-costs .scenario b{font-size:clamp(20px,2.2vw,29px)}
-.cost-driver-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cost-detail{border:1px solid #2d4963;border-radius:11px;background:#0e1e30;margin-top:12px}
-.cost-detail summary{padding:11px 14px;color:#c4d9e9;font-size:12px;cursor:pointer;font-weight:750}
-.cost-detail-body{padding:0 14px 12px;color:#9fb4c9;font-size:12px}.cost-detail-body p{margin:8px 0}
-.contents-intro{color:#9fb4c9;font-size:12px;padding:8px 0 12px}
-.notes-open .speaker-notes{z-index:60}
-.slide a:focus-visible,.controls button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-@media(max-width:900px){.position-grid,.decision-grid{grid-template-columns:1fr}.prototype-grid{grid-template-columns:repeat(2,1fr)}.evidence-gallery{grid-template-columns:repeat(2,1fr)}.next-steps{grid-template-columns:repeat(2,1fr)}.outcome-strip{grid-template-columns:1fr}}
-@media(max-width:600px){.topbar{padding:0 12px}.brand{letter-spacing:.08em;font-size:10px}.topbar-sub{display:none}.controls{gap:5px}.controls button{padding:6px 8px;font-size:11px}.slide{padding-left:18px;padding-right:18px}.prototype-grid,.evidence-gallery,.design-image-strip,.next-steps,.cost-driver-row{grid-template-columns:1fr 1fr}.evidence-visual,.cost-stage{grid-template-columns:1fr}.cost-stage-arrow{transform:rotate(90deg)}.scenario-cards.simple-costs{grid-template-columns:1fr}.evidence-image img{height:135px}.slide h1{font-size:clamp(30px,9vw,42px)}.slide-foot{font-size:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide.active,.scroll-dot{animation:none}}
-@media print{html{scroll-snap-type:none}body{overflow:visible!important}.slide,.slide.active{min-height:100vh;page-break-after:always}}
+:root {
+  --bg: #050c17;
+  --panel: #0c1a2c;
+  --panel2: #11243b;
+  --line: #233c56;
+  --txt: #f2f7ff;
+  --muted: #98aec6;
+  --teal: #46d6c3;
+  --blue: #7aa8ff;
+  --violet: #bea5ff;
+  --amber: #ffc978;
+  --red: #ff8d8d;
+  --green: #90e1a7;
+}
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 600px at 12% 0%, #13304d 0%, transparent 60%),
+    radial-gradient(700px 500px at 88% 18%, #1a2444 0%, transparent 55%),
+    var(--bg);
+  color: var(--txt);
+  font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.deck { display: block; min-height: 100vh; }
 
-
-.controls button:disabled { opacity: .42; cursor: not-allowed; }
+/* Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(14px, 3vw, 28px);
+  border-bottom: 1px solid #1e354d;
+  background: #06101de6;
+  backdrop-filter: blur(14px);
+}
+.brand {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  color: #d6e7f8;
+}
+.topbar-sub { color: #7f9bb7; font-weight: 600; letter-spacing: 0.08em; }
+.controls { display: flex; align-items: center; gap: 7px; }
+.controls button {
+  background: #13283f;
+  border: 1px solid #2e4863;
+  color: #eaf3ff;
+  padding: 7px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.2s, background 0.2s;
+}
+.controls button:hover:not(:disabled) { border-color: var(--teal); background: #16334a; }
+.controls button:disabled { opacity: 0.4; cursor: not-allowed; }
+.controls button:focus-visible,
+.contents-list button:focus-visible,
+.filter-btn:focus-visible,
+.next-cue:focus-visible,
+.chapter-rail button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
 #notes[aria-pressed="true"] { border-color: var(--teal); color: #9cf2e7; background: #123b42; }
-.speaker-notes { pointer-events: auto; }
 
-.reference-links,.evidence-gallery,.evidence-visual,.design-image-strip{align-items:flex-start;align-content:flex-start;flex:0 0 auto;height:auto;min-height:0}
-.reference-link,.evidence-image,.evidence-gallery>a,.design-image{flex:0 0 auto;align-self:flex-start;height:auto;min-height:0}
-.reference-link{max-width:max-content;white-space:nowrap}
-.controls{align-items:center}
-.controls button{flex:0 0 auto;width:auto;height:auto;min-height:36px;white-space:nowrap}
-.controls button:disabled{opacity:.42;cursor:not-allowed}
+/* Progress Bar */
+.progress {
+  position: sticky;
+  top: 58px;
+  z-index: 39;
+  height: 3px;
+  background: #182b40;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--blue), var(--violet));
+  width: 5%;
+  transition: width 0.3s ease;
+}
+
+/* Floating Right Chapter Rail */
+.chapter-rail {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 6px;
+  border-radius: 999px;
+  background: #081526cc;
+  border: 1px solid #223b54;
+  backdrop-filter: blur(8px);
+}
+.chapter-rail button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #486684;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  position: relative;
+}
+.chapter-rail button:hover { border-color: var(--teal); transform: scale(1.3); }
+.chapter-rail button.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  height: 22px;
+  border-radius: 99px;
+}
+.chapter-rail button::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #0d1f33;
+  color: #e4f1ff;
+  border: 1px solid #2f4c69;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.chapter-rail button:hover::after { opacity: 1; }
+
+/* Slides / Funnel Sections */
+.slides { display: block; }
+.slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1420px;
+  min-height: calc(100svh - 62px);
+  margin: 0 auto;
+  padding: clamp(32px, 4.5vw, 64px) clamp(20px, 5vw, 72px) 24px;
+  border-bottom: 1px solid #1b3148;
+  opacity: 0.92;
+  transition: opacity 0.45s ease;
+}
+.slide.in-view { opacity: 1; }
+.slide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+}
+.act-group { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.act-badge {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: #102a40;
+  border: 1px solid #2c526e;
+  color: var(--teal);
+  font-weight: 800;
+}
+.eyebrow {
+  margin: 18px 0 9px;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.slide h1 {
+  font-size: clamp(28px, 3.8vw, 52px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 0 0 18px;
+  max-width: 1120px;
+  font-weight: 800;
+}
+.slide h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--teal), var(--blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.slide h3 { font-size: 17px; letter-spacing: -0.02em; margin: 7px 0 8px; }
+.lead {
+  font-size: clamp(17px, 1.7vw, 22px);
+  line-height: 1.4;
+  color: #cddceb;
+  max-width: 940px;
+}
+.slide-body { width: 100%; margin: 18px 0 0; }
+
+/* Next-step curiosity cue */
+.next-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin-top: auto;
+  margin-bottom: 14px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #0e2438;
+  border: 1px solid #284b66;
+  color: #bfe9e4;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+.next-cue i { font-style: normal; color: var(--teal); font-weight: 800; }
+.next-cue:hover { transform: translateY(2px); border-color: var(--teal); background: #123347; }
+
+.slide-foot {
+  display: flex;
+  justify-content: space-between;
+  color: #65809c;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  border-top: 1px solid #20364d;
+  padding-top: 9px;
+}
+
+/* Filter toolbar for 8-platform matrix */
+.matrix-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.filter-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #2e4a65;
+  background: #102338;
+  color: #c8daea;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover { border-color: var(--teal); }
+.filter-btn.active { background: var(--teal); border-color: var(--teal); color: #05201e; }
+.filter-status { margin-left: auto; align-self: center; color: var(--muted); font-size: 11px; }
+tr.is-hidden { display: none; }
+
+/* Animated bars when slide enters view */
+.bartrack i, .domain-bar > i > b, .rankbars i b {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide.in-view .bartrack i,
+.slide.in-view .domain-bar > i > b,
+.slide.in-view .rankbars i b {
+  transform: scaleX(1);
+}
+
+/* Components */
+.pill {
+  display: inline-block;
+  border: 1px solid #35506b;
+  border-radius: 99px;
+  padding: 7px 13px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #d4e6f6;
+  background: #0d2136;
+  margin: 0 6px 6px 0;
+}
+.tag {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+.hero-chips { margin: 24px 0; }
+.cover-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  border-top: 1px solid #304b66;
+  padding-top: 24px;
+  margin-top: 32px;
+  max-width: 1100px;
+}
+.cover-foot div:first-child { display: grid; gap: 6px; color: #b7cae0; }
+.cover-foot div:first-child b { color: #fff; margin-bottom: 3px; }
+.cover-callout { font-size: 20px; font-weight: 750; color: var(--teal); text-align: right; }
+.scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 0;
+  color: #93afc9;
+  font-size: 12px;
+}
+.scroll-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--teal);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px #46d6c322;
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse { 50% { box-shadow: 0 0 0 11px #46d6c308; } }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.panel {
+  background: linear-gradient(145deg, #11263d, #0b1829);
+  border: 1px solid #28425c;
+  border-radius: 16px;
+  padding: 20px 22px;
+  min-width: 0;
+}
+.panel.teal { border-top: 3px solid var(--teal); }
+.panel.amber { border-top: 3px solid var(--amber); }
+.panel ul { padding-left: 19px; color: #bbcadb; margin: 10px 0 0; }
+.panel li { margin: 7px 0; }
+
+.callout {
+  border-left: 3px solid var(--teal);
+  background: #0d2733;
+  padding: 13px 16px;
+  margin: 18px 0 0;
+  border-radius: 0 10px 10px 0;
+  color: #cceae6;
+  font-size: 14px;
+}
+.three-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.feature {
+  background: linear-gradient(145deg, #122841, #0c1a2d);
+  border: 1px solid #2b4560;
+  border-radius: 16px;
+  padding: 20px;
+  min-height: 175px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.feature:hover { transform: translateY(-2px); border-color: #3f6a8c; }
+.feature .num { font-size: 13px; color: var(--teal); font-weight: 800; }
+.feature p { color: #b1c4d8; }
+.feature b { font-size: 10px; letter-spacing: 0.12em; color: var(--teal); }
+.feature.seo { border-top: 3px solid var(--teal); }
+.feature.aeo { border-top: 3px solid var(--blue); }
+.feature.geo { border-top: 3px solid var(--violet); }
+.audit-cards .feature small { color: #93a9c1; }
+
+.flowline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #0c1e31;
+  padding: 15px 18px;
+  border: 1px solid #27405a;
+  border-radius: 12px;
+  margin-top: 18px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+}
+.flowline i { color: var(--teal); font-size: 18px; font-style: normal; }
+.outcome-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+.outcome-strip > div { background: #0f2338; border: 1px solid #2a4761; border-radius: 13px; padding: 15px; }
+.outcome-strip b { display: block; color: #f1fbff; }
+.outcome-strip small { display: block; color: var(--muted); margin-top: 4px; font-size: 12px; }
+
+.reference-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.reference-link {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #2e4e69;
+  border-radius: 999px;
+  background: #0e263b;
+  color: #bceae4;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+}
+.reference-link:hover { border-color: var(--teal); background: #123a42; transform: translateY(-1px); }
+
+/* Position Grid */
+.position-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 20px; }
+.position-card {
+  min-width: 0;
+  border: 1px solid #2c4762;
+  border-radius: 16px;
+  padding: 18px;
+  background: linear-gradient(145deg, #122841, #0a192a);
+}
+.position-card.seo { border-top: 3px solid var(--teal); }
+.position-card.aeo { border-top: 3px solid var(--blue); }
+.position-card.geo { border-top: 3px solid var(--violet); }
+.position-kicker { color: var(--teal); font-size: 10px; font-weight: 850; letter-spacing: 0.13em; }
+.position-status { color: #eef5ff; font-size: 16px; font-weight: 750; line-height: 1.3; margin: 10px 0; }
+.position-card ul { margin: 10px 0 14px; padding-left: 18px; color: #b9cadc; font-size: 13px; }
+.position-card li { margin: 7px 0; }
+.category-pill { display: inline-block; padding: 5px 9px; border: 1px solid #39546e; color: #a7bed3; border-radius: 99px; font-size: 10px; }
+
+/* Architecture */
+.arch-mini {
+  background: #0a1828;
+  border: 1px solid #28425b;
+  border-radius: 16px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+.arch-row { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.arch-node {
+  border-radius: 10px;
+  padding: 12px 17px;
+  text-align: center;
+  min-width: 175px;
+  border: 1px solid #43736f;
+  background: #103b40;
+  font-weight: 700;
+}
+.arch-node small { display: block; color: #a9c9ce; font-size: 11px; font-weight: 500; margin-top: 4px; }
+.arch-node.core { background: #163650; border-color: #5681a6; }
+.arch-node.current { background: #123b39; border-color: var(--teal); }
+.arch-node.future { background: #2b2748; border-color: #917cc9; }
+.arch-node.data { background: #152d3e; border-color: #69849d; }
+.arch-node.customer { background: #183847; border-color: #5c9b9e; }
+.arch-row.external span {
+  font-size: 11px;
+  color: #ffd89a;
+  border: 1px solid #6f5934;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #2c2b24;
+}
+.arr { color: var(--teal); font-size: 20px; }
+.legend-row { display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); font-size: 11px; margin: 7px 0; }
+.design-image-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+.design-image, .evidence-image {
+  display: block;
+  color: #c7e4f2;
+  text-decoration: none;
+  border: 1px solid #29465f;
+  border-radius: 12px;
+  background: #0d1f32;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.design-image:hover, .evidence-image:hover { border-color: var(--teal); }
+.design-image img { display: block; width: 100%; height: 170px; object-fit: contain; background: #f5f7fb; }
+.evidence-image img { display: block; width: 100%; height: 165px; object-fit: cover; }
+.design-image span, .evidence-image span { display: block; padding: 9px 12px; font-size: 11px; font-weight: 700; }
+.evidence-visual { display: grid; grid-template-columns: minmax(180px, 0.8fr) 1.2fr; gap: 16px; margin-top: 16px; align-items: center; }
+.evidence-caption { border: 1px solid #29465f; border-radius: 12px; padding: 16px; background: #0f2338; color: #bdd0e2; }
+.evidence-caption p { margin: 7px 0 0; font-size: 13px; }
+
+/* Steps, Sources, Tables */
+.steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.step {
+  display: flex;
+  gap: 13px;
+  background: #0f2136;
+  border: 1px solid #263f5a;
+  border-radius: 12px;
+  padding: 12px 14px;
+  align-items: flex-start;
+}
+.step > b {
+  flex: 0 0 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #164b4a;
+  color: #b5fff2;
+  display: grid;
+  place-items: center;
+}
+.step strong { display: block; }
+.step small { display: block; color: var(--muted); margin-top: 4px; }
+
+.source-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.source-grid > div { border: 1px solid #2b455f; background: #0f2036; border-radius: 13px; padding: 18px; }
+.source-grid ul { padding-left: 18px; color: #b6c8da; }
+.tiny { font-size: 11px; color: #8da2bb; }
+.tiny a { color: #9cece3; }
+
+.table-wrap { overflow: auto; border: 1px solid #27405a; border-radius: 13px; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 12px; background: #0a1829; }
+.table-wrap th {
+  text-align: left;
+  background: #132a42;
+  color: #a3bcd6;
+  padding: 11px 12px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.table-wrap td { padding: 10px 12px; border-top: 1px solid #1f344b; color: #d3dfee; vertical-align: top; }
+.table-wrap tr:nth-child(even) td { background: #0d1e31; }
+.platform-wrap table { min-width: 980px; }
+
+/* KPIs & Charts */
+.report-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.stat { background: #0f2338; border: 1px solid #2b4661; border-radius: 13px; padding: 15px; }
+.stat strong { font-size: 32px; display: block; color: #f5f8ff; letter-spacing: -0.03em; }
+.stat.amber { border-color: #84643d; }
+.stat.amber strong { color: var(--amber); }
+.stat.blue { border-color: #425b88; }
+.stat.blue strong { color: var(--blue); }
+.stat span { display: block; font-weight: 700; }
+.stat small { color: var(--muted); }
+
+.prompt-chart { background: #0d1e31; border: 1px solid #29415a; border-radius: 14px; padding: 15px; margin-top: 13px; }
+.chart-head { display: flex; justify-content: space-between; color: #b7c9db; margin-bottom: 9px; font-size: 12px; }
+.bar-row { display: grid; grid-template-columns: minmax(180px, 1.8fr) 3fr 38px; gap: 12px; align-items: center; margin: 8px 0; font-size: 11px; color: #b8cadc; }
+.bartrack { height: 10px; border-radius: 100px; background: #223850; overflow: hidden; }
+.bartrack i { display: block; height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue)); border-radius: 100px; }
+.bar-row b { color: #f2f7fd; }
+
+.donut-panel { display: grid; grid-template-columns: 230px 1fr; align-items: center; gap: 24px; background: #0f2138; border: 1px solid #2a445e; border-radius: 15px; padding: 16px; }
+.donut {
+  width: 205px;
+  height: 205px;
+  margin: auto;
+  border-radius: 50%;
+  background: conic-gradient(#47d4c2 0 81%, #7ca9ff 81% 88%, #b59aff 88% 93%, #f5bd69 93% 96%, #e58fc8 96% 98%, #7fd19c 98% 99.7%, #a9b9ca 99.7% 100%);
+  display: grid;
+  place-items: center;
+}
+.donut-centre { width: 124px; height: 124px; border-radius: 50%; background: #0f2138; display: grid; place-content: center; text-align: center; }
+.donut-centre b { font-size: 31px; }
+.donut-centre small { color: var(--muted); }
+.donut-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.donut-legend div { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 8px; font-size: 12px; }
+.donut-legend i { width: 10px; height: 10px; border-radius: 3px; }
+.donut-legend strong { color: #e9f1fa; }
+
+.domain-list { background: #0f2138; border: 1px solid #2a445e; border-radius: 15px; padding: 15px; margin-top: 12px; }
+.domain-bar { display: grid; grid-template-columns: 170px 1fr 34px; gap: 10px; align-items: center; margin: 7px 0; font-size: 11px; color: #b7c9db; }
+.domain-bar > i { height: 8px; border-radius: 99px; background: #223850; overflow: hidden; }
+.domain-bar > i > b { display: block; height: 100%; background: linear-gradient(90deg, #46d6c3, #76a9ff); border-radius: 99px; }
+.domain-bar strong { color: #fff; }
+
+.vendor-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.vendor-box { background: #0f2136; border: 1px solid #2a445e; border-radius: 14px; padding: 16px; }
+.big-number { font-size: 50px; line-height: 1; color: var(--teal); font-weight: 850; letter-spacing: -0.05em; margin: 12px 0 5px; }
+.vendor-box .big-number { font-size: 42px; }
+.source-exhibit { display: block; margin-top: 10px; color: #b7c9db; font-size: 10px; text-decoration: none; }
+.source-exhibit img { display: block; width: 100%; height: 105px; object-fit: contain; background: #f5f7fa; border: 1px solid #4e637a; border-radius: 6px; }
+.source-exhibit span { display: block; margin-top: 5px; }
+.source-exhibit:hover span { color: var(--teal); text-decoration: underline; }
+.mini-kpis { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 12px; margin: 10px 0; }
+.mini-kpis b { font-size: 19px; color: #fff; }
+.rankbars > div { display: grid; grid-template-columns: 120px 1fr 35px; gap: 8px; align-items: center; margin: 9px 0; font-size: 11px; }
+.rankbars i { height: 8px; background: #263b54; border-radius: 99px; overflow: hidden; }
+.rankbars i b { display: block; height: 100%; background: linear-gradient(90deg, #7ca9ff, #b59aff); border-radius: 99px; }
+.rankbars strong { color: #fff; }
+
+/* Priorities, Roadmap, Metrics */
+.priority-list { display: grid; gap: 8px; }
+.priority { display: grid; grid-template-columns: 44px 1fr 150px; gap: 12px; align-items: center; border: 1px solid #2b435c; background: #0f2136; border-radius: 11px; padding: 10px 13px; }
+.priority > span { display: grid; place-items: center; border-radius: 8px; height: 30px; font-weight: 900; font-size: 10px; background: #533b22; color: #ffd28e; }
+.priority.MID > span { background: #283e5f; color: #acd0ff; }
+.priority.low > span { background: #2e3a46; color: #c4d0df; }
+.priority b { font-size: 13px; }
+.priority small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+.priority em { font-style: normal; font-size: 11px; color: #adc2d7; text-align: right; }
+
+.roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.road { border: 1px solid #2e445c; background: #0f2136; border-radius: 13px; padding: 15px; }
+.when { font-size: 11px; font-weight: 900; letter-spacing: 0.13em; color: var(--teal); }
+.road h3 { font-size: 16px; }
+.road ul { padding-left: 17px; color: #b8c9da; font-size: 12px; }
+.road li { margin: 7px 0; }
+.road small { display: block; color: #8ea7c0; margin-top: 10px; }
+
+.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.metric { border: 1px solid #2b445d; background: #102338; border-radius: 13px; padding: 18px; }
+.metric b { font-size: 18px; color: var(--teal); display: block; margin-bottom: 7px; }
+.metric span { display: block; color: #d5e1ee; }
+.metric small { display: block; color: var(--muted); margin-top: 8px; }
+
+/* Trade-offs */
+.trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.trade { background: #0f2538; border: 1px solid #2b5060; border-top: 3px solid var(--teal); padding: 18px; border-radius: 13px; }
+.trade.risk { border-top-color: var(--amber); }
+.trade ul { padding-left: 18px; color: #b9cadd; }
+.trade li { margin: 8px 0; }
+
+/* Prototype Cards */
+.prototype-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-top: 22px; }
+.prototype-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 146px;
+  border: 1px solid #2c4862;
+  border-radius: 14px;
+  padding: 15px;
+  background: linear-gradient(145deg, #122a42, #0a1929);
+  color: #eff8ff;
+  text-decoration: none;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.prototype-card:hover { transform: translateY(-3px); border-color: var(--teal); box-shadow: 0 12px 28px #0006; }
+.prototype-card span { color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: 0.1em; }
+.prototype-card b { margin: 12px 0 5px; font-size: 15px; }
+.prototype-card small { color: #9fb4c9; line-height: 1.4; }
+.prototype-card em { font-style: normal; color: #9cece3; font-size: 10px; font-weight: 800; margin-top: auto; padding-top: 11px; }
+
+/* Decision & Costs */
+.decision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.decision-option { border: 1px solid #2e4862; border-radius: 14px; padding: 18px; background: #0f2136; }
+.decision-option h3 { font-size: 20px; margin: 8px 0; }
+.decision-option p { color: #bdccdc; font-size: 13px; }
+.decision-option ul { margin: 12px 0 0; padding-left: 18px; color: #9fb4c9; font-size: 12px; }
+.decision-option li { margin: 7px 0; }
+.decision-option.recommended {
+  border-color: #46d6c3;
+  background: linear-gradient(145deg, #113b3a, #0f2538);
+  box-shadow: 0 14px 42px #061c1d70;
+}
+.recommended-label { display: inline-block; margin: -5px 0 10px; padding: 5px 9px; border-radius: 99px; color: #05201e; background: var(--teal); font-size: 9px; letter-spacing: 0.12em; font-weight: 900; }
+
+.next-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 14px; }
+.next-steps > div, .cost-driver-row > div { border: 1px solid #2e4a64; border-radius: 11px; background: #0d1f32; padding: 12px; }
+.next-steps b, .next-steps small, .cost-driver-row b, .cost-driver-row small { display: block; }
+.next-steps b { color: #e9f5ff; font-size: 12px; }
+.next-steps small, .cost-driver-row small { color: #9fb4c9; margin-top: 5px; font-size: 11px; }
+
+.cost-stage { display: grid; grid-template-columns: 1fr 48px 1fr; gap: 12px; align-items: center; }
+.cost-stage-primary, .cost-stage-secondary { background: #0f2338; border: 1px solid #2b4761; border-radius: 13px; padding: 16px; }
+.cost-stage-primary { border-color: #3a897c; background: linear-gradient(145deg, #123d3b, #0f2837); }
+.cost-stage-primary strong, .cost-stage-secondary strong { display: block; font-size: 34px; letter-spacing: -0.04em; margin: 6px 0; color: var(--teal); }
+.cost-stage-primary small, .cost-stage-secondary small { display: block; color: #a9bfd1; font-size: 12px; }
+.cost-stage-arrow { text-align: center; color: var(--teal); font-size: 28px; }
+.scenario-cards.simple-costs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.scenario { background: #0f2338; border: 1px solid #2a445d; border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 4px; }
+.scenario span { font-size: 10px; letter-spacing: 0.14em; color: var(--teal); font-weight: 800; }
+.scenario b { font-size: clamp(20px, 2.2vw, 28px); letter-spacing: -0.03em; }
+.scenario small { color: var(--muted); }
+.cost-driver-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cost-detail { border: 1px solid #2c4862; border-radius: 11px; background: #0d1d2f; margin-top: 12px; }
+.cost-detail summary { padding: 11px 14px; color: #c4d9e9; font-size: 12px; cursor: pointer; font-weight: 750; }
+.cost-detail-body { padding: 0 14px 12px; color: #9fb4c9; font-size: 12px; }
+.cost-detail-body p { margin: 8px 0; }
+
+.closing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 28px; }
+.closing-grid > div { background: #10263e; border: 1px solid #324f6b; border-radius: 13px; padding: 19px; }
+.closing-grid b { display: block; color: var(--teal); margin-bottom: 7px; }
+.closing-grid span { color: #c6d5e4; }
+.closing-line { font-size: 19px; font-weight: 750; color: #d5e8f9; margin-top: 26px; border-top: 1px solid #2c445d; padding-top: 18px; }
+
+/* Speaker Notes */
+.speaker-notes {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: #f3f7fc;
+  color: #16293d;
+  padding: 16px max(24px, 5vw);
+  box-shadow: 0 -8px 40px #0009;
+  max-height: 32vh;
+  overflow: auto;
+}
+.speaker-notes p { margin: 5px 0 0; max-width: 1300px; }
+.notes-open .speaker-notes { display: none; }
+.notes-open .slide.is-active .speaker-notes { display: block; }
+
+
+/* Journey Dialog */
+#contentsDialog {
+  width: min(780px, calc(100vw - 32px));
+  max-height: min(82vh, 760px);
+  border: 1px solid #36526d;
+  border-radius: 14px;
+  padding: 22px;
+  color: var(--txt);
+  background: #0b1929;
+  box-shadow: 0 24px 80px #000a;
+}
+#contentsDialog::backdrop { background: #020813cc; backdrop-filter: blur(5px); }
+.contents-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.contents-head h2 { margin: 4px 0 10px; font-size: 22px; }
+.contents-head p { margin: 0; color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: 0.12em; }
+.contents-intro { color: #9fb4c9; font-size: 12px; padding: 0 0 12px; }
+.contents-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 20px;
+  color: var(--txt);
+  background: #13283f;
+  border: 1px solid #314a65;
+  cursor: pointer;
+}
+.contents-list { display: grid; gap: 6px; max-height: 58vh; overflow: auto; }
+.contents-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--txt);
+  background: #12263c;
+  border: 1px solid #2b455f;
+  cursor: pointer;
+}
+.contents-list button:hover { border-color: var(--teal); }
+.contents-list button[aria-current="step"] { border-color: var(--teal); background: #133640; }
+.contents-list button span { flex: 0 0 28px; color: var(--teal); font-size: 11px; font-weight: 800; }
+.contents-list button b { flex: 1; font-size: 13px; font-weight: 650; }
+.contents-list button small { color: var(--muted); font-size: 10px; white-space: nowrap; }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .chapter-rail { display: none; }
+  .two-col, .three-cards, .trade-grid, .source-grid, .vendor-columns, .position-grid, .decision-grid, .closing-grid { grid-template-columns: 1fr; }
+  .roadmap, .prototype-grid, .next-steps, .report-kpis { grid-template-columns: 1fr 1fr; }
+  .donut-panel, .steps, .metric-grid, .evidence-visual, .cost-stage, .scenario-cards.simple-costs { grid-template-columns: 1fr; }
+  .cost-stage-arrow { transform: rotate(90deg); }
+  .cover-foot { flex-direction: column; }
+  .cover-callout { text-align: left; }
+}
+@media (max-width: 600px) {
+  .topbar-sub, .controls .label { display: none; }
+  .slide { padding: 24px 16px 20px; }
+  .roadmap, .prototype-grid, .next-steps, .cost-driver-row, .design-image-strip, .outcome-strip { grid-template-columns: 1fr; }
+  .flowline { flex-wrap: wrap; }
+  .bar-row { grid-template-columns: 1fr 2fr 34px; }
+  .priority { grid-template-columns: 40px 1fr; }
+  .priority em { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bartrack i, .domain-bar > i > b, .rankbars i b { transform: scaleX(1); transition: none; }
+  .scroll-dot { animation: none; }
+}
+@media print {
+  .topbar, .progress, .chapter-rail, .next-cue, .speaker-notes, #contentsDialog { display: none !important; }
+  .slide { min-height: 100vh; page-break-after: always; }
+}
 </style>
   </head>
   <body>
@@ -1412,15 +785,16 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
         <div class="brand">BRANDRANKPILOT AI <span class="topbar-sub">· THE VISIBILITY GROWTH STORY</span></div>
         <div class="controls" role="group" aria-label="Demo navigation">
           <button id="contents" type="button" aria-haspopup="dialog" aria-controls="contentsDialog">Journey (C)</button>
-          <button id="prev" type="button" aria-label="Previous section" title="Previous section">← <span class="label">Prev</span></button>
+          <button id="prev" type="button" aria-label="Previous section">← <span class="label">Prev</span></button>
           <span id="counter" class="brand" aria-live="polite">1 / 20</span>
-          <button id="next" type="button" aria-label="Next section" title="Next section"><span class="label">Next</span> →</button>
-          <button id="notes" type="button" aria-pressed="false" title="Toggle presenter notes">Notes (N)</button>
+          <button id="next" type="button" aria-label="Next section"><span class="label">Next</span> →</button>
+          <button id="notes" type="button" aria-pressed="false">Notes (N)</button>
         </div>
       </div>
       <div class="progress"><i></i></div>
+      <nav class="chapter-rail" id="chapterRail" aria-label="Story chapters"></nav>
       <main class="slides" id="storySlides">
-<section class="slide" data-num="1">
+<section class="slide" data-num="1" data-act="ACT 1 · HOOK">
           <div class="slide-head">
             <span class="kicker">INTRODUCTION</span
             ><span class="timing">1 min</span>
@@ -1460,12 +834,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               is an approved design blueprint, not an already-built product.
             </p>
           </aside>
+          <button type="button" class="next-cue" data-target="1"><span>Next: See the one simple promise behind BrandRankPilot AI</span><i>↓</i></button>
           <div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>01 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="2">
+<section class="slide" data-num="2" data-act="ACT 1 · HOOK">
           <div class="slide-head">
             <span class="kicker">PRODUCT VISION</span
             ><span class="timing">1 min</span>
@@ -1517,12 +892,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               diagnosis and measurement over time.
             </p>
           </aside>
+          <button type="button" class="next-cue" data-target="2"><span>Next: First, a quick transparency check on what's ready today</span><i>↓</i></button>
           <div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>02 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="3">
+<section class="slide" data-num="3" data-act="ACT 1 · HOOK">
           <div class="slide-head">
             <span class="kicker">PRODUCT STATUS</span
             ><span class="timing">45 sec</span>
@@ -1572,287 +948,22 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               owners.
             </p>
           </aside>
+          <button type="button" class="next-cue" data-target="3"><span>Next: Now let's look at real evidence from Hinton Studios</span><i>↓</i></button>
           <div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>03 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="4">
-          <div class="slide-head">
-            <span class="kicker">PLATFORM MATRIX</span
-            ><span class="timing">2 min</span>
-          </div>
-          <div class="slide-body">
-            <div class="eyebrow">02 · EIGHT-PLATFORM DISCOVERY</div>
-            <h1>Eight tools reviewed. Different jobs, different evidence.</h1>
-            <div class="table-wrap platform-wrap">
-              <table class="platform-table">
-                <thead>
-                  <tr>
-                    <th>Platform</th>
-                    <th>Purpose</th>
-                    <th>Status</th>
-                    <th>Output available?</th>
-                    <th>Finding / current evidence</th>
-                    <th>Limitation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Semrush</td>
-                    <td>SEO audit + AI visibility</td>
-                    <td>Tested</td>
-                    <td>Screenshots / dashboards</td>
-                    <td>
-                      AI score 14; 1 mention; 0 citations; Site Health 90%; 14
-                      errors, 93 warnings, 48 crawled pages
-                    </td>
-                    <td>
-                      No detailed URL/error export in supplied material; tool
-                      scores are vendor-defined.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Ahrefs</td>
-                    <td>SEO + Brand Radar / AI mentions</td>
-                    <td>Partial</td>
-                    <td>Project/dashboard screenshot only</td>
-                    <td>No clear complete AI checker result recorded.</td>
-                    <td>Do not present a numerical Ahrefs AI baseline.</td>
-                  </tr>
-                  <tr>
-                    <td>Profound</td>
-                    <td>GEO prompt tracking / sources</td>
-                    <td>Not run</td>
-                    <td>No</td>
-                    <td>No Hinton result available.</td>
-                    <td>Trial not started / no supplied output.</td>
-                  </tr>
-                  <tr>
-                    <td>Peec AI</td>
-                    <td>GEO visibility / position / sentiment</td>
-                    <td>Not run</td>
-                    <td>No</td>
-                    <td>No Hinton result available.</td>
-                    <td>
-                      Free GEO report was planned but not submitted/received.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Otterly.AI</td>
-                    <td>GEO coverage / prompts / citations</td>
-                    <td>Tested</td>
-                    <td>15-page PDF, 21 Dec 2026</td>
-                    <td>
-                      2.2% coverage; 1.0 position; one displayed prompt at 33%;
-                      181 report-wide citations across source categories (not
-                      all Hinton-owned).
-                    </td>
-                    <td>
-                      All engines/India/15 prompts; no sentiment or
-                      previous-period comparison.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Scrunch</td>
-                    <td>Estimated AI presence / competitors</td>
-                    <td>Partial</td>
-                    <td>Values transcribed in discovery notes</td>
-                    <td>
-                      Hinton 8%; Runway 90%; Synthesia 85%; HeyGen 80%; Wonder
-                      Dynamics 65%.
-                    </td>
-                    <td>
-                      Estimated mention rate; no complete original report
-                      located in current package.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>AthenaHQ</td>
-                    <td>GEO visibility / citation workflows</td>
-                    <td>Not run</td>
-                    <td>No</td>
-                    <td>No Hinton result available.</td>
-                    <td>Access/credits not confirmed.</td>
-                  </tr>
-                  <tr>
-                    <td>Writesonic</td>
-                    <td>AEO/GEO visibility + content workflow</td>
-                    <td>Not run</td>
-                    <td>No</td>
-                    <td>No Hinton result available.</td>
-                    <td>Trial terms/payment requirements not verified.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="tiny">
-              “Not run” means no Hinton-specific vendor output is available in the supplied evidence. It
-              does not mean the platform lacks the capability. SerpApi homepage
-              extraction is a separate research utility.
-            </p>
-            <p class="tiny">
-              History: the original 21 Dec test plan marked all eight as not
-              run; this table reflects later reports/screenshots. <a href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Open original plan</a> · <a href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Open evidence review</a>.
-            </p>
-          
-<div class="reference-links"><a class="reference-link" href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Original 8-platform test plan ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Platform research & methodology ↗</a></div>
-</div>
-          <aside class="speaker-notes">
-            <b>Presenter notes</b>
-            <p>
-              Walk through each row, especially the four not run. Explain what
-              the intended evaluation was: Semrush and Ahrefs for SEO/AI
-              visibility; Profound, Peec and Otterly for GEO; Scrunch for AI
-              presence/agent experience; AthenaHQ for AI visibility workflows;
-              Writesonic for AEO/GEO and content. Make it explicit that this is
-              a tool discovery, not a benchmark of all eight with identical
-              prompts.
-            </p>
-          </aside>
-          <div class="slide-foot">
-            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>04 / 20</span>
-          </div>
-        </section>
-<section class="slide" data-num="5">
-          <div class="slide-head">
-            <span class="kicker">AUDIT METHODOLOGY</span
-            ><span class="timing">1 min</span>
-          </div>
-          <div class="slide-body">
-            <div class="eyebrow">01 · THREE AUDIT DIMENSIONS</div>
-            <h1>SEO, AEO and GEO are related—but not interchangeable</h1>
-            <div class="three-cards audit-cards">
-              <div class="feature seo">
-                <div class="tag">WEBSITE READINESS</div>
-                <h3>Technical SEO</h3>
-                <p>
-                  Can crawlers access, understand and index the important pages?
-                  Are the technical signals coherent?
-                </p>
-                <small>Sources: crawler · GSC · PSI / CrUX</small>
-              </div>
-              <div class="feature aeo">
-                <div class="tag">ANSWER QUALITY</div>
-                <h3>AEO</h3>
-                <p>
-                  Does the website clearly and credibly answer the questions
-                  customers ask?
-                </p>
-                <small
-                  >Sources: page content · structured data · content
-                  evaluation</small
-                >
-              </div>
-              <div class="feature geo">
-                <div class="tag">OBSERVED AI PRESENCE</div>
-                <h3>GEO</h3>
-                <p>
-                  Do selected AI experiences mention, recommend or cite the
-                  brand for relevant prompts?
-                </p>
-                <small
-                  >Sources: controlled prompts · provider responses ·
-                  citations</small
-                >
-              </div>
-            </div>
-            <div class="callout">
-              No universal combined SEO+AEO+GEO score in the first release.
-              Missing provider data is not a zero and failed calls are excluded
-              from visibility denominators.
-            </div>
-          
-<div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Audit automation design ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">SEO / AEO / GEO dimensions ↗</a></div>
-</div>
-          <aside class="speaker-notes">
-            <b>Presenter notes</b>
-            <p>
-              This is a core methodological point. A technically sound website
-              may still be absent from AI answers. A brand may be mentioned but
-              not cited. A citation may be present without an explicit
-              recommendation. Keep all of those measures separate.
-            </p>
-          </aside>
-          <div class="slide-foot">
-            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>05 / 20</span>
-          </div>
-        </section>
-<section class="slide" data-num="6">
-          <div class="slide-head">
-            <span class="kicker">INTEGRATIONS</span
-            ><span class="timing">1 min</span>
-          </div>
-          <div class="slide-body">
-            <div class="eyebrow">01 · DATA SOURCES & PROVIDERS</div>
-            <h1>Use the right source for the question</h1>
-            <div class="source-grid">
-              <div>
-                <h3>First-party / authorised</h3>
-                <ul>
-                  <li>Website crawler (Crawlee; HTTP-first)</li>
-                  <li>Google Search Console</li>
-                  <li>Google Analytics 4</li>
-                  <li>PageSpeed Insights / CrUX</li>
-                </ul>
-              </div>
-              <div>
-                <h3>AI answer collection</h3>
-                <ul>
-                  <li>OpenAI Responses API + web search</li>
-                  <li>Gemini generateContent + Search grounding</li>
-                  <li>Claude Messages API + web search</li>
-                  <li>Perplexity Agent API / web search</li>
-                </ul>
-              </div>
-              <div>
-                <h3>Optional third-party data</h3>
-                <ul>
-                  <li>Backlink / SERP datasets</li>
-                  <li>Specialist GEO monitoring</li>
-                  <li>Only when a documented gap justifies the cost</li>
-                </ul>
-                <p class="tiny">
-                  No paid SEO/GEO vendor subscription is assumed in the base
-                  cost model.
-                </p>
-              </div>
-            </div>
-            <div class="callout">
-              Provider APIs are observations of those API surfaces—not proof of
-              identical consumer-app answers. We record provider, model, prompt,
-              locale, time and tool mode.
-            </div>
-          
-<div class="reference-links"><a class="reference-link" href="../../docs/04-integrations/chunk-2/2_Data_Sources_and_Integrations_Specification.md" target="_blank" rel="noopener">Data source specification ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.4-AI_Platform_Integrations.md" target="_blank" rel="noopener">AI platform integrations ↗</a></div>
-</div>
-          <aside class="speaker-notes">
-            <b>Presenter notes</b>
-            <p>
-              Describe source hierarchy. Own crawler and authorised first-party
-              accounts offer repeatable data. AI providers are adapters.
-              Optional data vendors can supplement, but never define
-              BrandRankPilot's proprietary score. Mention the
-              API-versus-consumer-app distinction and the fact that provider
-              coverage, terms and tool availability change.
-            </p>
-          </aside>
-          <div class="slide-foot">
-            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>06 / 20</span>
-          </div>
-        </section>
-<section class="slide" data-num="7"><div class="slide-head"><span class="kicker">HINTON TODAY</span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHERE HINTON STANDS</div><h1>Three separate lenses. One clear baseline.</h1><p class="lead">The supplied evidence shows promising website foundations and some AI discovery—but not enough to claim broad search or AI visibility.</p>
+<section class="slide" data-num="4" data-act="ACT 2 · PROOF"><div class="slide-head"><span class="act-group"><span class="kicker">HINTON TODAY</span><span class="act-badge">ACT 2 · PROOF</span></span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHERE HINTON STANDS</div><h1>Three separate lenses. One clear baseline.</h1><p class="lead">The supplied evidence shows promising website foundations and some AI discovery—but not enough to claim broad search or AI visibility.</p>
 <div class="position-grid">
  <article class="position-card seo"><span class="position-kicker">01 · TECHNICAL SEO</span><div class="position-status">Foundations visible · live health not fully verified</div><ul><li>Homepage title, description, canonical, robots and social metadata are present in the supplied source snapshot.</li><li>Organization / LocalBusiness and WebSite structured data are present.</li><li>Semrush reports <b>14 errors, 93 warnings and 48 crawled pages</b>; affected URLs and issue details are still missing.</li><li>GSC, GA4 and PSI/CrUX evidence has not been supplied.</li></ul><span class="category-pill">SEO · Verification needed</span></article>
  <article class="position-card aeo"><span class="position-kicker">02 · AEO CONTENT QUALITY</span><div class="position-status">Promising structure · needs stronger proof</div><ul><li>Clear positioning: “human-directed, AI-executed”.</li><li>Distinct service pages, a six-step production process and customer FAQs appear in the supplied source snapshot.</li><li>Organization, LocalBusiness, Service, FAQPage, HowTo and Breadcrumb schema are generated in source.</li><li>Permissioned case studies and verifiable client outcomes can strengthen answer quality and trust.</li></ul><span class="category-pill">AEO · Qualitative review only</span></article>
  <article class="position-card geo"><span class="position-kicker">03 · GEO VISIBILITY</span><div class="position-status">Some AI discovery · sparse prompt coverage</div><ul><li>Otterly reports <b>2.2% coverage</b> over 15 India prompts.</li><li>One displayed high-intent TVC prompt reached 33%; most other displayed prompts were 0%.</li><li>Hinton's TVC page and homepage appear in the citation-change list.</li><li>No previous-period trend or engine-level baseline is available in this report.</li></ul><span class="category-pill">GEO · Single-date vendor snapshot</span></article>
 </div>
 <div class="callout">Keep SEO, AEO and GEO separate. Technical readiness does not guarantee AI recommendations; content structure does not prove answer-engine visibility.</div>
-<div class="reference-links"><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Open consolidated Hinton evidence ↗</a><a class="reference-link" href="evidence/Semrush_and_more.docx" target="_blank" rel="noopener">Website source & vendor evidence ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Explain that the site has foundations worth building on, not a clean bill of health. The Site Health score and AI visibility are different measures. AEO is a qualitative source review, not a measured score. GEO is a limited vendor snapshot. We need GSC/GA4 and detailed crawl exports to establish business outcomes.</p></aside><div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
-<section class="slide" data-num="8">
+<div class="reference-links"><a class="reference-link" href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Open consolidated Hinton evidence ↗</a><a class="reference-link" href="evidence/Semrush_and_more.docx" target="_blank" rel="noopener">Website source & vendor evidence ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Explain that the site has foundations worth building on, not a clean bill of health. The Site Health score and AI visibility are different measures. AEO is a qualitative source review, not a measured score. GEO is a limited vendor snapshot. We need GSC/GA4 and detailed crawl exports to establish business outcomes.</p></aside><button type="button" class="next-cue" data-target="4"><span>Next: Inside the Otterly report: the 2.2% vs. 33% opportunity</span><i>↓</i></button>
+          <div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>04 / 20</span></div></section>
+<section class="slide" data-num="5" data-act="ACT 2 · PROOF">
           <div class="slide-head">
             <span class="kicker">OTTERLY FINDINGS</span
             ><span class="timing">1 min</span>
@@ -1959,12 +1070,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               without the raw prompt list.
             </p>
           </aside>
+          <button type="button" class="next-cue" data-target="5"><span>Next: Who gets cited across 181 report-wide citations?</span><i>↓</i></button>
           <div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>08 / 20</span>
+            ><span>05 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="9">
+<section class="slide" data-num="6" data-act="ACT 2 · PROOF">
           <div class="slide-head">
             <span class="kicker">CITATION ANALYSIS</span
             ><span class="timing">1 min</span>
@@ -2086,12 +1198,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               vendor report. No referral traffic or backlinks are implied.
             </p>
           </aside>
+          <button type="button" class="next-cue" data-target="6"><span>Next: Cross-checking Semrush and Scrunch separately</span><i>↓</i></button>
           <div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>09 / 20</span>
+            ><span>06 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="10">
+<section class="slide" data-num="7" data-act="ACT 2 · PROOF">
           <div class="slide-head">
             <span class="kicker">VENDOR SIGNALS</span
             ><span class="timing">1 min</span>
@@ -2178,13 +1291,7 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               methods.
             </div>
           
-<div class="evidence-gallery">
-<a href="evidence/semrush-ai-visibility-overview.png" target="_blank" rel="noopener"><img src="evidence/semrush-ai-visibility-overview.png" alt="Semrush AI visibility screenshot"><span>Semrush AI visibility ↗</span></a>
-<a href="evidence/semrush-site-performance-and-health.png" target="_blank" rel="noopener"><img src="evidence/semrush-site-performance-and-health.png" alt="Semrush site health screenshot"><span>Semrush Site Health ↗</span></a>
-<a href="evidence/scrunch-estimated-mention-rate.png" target="_blank" rel="noopener"><img src="evidence/scrunch-estimated-mention-rate.png" alt="Scrunch estimated mention rate screenshot"><span>Scrunch estimate ↗</span></a>
-<a href="evidence/ahrefs-project-overview.png" target="_blank" rel="noopener"><img src="evidence/ahrefs-project-overview.png" alt="Ahrefs partial project screenshot"><span>Ahrefs partial evidence ↗</span></a>
-</div>
-<div class="reference-links"><a class="reference-link" href="evidence/Semrush_Ahrefs_Scrunch_Source_Screenshots.docx" target="_blank" rel="noopener">Original Semrush / Ahrefs / Scrunch evidence file ↗</a></div>
+<div class="reference-links"><a class="reference-link" href="evidence/Semrush_Ahrefs_Scrunch_Source_Screenshots.docx" target="_blank" rel="noopener">Original Semrush / Ahrefs / Scrunch evidence file ↗</a><a class="reference-link" href="evidence/ahrefs-project-overview.png" target="_blank" rel="noopener">Ahrefs project overview screenshot ↗</a></div>
 </div>
           <aside class="speaker-notes">
             <b>Presenter notes</b>
@@ -2200,12 +1307,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               competitors. Label the comparison accordingly.
             </p>
           </aside>
+          <button type="button" class="next-cue" data-target="7"><span>Next: What Hinton should fix and build first</span><i>↓</i></button>
           <div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>10 / 20</span>
+            ><span>07 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="11">
+<section class="slide" data-num="8" data-act="ACT 3 · PLAN">
           <div class="slide-head">
             <span class="kicker">RECOMMENDATIONS</span
             ><span class="timing">2 min</span>
@@ -2323,14 +1431,15 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               technical errors in the supplied evidence.
             </p>
           </aside>
+          <button type="button" class="next-cue" data-target="8"><span>Next: How that maps onto a staged 30 / 60 / 90-day roadmap</span><i>↓</i></button>
           <div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>11 / 20</span>
+            ><span>08 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="12">
+<section class="slide" data-num="9" data-act="ACT 3 · PLAN">
           <div class="slide-head">
-            <span class="kicker">ROADMAP</span><span class="timing">1 min</span>
+            <span class="act-group"><span class="kicker">ROADMAP</span><span class="act-badge">ACT 3 · PLAN</span></span><span class="timing">1 min</span>
           </div>
           <div class="slide-body">
             <div class="eyebrow">02 · PROPOSED 30 / 60 / 90-DAY SEQUENCE</div>
@@ -2416,12 +1525,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               guarantee recommendations or traffic uplift.
             </p>
           </aside>
+          <button type="button" class="next-cue" data-target="9"><span>Next: How we separate leading indicators from business outcomes</span><i>↓</i></button>
           <div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
-            ><span>12 / 20</span>
+            ><span>09 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="13">
+<section class="slide" data-num="10" data-act="ACT 3 · PLAN">
           <div class="slide-head">
             <span class="kicker">SUCCESS MEASUREMENT</span
             ><span class="timing">1 min</span>
@@ -2490,12 +1600,290 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               outcomes.
             </p>
           </aside>
+          <button type="button" class="next-cue" data-target="10"><span>Next: How we evaluated 8 existing platforms to design our engine</span><i>↓</i></button>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>10 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="11" data-act="ACT 4 · MACHINE">
+          <div class="slide-head">
+            <span class="kicker">PLATFORM MATRIX</span
+            ><span class="timing">2 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">02 · EIGHT-PLATFORM DISCOVERY</div>
+            <h1>Eight tools reviewed. Different jobs, different evidence.</h1>
+            <div class="matrix-filters" role="group" aria-label="Filter platforms by status">
+  <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" aria-controls="platformTableBody">All (8)</button>
+  <button type="button" class="filter-btn" data-filter="tested" aria-pressed="false" aria-controls="platformTableBody">Tested (2)</button>
+  <button type="button" class="filter-btn" data-filter="partial" aria-pressed="false" aria-controls="platformTableBody">Partial (2)</button>
+  <button type="button" class="filter-btn" data-filter="not-run" aria-pressed="false" aria-controls="platformTableBody">Not run (4)</button>
+  <span class="filter-status" id="platformFilterStatus" role="status" aria-live="polite" aria-atomic="true">Showing all 8 platforms</span>
+</div>
+<div class="table-wrap platform-wrap">
+              <table class="platform-table">
+                <thead>
+                  <tr>
+                    <th>Platform</th>
+                    <th>Purpose</th>
+                    <th>Status</th>
+                    <th>Output available?</th>
+                    <th>Finding / current evidence</th>
+                    <th>Limitation</th>
+                  </tr>
+                </thead>
+                <tbody id="platformTableBody">
+                  <tr data-status="tested">
+                    <td>Semrush</td>
+                    <td>SEO audit + AI visibility</td>
+                    <td>Tested</td>
+                    <td>Screenshots / dashboards</td>
+                    <td>
+                      AI score 14; 1 mention; 0 citations; Site Health 90%; 14
+                      errors, 93 warnings, 48 crawled pages
+                    </td>
+                    <td>
+                      No detailed URL/error export in supplied material; tool
+                      scores are vendor-defined.
+                    </td>
+                  </tr>
+                  <tr data-status="partial">
+                    <td>Ahrefs</td>
+                    <td>SEO + Brand Radar / AI mentions</td>
+                    <td>Partial</td>
+                    <td>Project/dashboard screenshot only</td>
+                    <td>No clear complete AI checker result recorded.</td>
+                    <td>Do not present a numerical Ahrefs AI baseline.</td>
+                  </tr>
+                  <tr data-status="not-run">
+                    <td>Profound</td>
+                    <td>GEO prompt tracking / sources</td>
+                    <td>Not run</td>
+                    <td>No</td>
+                    <td>No Hinton result available.</td>
+                    <td>Trial not started / no supplied output.</td>
+                  </tr>
+                  <tr data-status="not-run">
+                    <td>Peec AI</td>
+                    <td>GEO visibility / position / sentiment</td>
+                    <td>Not run</td>
+                    <td>No</td>
+                    <td>No Hinton result available.</td>
+                    <td>
+                      Free GEO report was planned but not submitted/received.
+                    </td>
+                  </tr>
+                  <tr data-status="tested">
+                    <td>Otterly.AI</td>
+                    <td>GEO coverage / prompts / citations</td>
+                    <td>Tested</td>
+                    <td>15-page PDF, 21 Dec 2026</td>
+                    <td>
+                      2.2% coverage; 1.0 position; one displayed prompt at 33%;
+                      181 report-wide citations across source categories (not
+                      all Hinton-owned).
+                    </td>
+                    <td>
+                      All engines/India/15 prompts; no sentiment or
+                      previous-period comparison.
+                    </td>
+                  </tr>
+                  <tr data-status="partial">
+                    <td>Scrunch</td>
+                    <td>Estimated AI presence / competitors</td>
+                    <td>Partial</td>
+                    <td>Values transcribed in discovery notes</td>
+                    <td>
+                      Hinton 8%; Runway 90%; Synthesia 85%; HeyGen 80%; Wonder
+                      Dynamics 65%.
+                    </td>
+                    <td>
+                      Estimated mention rate; no complete original report
+                      located in current package.
+                    </td>
+                  </tr>
+                  <tr data-status="not-run">
+                    <td>AthenaHQ</td>
+                    <td>GEO visibility / citation workflows</td>
+                    <td>Not run</td>
+                    <td>No</td>
+                    <td>No Hinton result available.</td>
+                    <td>Access/credits not confirmed.</td>
+                  </tr>
+                  <tr data-status="not-run">
+                    <td>Writesonic</td>
+                    <td>AEO/GEO visibility + content workflow</td>
+                    <td>Not run</td>
+                    <td>No</td>
+                    <td>No Hinton result available.</td>
+                    <td>Trial terms/payment requirements not verified.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tiny">
+              “Not run” means no Hinton-specific vendor output is available in the supplied evidence. It
+              does not mean the platform lacks the capability. SerpApi homepage
+              extraction is a separate research utility.
+            </p>
+            <p class="tiny">
+              History: the original 21 Dec test plan marked all eight as not
+              run; this table reflects later reports/screenshots. <a href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Open original plan</a> · <a href="evidence/Hinton_Evidence_Review.html" target="_blank" rel="noopener">Open evidence review</a>.
+            </p>
+          
+<div class="reference-links"><a class="reference-link" href="evidence/Original_8_Platform_Test_Plan_v0.1.md" target="_blank" rel="noopener">Original 8-platform test plan ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">Platform research & methodology ↗</a></div>
+</div>
+          <aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Walk through each row, especially the four not run. Explain what
+              the intended evaluation was: Semrush and Ahrefs for SEO/AI
+              visibility; Profound, Peec and Otterly for GEO; Scrunch for AI
+              presence/agent experience; AthenaHQ for AI visibility workflows;
+              Writesonic for AEO/GEO and content. Make it explicit that this is
+              a tool discovery, not a benchmark of all eight with identical
+              prompts.
+            </p>
+          </aside>
+          <button type="button" class="next-cue" data-target="11"><span>Next: Why SEO, AEO and GEO must be measured separately</span><i>↓</i></button>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>11 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="12" data-act="ACT 4 · MACHINE">
+          <div class="slide-head">
+            <span class="kicker">AUDIT METHODOLOGY</span
+            ><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">01 · THREE AUDIT DIMENSIONS</div>
+            <h1>SEO, AEO and GEO are related—but not interchangeable</h1>
+            <div class="three-cards audit-cards">
+              <div class="feature seo">
+                <div class="tag">WEBSITE READINESS</div>
+                <h3>Technical SEO</h3>
+                <p>
+                  Can crawlers access, understand and index the important pages?
+                  Are the technical signals coherent?
+                </p>
+                <small>Sources: crawler · GSC · PSI / CrUX</small>
+              </div>
+              <div class="feature aeo">
+                <div class="tag">ANSWER QUALITY</div>
+                <h3>AEO</h3>
+                <p>
+                  Does the website clearly and credibly answer the questions
+                  customers ask?
+                </p>
+                <small
+                  >Sources: page content · structured data · content
+                  evaluation</small
+                >
+              </div>
+              <div class="feature geo">
+                <div class="tag">OBSERVED AI PRESENCE</div>
+                <h3>GEO</h3>
+                <p>
+                  Do selected AI experiences mention, recommend or cite the
+                  brand for relevant prompts?
+                </p>
+                <small
+                  >Sources: controlled prompts · provider responses ·
+                  citations</small
+                >
+              </div>
+            </div>
+            <div class="callout">
+              No universal combined SEO+AEO+GEO score in the first release.
+              Missing provider data is not a zero and failed calls are excluded
+              from visibility denominators.
+            </div>
+          
+<div class="reference-links"><a class="reference-link" href="../../docs/02-architecture/Audit_Automation_Architecture_and_Data_Specification.md" target="_blank" rel="noopener">Audit automation design ↗</a><a class="reference-link" href="../../docs/01-product/discovery/Product_and_Market_Discovery.md" target="_blank" rel="noopener">SEO / AEO / GEO dimensions ↗</a></div>
+</div>
+          <aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              This is a core methodological point. A technically sound website
+              may still be absent from AI answers. A brand may be mentioned but
+              not cited. A citation may be present without an explicit
+              recommendation. Keep all of those measures separate.
+            </p>
+          </aside>
+          <button type="button" class="next-cue" data-target="12"><span>Next: Which data sources and AI APIs power each lens</span><i>↓</i></button>
+          <div class="slide-foot">
+            <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
+            ><span>12 / 20</span>
+          </div>
+        </section>
+<section class="slide" data-num="13" data-act="ACT 4 · MACHINE">
+          <div class="slide-head">
+            <span class="kicker">INTEGRATIONS</span
+            ><span class="timing">1 min</span>
+          </div>
+          <div class="slide-body">
+            <div class="eyebrow">01 · DATA SOURCES & PROVIDERS</div>
+            <h1>Use the right source for the question</h1>
+            <div class="source-grid">
+              <div>
+                <h3>First-party / authorised</h3>
+                <ul>
+                  <li>Website crawler (Crawlee; HTTP-first)</li>
+                  <li>Google Search Console</li>
+                  <li>Google Analytics 4</li>
+                  <li>PageSpeed Insights / CrUX</li>
+                </ul>
+              </div>
+              <div>
+                <h3>AI answer collection</h3>
+                <ul>
+                  <li>OpenAI Responses API + web search</li>
+                  <li>Gemini generateContent + Search grounding</li>
+                  <li>Claude Messages API + web search</li>
+                  <li>Perplexity Agent API / web search</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Optional third-party data</h3>
+                <ul>
+                  <li>Backlink / SERP datasets</li>
+                  <li>Specialist GEO monitoring</li>
+                  <li>Only when a documented gap justifies the cost</li>
+                </ul>
+                <p class="tiny">
+                  No paid SEO/GEO vendor subscription is assumed in the base
+                  cost model.
+                </p>
+              </div>
+            </div>
+            <div class="callout">
+              Provider APIs are observations of those API surfaces—not proof of
+              identical consumer-app answers. We record provider, model, prompt,
+              locale, time and tool mode.
+            </div>
+          
+<div class="reference-links"><a class="reference-link" href="../../docs/04-integrations/chunk-2/2_Data_Sources_and_Integrations_Specification.md" target="_blank" rel="noopener">Data source specification ↗</a><a class="reference-link" href="../../docs/04-integrations/chunk-2/2.4-AI_Platform_Integrations.md" target="_blank" rel="noopener">AI platform integrations ↗</a></div>
+</div>
+          <aside class="speaker-notes">
+            <b>Presenter notes</b>
+            <p>
+              Describe source hierarchy. Own crawler and authorised first-party
+              accounts offer repeatable data. AI providers are adapters.
+              Optional data vendors can supplement, but never define
+              BrandRankPilot's proprietary score. Mention the
+              API-versus-consumer-app distinction and the fact that provider
+              coverage, terms and tool availability change.
+            </p>
+          </aside>
+          <button type="button" class="next-cue" data-target="13"><span>Next: Inside the approved high-level architecture</span><i>↓</i></button>
           <div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>13 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="14">
+<section class="slide" data-num="14" data-act="ACT 4 · MACHINE">
           <div class="slide-head">
             <span class="kicker">ARCHITECTURE</span
             ><span class="timing">5 min</span>
@@ -2597,12 +1985,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               detailed inspection.
             </p>
           </aside>
+          <button type="button" class="next-cue" data-target="14"><span>Next: The 7-step end-to-end customer workflow</span><i>↓</i></button>
           <div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>14 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="15">
+<section class="slide" data-num="15" data-act="ACT 4 · MACHINE">
           <div class="slide-head">
             <span class="kicker">WORKFLOW</span
             ><span class="timing">2 min</span>
@@ -2697,12 +2086,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               is approval-gated.
             </p>
           </aside>
+          <button type="button" class="next-cue" data-target="15"><span>Next: Honest trade-offs, risks, and mitigations</span><i>↓</i></button>
           <div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>15 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="16">
+<section class="slide" data-num="16" data-act="ACT 4 · MACHINE">
           <div class="slide-head">
             <span class="kicker">TRADE-OFFS</span
             ><span class="timing">3 min</span>
@@ -2782,12 +2172,13 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
               optimisation engine. Public-facing changes remain human-approved.
             </p>
           </aside>
+          <button type="button" class="next-cue" data-target="16"><span>Next: Preview the 8 interactive product prototype screens</span><i>↓</i></button>
           <div class="slide-foot">
             <span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span
             ><span>16 / 20</span>
           </div>
         </section>
-<section class="slide" data-num="17"><div class="slide-head"><span class="kicker">PRODUCT PREVIEW</span><span class="timing">1 min</span></div><div class="slide-body"><div class="eyebrow">EXPLORE THE PROTOTYPE SCREENS</div><h1>The design is not just a document. Explore the product experience.</h1><p class="lead">These interactive screens help make the intended customer journey tangible. They are design prototypes—not a deployed product.</p>
+<section class="slide" data-num="17" data-act="ACT 4 · MACHINE"><div class="slide-head"><span class="act-group"><span class="kicker">PRODUCT PREVIEW</span><span class="act-badge">ACT 4 · MACHINE</span></span><span class="timing">1 min</span></div><div class="slide-body"><div class="eyebrow">EXPLORE THE PROTOTYPE SCREENS</div><h1>The design is not just a document. Explore the product experience.</h1><p class="lead">These interactive screens help make the intended customer journey tangible. They are design prototypes—not a deployed product.</p>
 <div class="prototype-grid">
 <a class="prototype-card" href="../prototypes/stitch/overview/code.html" target="_blank" rel="noopener"><span>01</span><b>Overview dashboard</b><small>Brand pulse, metrics and next actions</small><em>Open prototype ↗</em></a>
 <a class="prototype-card" href="../prototypes/stitch/ai_visibility/code.html" target="_blank" rel="noopener"><span>02</span><b>AI visibility</b><small>Mentions, citations and provider insights</small><em>Open prototype ↗</em></a>
@@ -2799,8 +2190,9 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
 <a class="prototype-card" href="../prototypes/stitch/brand_settings/code.html" target="_blank" rel="noopener"><span>08</span><b>Brand settings</b><small>Brand, domain and configuration</small><em>Open prototype ↗</em></a>
 </div>
 <div class="callout">Open only the screen relevant to the discussion. The prototype directory also contains design-system notes and component direction.</div>
-<div class="reference-links"><a class="reference-link" href="../prototypes/stitch/brandrankpilot_ai_design_system.md" target="_blank" rel="noopener">Design-system notes ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Show the prototypes as a preview of the customer experience, not as implemented capabilities. Open the overview first, then AI visibility and reports if the audience wants a closer look. The prototype screens are separate HTML pages and open in a new tab.</p></aside><div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
-<section class="slide" data-num="18"><div class="slide-head"><span class="kicker">OWNER DECISION</span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHAT SHOULD WE DO NEXT?</div><h1>Don't choose between SaaS and Hinton. Sequence them.</h1><p class="lead">Hinton can be the lighthouse pilot that proves the workflow. The SaaS product should remain the long-term asset—but we should earn the right to build more of it through a focused pilot.</p>
+<div class="reference-links"><a class="reference-link" href="../prototypes/stitch/brandrankpilot_ai_design_system.md" target="_blank" rel="noopener">Design-system notes ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Show the prototypes as a preview of the customer experience, not as implemented capabilities. Open the overview first, then AI visibility and reports if the audience wants a closer look. The prototype screens are separate HTML pages and open in a new tab.</p></aside><button type="button" class="next-cue" data-target="17"><span>Next: Three paths forward—and why Option C wins</span><i>↓</i></button>
+          <div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>17 / 20</span></div></section>
+<section class="slide" data-num="18" data-act="ACT 5 · THE ASK"><div class="slide-head"><span class="act-group"><span class="kicker">OWNER DECISION</span><span class="act-badge">ACT 5 · THE ASK</span></span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHAT SHOULD WE DO NEXT?</div><h1>Don't choose between SaaS and Hinton. Sequence them.</h1><p class="lead">Hinton can be the lighthouse pilot that proves the workflow. The SaaS product should remain the long-term asset—but we should earn the right to build more of it through a focused pilot.</p>
 <div class="decision-grid">
 <article class="decision-option"><span class="position-kicker">OPTION A</span><h3>SaaS-first</h3><p>Continue broad product implementation immediately.</p><ul><li>Builds reusable platform capability.</li><li>Higher risk of building before the workflow is proven.</li><li>Requires engineering investment before customer outcomes are demonstrated.</li></ul></article>
 <article class="decision-option"><span class="position-kicker">OPTION B</span><h3>Hinton-only</h3><p>Focus entirely on improving Hinton's digital presence.</p><ul><li>Can produce a quicker client improvement programme.</li><li>Validates real recommendations and business value.</li><li>Risks becoming one-off consulting without reusable product assets.</li></ul></article>
@@ -2812,8 +2204,9 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
 <div><b>3 · Run a focused improvement sprint</b><small>Fix verified issues, strengthen service answers and build credible proof.</small></div>
 <div><b>4 · Productise what repeats</b><small>Turn evidence collection, rules, findings and reporting into reusable SaaS modules.</small></div>
 </div>
-<div class="callout">Decision requested: approve the staged pilot approach and Hinton data-access work before committing to a full production build.</div></div><aside class="speaker-notes"><b>Presenter notes</b><p>The best business path is not a false either/or. Hinton gives us a real environment to validate the audit method, recommendation quality and outcome measurement. Keep the SaaS thesis, but don't rush into every module. First prove a repeatable workflow with Hinton, then automate the parts that repeat. Ask the owners to approve the pilot access and staged implementation principle.</p></aside><div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
-<section class="slide" data-num="19"><div class="slide-head"><span class="kicker">SAAS COST</span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHAT DOES CONTINUING THE SAAS PRODUCT COST?</div><h1>Build locally first. Pay for production when we are ready.</h1><div class="cost-stage">
+<div class="callout">Decision requested: approve the staged pilot approach and Hinton data-access work before committing to a full production build.</div></div><aside class="speaker-notes"><b>Presenter notes</b><p>The best business path is not a false either/or. Hinton gives us a real environment to validate the audit method, recommendation quality and outcome measurement. Keep the SaaS thesis, but don't rush into every module. First prove a repeatable workflow with Hinton, then automate the parts that repeat. Ask the owners to approve the pilot access and staged implementation principle.</p></aside><button type="button" class="next-cue" data-target="18"><span>Next: What continuing the SaaS product actually costs</span><i>↓</i></button>
+          <div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>18 / 20</span></div></section>
+<section class="slide" data-num="19" data-act="ACT 5 · THE ASK"><div class="slide-head"><span class="act-group"><span class="kicker">SAAS COST</span><span class="act-badge">ACT 5 · THE ASK</span></span><span class="timing">2 min</span></div><div class="slide-body"><div class="eyebrow">WHAT DOES CONTINUING THE SAAS PRODUCT COST?</div><h1>Build locally first. Pay for production when we are ready.</h1><div class="cost-stage">
 <div class="cost-stage-primary"><span class="position-kicker">NOW · BUILD / VALIDATE LOCALLY</span><strong>₹0</strong><small>Initial recurring infrastructure target. Local PostgreSQL, Redis, crawler and file storage; Clerk Hobby. Developer time and salaries are separate.</small></div>
 <div class="cost-stage-arrow">→</div>
 <div class="cost-stage-secondary"><span class="position-kicker">LATER · PAID PRODUCTION</span><strong>Scale with customers</strong><small>Cloud hosting, managed database and queue, storage, monitoring, crawling and AI usage.</small></div>
@@ -2825,8 +2218,9 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
 </div>
 <div class="cost-driver-row"><div><b>Mostly fixed / step-fixed</b><small>Core compute, database, queue, load balancing, monitoring and developer seats.</small></div><div><b>Grows with usage</b><small>AI runs and search calls, crawl/browser work, storage and data transfer.</small></div></div>
 <details class="cost-detail"><summary>What is included—and what is not</summary><div class="cost-detail-body"><p><b>Planning assumptions:</b> 35 GEO prompts × 4 providers × 3 repeats × 4 weekly cycles (1,680 provider runs per brand/month); around 2,000 page fetches per brand/month; 30 pages with monthly content analysis. Includes a $20–25 per-brand AI allowance and two developer Copilot seats.</p><p><b>Indicative model only:</b> Infrastructure is a planning range, not a configured AWS Pricing Calculator quote. USD/month before taxes and currency conversion. Not a binding vendor quotation.</p><p><b>Not included:</b> engineering salaries, customer support, sales/marketing, GST/taxes, optional SEO/GEO vendor subscriptions, proxies, high-volume coding-agent overages and customer-specific integrations.</p><p>Actual usage should be metered per brand; budgets should cap prompts, repeats, crawl depth, browser rendering and search tool calls.</p></div></details>
-<div class="reference-links"><a class="reference-link" href="../../docs/09-security-operations/Infrastructure_Plan.md" target="_blank" rel="noopener">Infrastructure plan ↗</a><a class="reference-link" href="https://calculator.aws/" target="_blank" rel="noopener">AWS Pricing Calculator ↗</a><a class="reference-link" href="https://platform.openai.com/pricing/" target="_blank" rel="noopener">OpenAI API prices ↗</a><a class="reference-link" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API prices ↗</a><a class="reference-link" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude API prices ↗</a><a class="reference-link" href="https://docs.perplexity.ai/docs/getting-started/pricing" target="_blank" rel="noopener">Perplexity API prices ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Keep the cost discussion simple. Today the approved path is local-first with a zero recurring infrastructure target. The three production scenarios are planning ranges from the existing cost model, not vendor quotations. The main variable is AI query volume and crawling. Staffing and third-party data subscriptions are not included. A real AWS Pricing Calculator estimate is needed before production commitment.</p></aside><div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>-- / --</span></div></section>
-<section class="slide" data-num="20">
+<div class="reference-links"><a class="reference-link" href="../../docs/09-security-operations/Infrastructure_Plan.md" target="_blank" rel="noopener">Infrastructure plan ↗</a><a class="reference-link" href="https://calculator.aws/" target="_blank" rel="noopener">AWS Pricing Calculator ↗</a><a class="reference-link" href="https://platform.openai.com/pricing/" target="_blank" rel="noopener">OpenAI API prices ↗</a><a class="reference-link" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API prices ↗</a><a class="reference-link" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude API prices ↗</a><a class="reference-link" href="https://docs.perplexity.ai/docs/getting-started/pricing" target="_blank" rel="noopener">Perplexity API prices ↗</a></div></div><aside class="speaker-notes"><b>Presenter notes</b><p>Keep the cost discussion simple. Today the approved path is local-first with a zero recurring infrastructure target. The three production scenarios are planning ranges from the existing cost model, not vendor quotations. The main variable is AI query volume and crawling. Staffing and third-party data subscriptions are not included. A real AWS Pricing Calculator estimate is needed before production commitment.</p></aside><button type="button" class="next-cue" data-target="19"><span>Next: The closing summary and immediate next step</span><i>↓</i></button>
+          <div class="slide-foot"><span>CONFIDENTIAL · OWNER DEMO · 22 DEC 2026</span><span>19 / 20</span></div></section>
+<section class="slide" data-num="20" data-act="ACT 5 · THE ASK">
           <div class="slide-head">
             <span class="kicker">CLOSING</span
             ><span class="timing">45 sec</span>
@@ -2879,38 +2273,173 @@ body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-
             ><span>20 / 20</span>
           </div>
         </section>
-</main>
+      </main>
       <dialog id="contentsDialog" aria-labelledby="contentsTitle">
         <div class="contents-head">
           <div>
-            <p>OWNER DEMO · NAVIGATION</p>
+            <p>OWNER DEMO · 5-ACT FUNNEL</p>
             <h2 id="contentsTitle">Follow the story</h2>
           </div>
           <button class="contents-close" id="closeContents" aria-label="Close contents">×</button>
         </div>
-        <div class="contents-intro">Jump to any part. The full story is designed to be followed by scrolling.</div><div class="contents-list" id="contentsList"></div>
+        <div class="contents-intro">Jump to any act or scroll naturally through the story.</div>
+        <div class="contents-list" id="contentsList"></div>
       </dialog>
     </div>
     <script>
 (() => {
- const slides=[...document.querySelectorAll(".slide")],progress=document.querySelector(".progress i"),counter=document.querySelector("#counter");
- const dialog=document.querySelector("#contentsDialog"),list=document.querySelector("#contentsList"),contents=document.querySelector("#contents"),close=document.querySelector("#closeContents");
- const prev=document.querySelector("#prev"),next=document.querySelector("#next"),notes=document.querySelector("#notes");
- if(!slides.length||!progress||!counter||!dialog||!list||!contents||!close||!prev||!next||!notes){console.error("BrandRankPilot demo: required navigation element is missing.");return;}
- let active=0,settleTimer=null,framePending=false;
- function setNotes(open){document.body.classList.toggle("notes-open",open);notes.setAttribute("aria-pressed",String(open));notes.textContent=open?"Hide notes (N)":"Notes (N)";}
- function update(index,hash=true){const target=Math.max(0,Math.min(slides.length-1,index));if(target!==active||!slides[target].classList.contains("active")){active=target;slides.forEach((slide,i)=>{const on=i===active;slide.classList.toggle("active",on);if(on)slide.setAttribute("aria-current","step");else slide.removeAttribute("aria-current");});}progress.style.width=((active+1)/slides.length)*100+"%";counter.textContent=(active+1)+" / "+slides.length;prev.disabled=active===0;next.disabled=active===slides.length-1;if(hash)history.replaceState(null,"","#step-"+(active+1));}
- function updateFooters(){slides.forEach((slide,i)=>{const f=slide.querySelector(".slide-foot span:last-child");if(f)f.textContent=String(i+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");});}
- function nearest(){const bar=document.querySelector(".progress"),offset=bar?bar.getBoundingClientRect().bottom:0;let best=0,dist=Infinity;slides.forEach((slide,i)=>{const d=Math.abs(slide.getBoundingClientRect().top-offset);if(d<dist){best=i;dist=d;}});return best;}
- function sync(){framePending=false;update(nearest(),false);}
- function onScroll(){if(!framePending){framePending=true;requestAnimationFrame(sync);}clearTimeout(settleTimer);settleTimer=setTimeout(()=>update(nearest(),false),180);}
- function go(index){const target=Math.max(0,Math.min(slides.length-1,index));update(target);slides[target].scrollIntoView({behavior:"smooth",block:"start"});}
- function render(){list.replaceChildren();slides.forEach((slide,i)=>{const b=document.createElement("button"),n=document.createElement("span"),t=document.createElement("b"),tm=document.createElement("small");n.textContent=String(i+1).padStart(2,"0");t.textContent=slide.querySelector("h1")?.textContent.trim()||"Untitled section";tm.textContent=slide.querySelector(".timing")?.textContent.trim()||"";b.type="button";b.setAttribute("aria-current",i===active?"step":"false");b.append(n,t,tm);b.addEventListener("click",()=>{go(i);dialog.close();});list.append(b);});}
- contents.addEventListener("click",()=>{render();if(!dialog.open)dialog.showModal();});close.addEventListener("click",()=>dialog.close());prev.addEventListener("click",()=>go(active-1));next.addEventListener("click",()=>go(active+1));notes.addEventListener("click",()=>setNotes(!document.body.classList.contains("notes-open")));
- document.addEventListener("keydown",e=>{if(dialog.open){if(e.key==="Escape")dialog.close();return;}if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;if(["ArrowDown","ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();go(active+1);}else if(["ArrowUp","ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(active-1);}else if(e.key.toLowerCase()==="n"){e.preventDefault();setNotes(!document.body.classList.contains("notes-open"));}else if(e.key.toLowerCase()==="c"){e.preventDefault();render();dialog.showModal();}else if(e.key==="Home"){e.preventDefault();go(0);}else if(e.key==="End"){e.preventDefault();go(slides.length-1);}});
- window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",onScroll);
- const requested=Number(location.hash.match(/(?:step|slide)-(\d+)/)?.[1]);if(requested>0&&requested<=slides.length)active=requested-1;
- updateFooters();update(active,false);setNotes(false);if(requested>0&&requested<=slides.length)slides[active].scrollIntoView({behavior:"instant",block:"start"});
+  const slides = [...document.querySelectorAll(".slide")];
+  const progress = document.querySelector(".progress i");
+  const counter = document.querySelector("#counter");
+  const rail = document.querySelector("#chapterRail");
+  const dialog = document.querySelector("#contentsDialog");
+  const list = document.querySelector("#contentsList");
+  const contents = document.querySelector("#contents");
+  const close = document.querySelector("#closeContents");
+  const prev = document.querySelector("#prev");
+  const next = document.querySelector("#next");
+  const notes = document.querySelector("#notes");
+  if (!slides.length) return;
+
+  let active = 0;
+
+  // Build right-side chapter rail dots
+  const railBtns = slides.map((s, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const title = s.querySelector(".kicker")?.textContent.trim() || `Stop ${i + 1}`;
+    btn.setAttribute("data-label", `${String(i + 1).padStart(2, "0")} · ${title}`);
+    btn.setAttribute("aria-label", `Jump to ${title}`);
+    btn.addEventListener("click", () => go(i));
+    rail.appendChild(btn);
+    return btn;
+  });
+
+  function setNotes(open) {
+    document.body.classList.toggle("notes-open", open);
+    notes.setAttribute("aria-pressed", String(open));
+    notes.textContent = open ? "Hide notes (N)" : "Notes (N)";
+  }
+
+  function update(index, hash = true) {
+    const target = Math.max(0, Math.min(slides.length - 1, index));
+    active = target;
+    slides.forEach((slide, i) => {
+      const isActive = i === active;
+      slide.classList.toggle("is-active", isActive);
+      if (isActive) slide.setAttribute("aria-current", "step");
+      else slide.removeAttribute("aria-current");
+    });
+    progress.style.width = ((active + 1) / slides.length) * 100 + "%";
+    counter.textContent = `${active + 1} / ${slides.length}`;
+    prev.disabled = active === 0;
+    next.disabled = active === slides.length - 1;
+    railBtns.forEach((b, i) => {
+      b.classList.toggle("active", i === active);
+      b.setAttribute("aria-current", i === active ? "step" : "false");
+    });
+    if (hash) history.replaceState(null, "", `#step-${active + 1}`);
+  }
+
+  function go(index) {
+    const target = Math.max(0, Math.min(slides.length - 1, index));
+    update(target);
+    slides[target].scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // Intersection Observer for active slide & animated charts
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        if (entry.intersectionRatio >= 0.45) {
+          const idx = slides.indexOf(entry.target);
+          if (idx !== -1) update(idx, false);
+        }
+      }
+    });
+  }, { threshold: [0.15, 0.45, 0.7] });
+
+  slides.forEach((s) => io.observe(s));
+
+  // Pull-next cue buttons
+  document.querySelectorAll(".next-cue").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetIdx = Number(btn.getAttribute("data-target"));
+      if (!Number.isNaN(targetIdx)) go(targetIdx);
+    });
+  });
+
+  // 8-Platform Matrix filter pills, with accessible selected state and feedback.
+  const filterButtons = [...document.querySelectorAll(".filter-btn")];
+  const platformRows = [...document.querySelectorAll(".platform-table tbody tr")];
+  const filterStatus = document.querySelector("#platformFilterStatus");
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter");
+      filterButtons.forEach((button) => {
+        const selected = button === btn;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      let visibleCount = 0;
+      platformRows.forEach((row) => {
+        const status = row.getAttribute("data-status");
+        const visible = filter === "all" || status === filter;
+        row.classList.toggle("is-hidden", !visible);
+        if (visible) visibleCount += 1;
+      });
+      if (filterStatus) {
+        const label = filter === "all" ? "all statuses" : filter === "not-run" ? "not run" : filter;
+        filterStatus.textContent = `Showing ${visibleCount} ${label} platform${visibleCount === 1 ? "" : "s"}`;
+      }
+    });
+  });
+
+  // Journey modal
+  function renderContents() {
+    list.replaceChildren();
+    slides.forEach((slide, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-current", i === active ? "step" : "false");
+      const n = document.createElement("span");
+      n.textContent = String(i + 1).padStart(2, "0");
+      const t = document.createElement("b");
+      t.textContent = slide.querySelector("h1")?.textContent.trim() || "Section";
+      const tm = document.createElement("small");
+      tm.textContent = slide.getAttribute("data-act") || "";
+      b.append(n, t, tm);
+      b.addEventListener("click", () => { go(i); dialog.close(); });
+      list.appendChild(b);
+    });
+  }
+
+  contents.addEventListener("click", () => { renderContents(); if (!dialog.open) dialog.showModal(); });
+  close.addEventListener("click", () => dialog.close());
+  prev.addEventListener("click", () => go(active - 1));
+  next.addEventListener("click", () => go(active + 1));
+  notes.addEventListener("click", () => setNotes(!document.body.classList.contains("notes-open")));
+
+  document.addEventListener("keydown", (e) => {
+    if (dialog.open) { if (e.key === "Escape") dialog.close(); return; }
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+    if (["ArrowDown", "ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); go(active + 1); }
+    else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(active - 1); }
+    else if (e.key.toLowerCase() === "n") { e.preventDefault(); setNotes(!document.body.classList.contains("notes-open")); }
+    else if (e.key.toLowerCase() === "c") { e.preventDefault(); renderContents(); dialog.showModal(); }
+    else if (e.key === "Home") { e.preventDefault(); go(0); }
+    else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  const requested = Number(location.hash.match(/(?:step|slide)-(\d+)/)?.[1]);
+  if (requested > 0 && requested <= slides.length) {
+    active = requested - 1;
+    slides[active].scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  slides[active].classList.add("in-view");
+  update(active, false);
+  setNotes(false);
 })();
 </script>
   </body>
