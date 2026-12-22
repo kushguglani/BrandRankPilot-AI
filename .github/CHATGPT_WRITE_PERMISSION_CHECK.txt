@@ -1,0 +1,2 @@
+Temporary GitHub connector write-permission verification.
+Created on a disposable branch; this file is not part of the product.
