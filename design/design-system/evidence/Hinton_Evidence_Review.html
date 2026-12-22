@@ -5,7 +5,7 @@
 :root{--bg:#0b1120;--panel:#131e31;--panel2:#192840;--line:#293d59;--text:#eaf1fb;--muted:#a7b7cc;--teal:#39d0bd;--blue:#78a9ff;--amber:#ffc56d;--pink:#e58ec5;--red:#ff7f83}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0a1020,#101c30 55%,#0b1424);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:#a9c7ff}header{padding:42px max(22px,calc((100vw - 1240px)/2)) 28px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--teal);font-size:12px;letter-spacing:.16em;font-weight:700}h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:12px 0}h2{font-size:25px;margin:0 0 14px}h3{font-size:17px;margin:0 0 8px}p{color:var(--muted);margin:8px 0}.wrap{max-width:1240px;margin:auto;padding:28px 22px 70px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel),#111b2d);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.metric strong{display:block;font-size:34px;line-height:1.2;color:var(--teal)}.metric small{color:var(--muted)}.section{margin-top:34px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.barline{display:grid;grid-template-columns:190px 1fr 52px;gap:10px;align-items:center;margin:10px 0;color:#dfe9f8;font-size:13px}.bar{height:13px;background:#263951;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:10px}.bar.amber i{background:linear-gradient(90deg,#ffb85f,#f58c79)}.bar.pink i{background:linear-gradient(90deg,#dc8bc7,#977ee9)}.tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:#233c50;color:#95eddf}.tag.warn{background:#47371f;color:#ffd28b}.tag.muted{background:#29364a;color:#c3d1e3}.note{border-left:3px solid var(--amber);padding:10px 14px;background:#282317;border-radius:0 10px 10px 0;color:#e5d5b7;margin-top:12px}.imgcard{overflow:hidden}.imgcard img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #31445d;background:#0d1625}.imgcard .caption{font-size:13px;color:var(--muted);margin-top:10px}.source-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.source-links a{border:1px solid #405a79;border-radius:10px;padding:9px 12px;text-decoration:none;background:#17263b}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:780px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#c5d7ee;background:#18283e;font-size:12px;text-transform:uppercase;letter-spacing:.05em}td{color:#d8e3f2;font-size:13px}.ok{color:#65e2c6}.partial{color:#ffd28b}.none{color:#afbdd0}.footer{border-top:1px solid var(--line);padding-top:20px;margin-top:40px;color:var(--muted);font-size:12px}@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.barline{grid-template-columns:120px 1fr 40px}}@media(max-width:500px){.grid{grid-template-columns:1fr}.barline{grid-template-columns:1fr 2fr 40px}}
 </style></head><body>
-<header><div class="eyebrow">BRANDRANKPILOT AI · PILOT EVIDENCE REVIEW</div><h1>Hinton Studios<br><span style="color:var(--teal)">What the supplied evidence shows</span></h1><p>Evidence cut-off: 22 December 2026 · Vendor-specific snapshots are kept separate; this is not a unified Hinton score.</p><div class="source-links"><a href="OtterlyAI_Hinton_Brand_Report_2026-12-21.pdf">Open original Otterly report (PDF)</a><a href="Semrush_Ahrefs_Scrunch_Source_Screenshots.docx">Open original Semrush / Ahrefs / Scrunch source (DOCX)</a><a href="Original_8_Platform_Test_Plan_v0.1.md">Open original 8-platform test plan</a></div></header>
+<header><div class="eyebrow">BRANDRANKPILOT AI · PILOT EVIDENCE REVIEW</div><h1>Hinton Studios<br><span style="color:var(--teal)">What the supplied evidence shows</span></h1><p>Evidence cut-off: 22 December 2026 · Vendor-specific snapshots are kept separate; this is not a unified Hinton score.</p><div class="source-links"><a href="audit-2026-12-22/index.html">Open complete audit evidence library</a><a href="audit-2026-12-22/CSV_Exports_Transcript.md">Open all raw CSV exports</a><a href="OtterlyAI_Hinton_Brand_Report_2026-12-21.pdf">Open original Otterly report (PDF)</a><a href="Semrush_Ahrefs_Scrunch_Source_Screenshots.docx">Open original Semrush / Ahrefs / Scrunch source (DOCX)</a><a href="Original_8_Platform_Test_Plan_v0.1.md">Open original 8-platform test plan</a></div></header>
 <main class="wrap">
 <section class="grid">
  <div class="card metric"><strong>2.2%</strong><b>Otterly brand coverage</b><small>15 prompts · India · all engines · last 14 days</small></div>
@@ -42,6 +42,156 @@
  <div class="card imgcard"><img src="ahrefs-rank-tracker-view.png"><div class="caption"><b>Ahrefs rank tracker view.</b> Project exists, but not a complete GEO/AI visibility report.</div></div>
  <div class="card imgcard"><img src="scrunch-estimated-mention-rate.png"><div class="caption"><b>Scrunch Estimated Mention Rate.</b> Hinton 8%; Runway 90%; Synthesia 85%; HeyGen 80%; Wonder Dynamics 65%. Vendor estimate; not comparable to Otterly/Semrush metrics.</div></div>
 </div></section>
-<section class="section"><h2>7. Evidence boundaries and missing inputs</h2><div class="two"><div class="card"><span class="tag">Evidence available</span><ul><li>Otterly 15-page report, 21 Dec 2026</li><li>Semrush AI overview and competitor comparison screenshots</li><li>Semrush Site Health screenshot and dashboard</li><li>Scrunch estimated mention rate screenshot</li><li>Partial Ahrefs project/rank tracking views</li><li>Hinton website source snapshot and homepage extract</li></ul></div><div class="card"><span class="tag warn">Still required</span><ul><li>Semrush full Site Audit export with issue URLs and issue types</li><li>GSC property and index/queries export</li><li>GA4 reports and key event/conversion definitions</li><li>PSI/Lighthouse and CrUX field metrics</li><li>Full Scrunch report / prompt sample / methodology</li><li>Matched competitor comparison cohort and repeated AI-provider tests</li></ul></div></div><div class="note">No Critical technical SEO issue is assigned because the underlying 14 error types and affected URLs are not available. No search ranking, AI mention, citation or recommendation improvement is guaranteed by implementing recommendations.</div></section>
-<div class="footer">Prepared for the BrandRankPilot AI owner demo · Evidence cut-off 22 Dec 2026. Sources are vendor screenshots and supplied reports; this page is a secondary synthesis, not a newly run Hinton audit.</div>
+<section class="section">
+<h2>7. Google Search Console — first-party search baseline</h2>
+<p>Verified Domain property: <b>hintonstudios.com</b>. Search Performance window: <b>21 Sep–20 Dec 2026</b> (Web search). Coverage snapshot: 18 Dec 2026; HTTPS report refreshed through 22 Dec.</p>
+<div class="grid">
+ <div class="card metric"><strong>295</strong><b>Search clicks</b><small>GSC · 21 Sep–20 Dec</small></div>
+ <div class="card metric"><strong>5,959</strong><b>Impressions</b><small>GSC · 21 Sep–20 Dec</small></div>
+ <div class="card metric"><strong>4.95%</strong><b>CTR</b><small>Calculated from clicks / impressions</small></div>
+ <div class="card metric"><strong>~14</strong><b>Average position</b><small>Approximate report-level value</small></div>
+</div>
+<div class="two">
+ <div class="card">
+  <h3>Search demand opportunities</h3>
+  <div class="barline"><span>“animatic production”</span><div class="bar amber"><i style="width:100%"></i></div><b>824 imp.</b></div>
+  <div class="barline"><span>“hinton studios”</span><div class="bar"><i style="width:66.6%"></i></div><b>549 imp.</b></div>
+  <div class="barline"><span>“ai in vfx market”</span><div class="bar amber"><i style="width:10.4%"></i></div><b>86 imp.</b></div>
+  <p>“animatic production” generated 824 impressions and zero clicks (average position 11.31). The branded query “hinton studios” generated 166 clicks.</p>
+ </div>
+ <div class="card">
+  <h3>High-impression pages with no clicks</h3>
+  <div class="barline"><span>/blog/animatics-before-production</span><div class="bar amber"><i style="width:100%"></i></div><b>1,044</b></div>
+  <div class="barline"><span>/blog/ai-vs-cgi-product-films</span><div class="bar amber"><i style="width:57.9%"></i></div><b>605</b></div>
+  <div class="barline"><span>/contact</span><div class="bar amber"><i style="width:28.8%"></i></div><b>301</b></div>
+  <p>These are search impressions, not website views. Investigate page intent, title/snippet appeal and query-to-page fit before changing content.</p>
+ </div>
+</div>
+<div class="card section">
+ <h3>Index coverage snapshot · all known pages</h3>
+ <div class="grid">
+  <div class="metric"><strong>41</strong><b>Indexed</b><small>18 Dec 2026</small></div>
+  <div class="metric"><strong>20</strong><b>Not indexed</b><small>18 Dec 2026</small></div>
+  <div class="metric"><strong>38</strong><b>Indexed in submitted sitemap</b><small>18 Dec 2026</small></div>
+  <div class="metric"><strong>2</strong><b>Not indexed in submitted sitemap</b><small>18 Dec 2026</small></div>
+ </div>
+ <p>All-known-pages exclusions: 10 crawled-not-indexed, 2 discovered-not-indexed, 4 redirects, 3 not-found (404) and 1 excluded by noindex. Exclusions are not automatically defects; each URL and destination needs validation. The separate HTTPS report showed 24 HTTPS URLs and zero non-HTTPS URLs on 22 Dec.</p>
+ <p><b>Example URLs to validate:</b> <code>/privacy</code>, <code>/index.html</code>, <code>/services/ai-vfx-and-cgi</code> (404 examples); old homepage protocol/host variants and <code>/services/2d-and-3d-animation</code> (redirect examples).</p>
+</div>
+<p class="note">GSC conclusion: visibility is increasing at the impression level, but CTR fell across October–December in the supplied monthly comparison. Prioritise the high-impression animatics content and validate index exclusions rather than indiscriminately requesting indexing.</p>
+</section>
+
+<section class="section">
+<h2>8. Google Analytics 4 — acquisition and engagement baseline</h2>
+<p>Hinton Studios Web stream verified for <code>https://www.hintonstudios.com/</code>; data collection was active in the previous 48 hours and Enhanced Measurement was enabled. Realtime test succeeded with two active users during the verification session. GA4 report window: <b>23 Sep–21 Dec 2026</b> (selected Last 90 days period).</p>
+<div class="grid">
+ <div class="card metric"><strong>618</strong><b>Sessions</b><small>GA4 Traffic Acquisition</small></div>
+ <div class="card metric"><strong>435</strong><b>Active users</b><small>GA4 reports</small></div>
+ <div class="card metric"><strong>376</strong><b>Engaged sessions</b><small>GA4 Traffic Acquisition</small></div>
+ <div class="card metric"><strong>60.84%</strong><b>Engagement rate</b><small>376 / 618 sessions</small></div>
+</div>
+<div class="two">
+ <div class="card">
+  <h3>Sessions by channel</h3>
+  <div class="barline"><span>Direct</span><div class="bar"><i style="width:100%"></i></div><b>242</b></div>
+  <div class="barline"><span>Organic Search</span><div class="bar"><i style="width:59.1%"></i></div><b>143</b></div>
+  <div class="barline"><span>Organic Social</span><div class="bar"><i style="width:30.6%"></i></div><b>74</b></div>
+  <div class="barline"><span>AI Assistant</span><div class="bar pink"><i style="width:30.2%"></i></div><b>73</b></div>
+  <div class="barline"><span>Paid Search</span><div class="bar"><i style="width:28.1%"></i></div><b>68</b></div>
+  <div class="barline"><span>Referral</span><div class="bar"><i style="width:4.5%"></i></div><b>11</b></div>
+  <p>GA4's AI Assistant channel group had a reported 78.1% engagement rate. It is a GA4 channel classification, not the same measure as AI citations or prompt coverage.</p>
+ </div>
+ <div class="card">
+  <h3>Most-viewed pages (Pages &amp; Screens)</h3>
+  <div class="barline"><span>Homepage /</span><div class="bar"><i style="width:100%"></i></div><b>529</b></div>
+  <div class="barline"><span>/work</span><div class="bar"><i style="width:56.7%"></i></div><b>300</b></div>
+  <div class="barline"><span>/services/vertical-micro-dramas</span><div class="bar"><i style="width:8.5%"></i></div><b>45</b></div>
+  <div class="barline"><span>/blog</span><div class="bar"><i style="width:6.4%"></i></div><b>34</b></div>
+  <p>Pages &amp; Screens is not a Landing Page session report. Contact recorded 9 views from 8 active users; review the enquiry journey.</p>
+ </div>
+</div>
+<div class="card section">
+ <h3>Enquiry-related events observed</h3>
+ <div class="tablewrap"><table><thead><tr><th>Event</th><th>Event count</th><th>Users</th><th>Interpretation</th></tr></thead><tbody>
+ <tr><td><code>manual_event_REQUEST_QUOTE</code></td><td>43</td><td>35</td><td>Request-quote interaction signal; currently corresponds to the 43 key events in acquisition export.</td></tr>
+ <tr><td><code>cta_click</code></td><td>73</td><td>46</td><td>CTA interaction; not necessarily an enquiry.</td></tr>
+ <tr><td><code>whatsapp_click</code></td><td>25</td><td>19</td><td>Outbound contact-intent signal.</td></tr>
+ <tr><td><code>enquiry_form_start</code></td><td>24</td><td>24</td><td>Form-start event.</td></tr>
+ <tr><td><code>enquiry_form_success</code></td><td>14</td><td>14</td><td>Form-success event as named by implementation.</td></tr>
+ <tr><td><code>generate_lead</code></td><td>14</td><td>14</td><td>Separate event with same count; deduplication/semantics need checking.</td></tr>
+ <tr><td><code>email_click</code></td><td>9</td><td>5</td><td>Email interaction.</td></tr>
+ <tr><td><code>phone_click</code></td><td>3</td><td>3</td><td>Phone interaction.</td></tr>
+ </tbody></table></div>
+ <p class="note">Do not report 43 + 14 + 14 as 71 leads. Event names/counts do not prove unique enquiries; validate key-event configuration, event triggers and duplicate firing first.</p>
+</div>
+</section>
+
+<section class="section">
+<h2>9. Bing Webmaster Tools and Google Business Profile</h2>
+<div class="two">
+ <div class="card">
+  <h3>Bing Webmaster Tools</h3>
+  <span class="tag">Property added · baseline captured</span>
+  <div class="grid">
+   <div class="metric"><strong>10</strong><b>Search clicks</b><small>2 Oct–20 Dec export</small></div>
+   <div class="metric"><strong>146</strong><b>Impressions</b><small>2 Oct–20 Dec export</small></div>
+  </div>
+  <ul>
+   <li>Calculated CTR: approximately 6.85%.</li>
+   <li>Sitemap <code>https://www.hintonstudios.com/sitemap.xml</code>: Success; last processed 20 Dec; 40 URLs discovered.</li>
+   <li>AI Performance export: 32 citations across 10 days; no citations recorded from 5–20 Dec in the supplied export.</li>
+   <li>Referring Domains export: 2 domains and 4 backlinks; quality/relevance still needs review.</li>
+   <li>22 Dec SEO Analysis Summary: 10 short meta descriptions, 2 long titles and 1 missing image ALT. IndexNow was recommended.</li>
+  </ul>
+  <div class="note">Historical scan kept separate: the Detailed Site Scan dated 30 Sep 2026 flagged 8 pages with titles too long and 1 page missing image ALT. A refreshed scan was triggered and queued; its results are not included in this report snapshot.</div>
+ </div>
+ <div class="card">
+  <h3>Google Business Profile</h3>
+  <span class="tag warn">Management access pending approval</span>
+  <p>Hinton Studios' public Google business listing was found for the Bengaluru location. The listing displays the website, business category, address, phone and opening-hours information.</p>
+  <p>An access request to manage the profile was submitted. Google showed that the profile is currently managed by a partially masked account. Performance analytics and owner-side settings were not accessible at the time of the audit.</p>
+  <p>After approval, verify primary category, services, contact details, photos, reviews and GBP Performance. No duplicate listing was created and no profile changes were made during this baseline.</p>
+ </div>
+</div>
+<div class="note">Keep GSC clicks, GA4 sessions, Bing AI citations and Otterly prompt coverage in separate measurement systems and reporting windows. Do not sum these signals into a single score.</div>
+</section>
+
+<section class="section">
+<h2>10. Evidence boundaries and remaining validation</h2>
+<div class="two">
+ <div class="card">
+  <span class="tag">Evidence collected</span>
+  <ul>
+   <li>Otterly 15-page report and citation-change screenshot (21 Dec 2026)</li>
+   <li>Semrush AI visibility, competitor comparison and Site Health exhibits</li>
+   <li>Partial Ahrefs project/rank-tracker evidence</li>
+   <li>Scrunch estimated mention-rate screenshot</li>
+   <li>GSC property, Performance, Queries, Pages, Coverage, HTTPS and issue-level evidence</li>
+   <li>GA4 Web stream, Realtime, Traffic Acquisition, Pages &amp; Screens and Events</li>
+   <li>Bing Search Performance, SEO Analysis, Sitemaps, Referring Domains, Site Explorer, AI Performance and historical scan</li>
+   <li>GBP public listing and management-access request evidence</li>
+  </ul>
+ </div>
+ <div class="card">
+  <span class="tag warn">Deferred / not yet verified</span>
+  <ul>
+   <li>PSI/Lighthouse and CrUX field metrics; GSC Core Web Vitals currently had no reportable URLs in the shared view</li>
+   <li>URL-level remediation and post-fix URL Inspection for GSC/Bing</li>
+   <li>GA4 key-event configuration, enquiry-event semantics and duplicate firing</li>
+   <li>Google Business Profile owner approval and its performance report</li>
+   <li>Refreshed Bing Detailed Site Scan (queued at evidence cut-off)</li>
+   <li>Full Scrunch report, prompt sample and methodology</li>
+   <li>Matched competitor cohort and repeated controlled AI-provider tests</li>
+  </ul>
+ </div>
+</div>
+<div class="source-links">
+ <a href="audit-2026-12-22/index.html">Browse dated evidence library</a>
+ <a href="audit-2026-12-22/CSV_Exports_Transcript.md">Open all 28 raw CSV exports</a>
+ <a href="audit-2026-12-22/manifest.csv">Open SHA-256 manifest</a>
+ <a href="audit-2026-12-22/source_file_map.csv">Open source file map</a>
+</div>
+<div class="note">No Critical technical SEO issue is assigned solely from dashboard issue counts. Verify affected URLs and event definitions before making changes. No search ranking, AI mention, citation or recommendation improvement is guaranteed.</div>
+</section>
+<div class="footer">Prepared for the BrandRankPilot AI owner demo · Evidence cut-off 22 Dec 2026. This is a secondary synthesis of user-supplied reports, screenshots and exports—not a newly run Hinton audit. Source reporting windows differ and are stated alongside each metric.</div>
 </main></body></html>
