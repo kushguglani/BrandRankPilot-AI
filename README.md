@@ -10,6 +10,11 @@ The product is organized around three pillars:
 
 The product must report observed results transparently. AI answers vary by platform, prompt, context, and time, so the platform does not promise a fixed ranking or guaranteed recommendation.
 
+## Live owner demo
+
+[**Open the BrandRankPilot AI executive demo**](https://kushguglani.github.io/BrandRankPilot-AI/design/design-system/BrandRankPilot_AI_Executive_Demo.html) — a scroll-through overview of the product vision, eight-platform discovery, Hinton Studios findings, improvement priorities, architecture, prototypes, and SaaS cost direction.
+
+
 ## Project status
 
 This workspace currently contains product and architecture planning documents, static HTML dashboard mockups, and reserved directory placeholders. No application code, API contracts, database migrations, tests, or integrations have been implemented. The stack and workflows below are recommendations, not a statement that a production application or its integrations have been implemented.
